@@ -16,6 +16,8 @@
       --danger: #ff453a;
       --gray-action: #3a3a3c;
       --line: rgba(255, 255, 255, 0.12);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-decel: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -55,6 +57,8 @@
       letter-spacing: -0.6px;
       line-height: 1.1;
       margin: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .header-actions {
@@ -77,11 +81,13 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.15s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
     }
 
     .icon-plus-btn:active {
-      transform: scale(0.94);
+      transform: scale3d(0.92, 0.92, 1);
       background: #2c2c2e;
     }
 
@@ -94,6 +100,13 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.18s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
+    }
+
+    .clear-link-btn:active {
+      transform: scale3d(0.95, 0.95, 1);
     }
 
     button {
@@ -103,11 +116,14 @@
       font-weight: 600;
       font-size: 15px;
       cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.15s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.2s var(--ease-smooth), opacity 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale3d(0.97, 0.97, 1);
     }
 
     .view {
@@ -116,7 +132,7 @@
 
     .view.active {
       display: block;
-      animation: fadeIn 0.18s ease;
+      animation: viewReveal 0.26s var(--ease-decel) both;
     }
 
     /* Barra navigazione e riordino carte */
@@ -129,6 +145,7 @@
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--line);
+      transition: opacity 0.22s var(--ease-smooth), transform 0.25s var(--ease-decel);
     }
 
     .cards-switcher-bar.visible {
@@ -163,6 +180,8 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .gesture-hint {
@@ -171,6 +190,8 @@
       text-align: center;
       margin-bottom: 12px;
       line-height: 1.4;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .wallet-stack {
@@ -193,6 +214,7 @@
       color: var(--muted);
       font-size: 14px;
       line-height: 1.5;
+      animation: fadeIn 0.25s var(--ease-smooth) both;
     }
 
     /* Contenitore swipe universale per carte, voli e pass extra */
@@ -201,6 +223,10 @@
       border-radius: 20px;
       overflow: hidden;
       touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: margin-top 0.32s var(--ease-decel);
     }
 
     .wallet-stack.stacked-mode .swipe-row + .swipe-row {
@@ -222,8 +248,10 @@
       font-size: 14px;
       font-weight: 700;
       pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
       opacity: 0;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.16s var(--ease-smooth);
     }
 
     .swipe-underlay.delete-bg {
@@ -245,11 +273,23 @@
     .swipe-surface {
       position: relative;
       user-select: none;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.34s var(--ease-decel), box-shadow 0.28s var(--ease-smooth);
+    }
+
+    .swipe-surface *,
+    .flight-pass *,
+    .extra-pass * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -webkit-touch-callout: none !important;
     }
 
     .swipe-surface.dragging {
       transition: none;
+      will-change: transform;
     }
 
     .card {
@@ -355,9 +395,10 @@
       bottom: 0;
       height: 4px;
       background: rgba(255, 255, 255, 0.16);
-      z-index: 3;
+      z-index: 4;
+      pointer-events: none;
       opacity: 0;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.18s var(--ease-smooth);
     }
 
     .hold-meter.active {
@@ -366,13 +407,11 @@
 
     .hold-meter-fill {
       height: 100%;
-      width: 0%;
-      background: #ffffff;
-      transition: width 2s linear;
-    }
-
-    .hold-meter.active .hold-meter-fill {
       width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: rgba(255, 255, 255, 0.92);
+      will-change: transform;
     }
 
     /* Retro / Note segrete in sovraimpressione */
@@ -408,6 +447,8 @@
       text-transform: uppercase;
       color: var(--muted);
       margin: 20px 0 10px 2px;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .flight-pass {
@@ -626,6 +667,12 @@
       color: var(--text);
       font-size: 14px;
       outline: none;
+      transition: border-color 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
+    }
+
+    .search-input:focus,
+    .filter-select:focus {
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .search-input::placeholder {
@@ -647,6 +694,7 @@
       color: var(--text);
       font-size: 13px;
       outline: none;
+      transition: border-color 0.2s var(--ease-smooth);
     }
 
     .tx-history {
@@ -664,6 +712,7 @@
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--line);
+      animation: itemEnter 0.24s var(--ease-decel) both;
     }
 
     .tx-desc {
@@ -715,11 +764,14 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: flex-end;
       justify-content: center;
       z-index: 60;
+      opacity: 0;
+      transition: opacity 0.24s var(--ease-smooth);
     }
 
     .modal.center-modal {
@@ -729,7 +781,7 @@
 
     .modal.open {
       display: flex;
-      animation: fadeIn 0.18s ease;
+      opacity: 1;
     }
 
     .sheet {
@@ -741,7 +793,15 @@
       border-radius: 26px 26px 0 0;
       padding: 10px 18px 34px;
       border-top: 1px solid var(--line);
-      animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 28px, 0);
+      opacity: 0;
+      transition: transform 0.36s var(--ease-decel), opacity 0.24s var(--ease-smooth);
+      will-change: transform, opacity;
+    }
+
+    .modal.open .sheet {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
     }
 
     .overlay-card-box {
@@ -754,7 +814,18 @@
       padding: 16px;
       border: 1px solid var(--line);
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
-      animation: fadeIn 0.18s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transform: scale3d(0.95, 0.95, 1) translate3d(0, 10px, 0);
+      opacity: 0;
+      transition: transform 0.32s var(--ease-decel), opacity 0.22s var(--ease-smooth);
+      will-change: transform, opacity;
+    }
+
+    .modal.open .overlay-card-box {
+      transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+      opacity: 1;
     }
 
     .overlay-actions-row {
@@ -937,6 +1008,7 @@
       background-size: cover;
       background-position: center;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+      transition: background 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
     }
 
     .preview-card::before {
@@ -1033,11 +1105,13 @@
       border: 2px solid transparent;
       cursor: pointer;
       padding: 0;
+      transition: transform 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
     }
 
     .swatch.selected {
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35);
+      transform: scale3d(1.03, 1.03, 1);
     }
 
     .photo-picker-btn {
@@ -1050,6 +1124,8 @@
       padding: 12px 6px 4px;
       text-align: left;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .pay-sheet {
@@ -1105,6 +1181,7 @@
       font-weight: 700;
       color: var(--danger);
       user-select: none;
+      -webkit-user-select: none;
     }
 
     .sign-prefix.plus {
@@ -1129,6 +1206,9 @@
       margin: 18px auto 12px;
       display: grid;
       place-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .ring-svg {
@@ -1153,7 +1233,7 @@
       stroke-linecap: round;
       stroke-dasharray: 289;
       stroke-dashoffset: 289;
-      transition: stroke-dashoffset 1s linear, stroke 0.2s ease;
+      transition: stroke-dashoffset 1s linear, stroke 0.25s var(--ease-smooth);
     }
 
     .bio-stage.scanning .ring-progress {
@@ -1163,7 +1243,7 @@
     .bio-stage.verified .ring-progress {
       stroke: var(--ok);
       stroke-dashoffset: 0;
-      transition: stroke 0.2s ease;
+      transition: stroke 0.25s var(--ease-smooth);
     }
 
     .bio-core {
@@ -1181,12 +1261,14 @@
       font-size: 10px;
       font-weight: 700;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       touch-action: none;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.26s var(--ease-decel), background-color 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
     }
 
     .bio-stage.scanning .bio-core {
-      transform: scale(0.95);
+      transform: scale3d(0.94, 0.94, 1);
       background: rgba(10, 132, 255, 0.22);
       border-color: var(--accent);
     }
@@ -1195,7 +1277,7 @@
       background: rgba(48, 209, 88, 0.2);
       border-color: var(--ok);
       color: #69f08a;
-      animation: pulseOk 0.35s ease;
+      animation: pulseOk 0.38s var(--ease-decel) both;
     }
 
     .bio-icon {
@@ -1208,6 +1290,8 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--text);
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .btn-close {
@@ -1224,6 +1308,7 @@
       bottom: 0;
       background: rgba(18, 19, 22, 0.92);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
       padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
       z-index: 40;
@@ -1244,6 +1329,7 @@
       color: var(--muted);
       font-size: 14px;
       font-weight: 600;
+      transition: background-color 0.22s var(--ease-smooth), color 0.22s var(--ease-smooth), transform 0.18s var(--ease-smooth);
     }
 
     .nav-btn.active {
@@ -1256,15 +1342,32 @@
       to { opacity: 1; }
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
+    @keyframes viewReveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes itemEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 6px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     @keyframes pulseOk {
-      0% { transform: scale(0.92); }
-      60% { transform: scale(1.08); }
-      100% { transform: scale(1); }
+      0% { transform: scale3d(0.92, 0.92, 1); }
+      60% { transform: scale3d(1.07, 1.07, 1); }
+      100% { transform: scale3d(1, 1, 1); }
     }
   </style>
 </head>
@@ -1324,7 +1427,7 @@
       <button class="btn-secondary-dark" style="padding:9px 10px; font-size:13px;" type="button" onclick="exportBackupJson()">
         Esporta JSON
       </button>
-      <label class="btn-secondary-dark" style="padding:9px 10px; font-size:13px; text-align:center; border-radius:14px; font-weight:600; cursor:pointer;">
+      <label class="btn-secondary-dark" style="padding:9px 10px; font-size:13px; text-align:center; border-radius:14px; font-weight:600; cursor:pointer; user-select:none; -webkit-user-select:none;">
         Importa JSON
         <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJson(event)" />
       </label>
@@ -1966,10 +2069,18 @@
   </nav>
 
   <script>
-    /* Blocca pinch-to-zoom e double-tap zoom */
+    /* Blocca pinch-to-zoom, double-tap zoom e selezione testo accidentale */
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("selectstart", (e) => {
+      const target = e.target;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+      if (target && target.closest && target.closest(".swipe-row, .card, .flight-pass, .extra-pass, .bio-stage, .overlay-card-box")) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
     let lastTouchEnd = 0;
     document.addEventListener("touchend", (e) => {
       if (e.touches && e.touches.length > 1) {
@@ -2013,7 +2124,7 @@
 
     let activeCardIndex = 0;
     let isCardsExpanded = false;
-    let overlayTarget = null; // { kind: 'card' | 'flight' | 'extra', index: number }
+    let overlayTarget = null;
     let settingsTargetIndex = null;
     let settingsTempSwatch = SWATCHES[0];
 
@@ -2255,57 +2366,113 @@
       `;
     }
 
-    /* Gesto universale: tap -> azione, hold 2s -> sovraimpressione, swipe dx -> elimina, swipe sx -> impostazioni */
+    /* Gesto fluido con barra 2s via requestAnimationFrame e zero selezione testo */
     function attachItemGestures(surfaceEl, underlayDelete, underlayOptions, kind, idx) {
       surfaceEl.classList.add("swipe-surface");
+      surfaceEl.addEventListener("contextmenu", (e) => e.preventDefault());
+
       let startX = 0;
       let startY = 0;
       let currentDx = 0;
+      let rafMoveId = null;
+      let holdRafId = null;
+      let holdStartTime = 0;
       let swiping = false;
-      let longPressTimer = null;
       let triggeredLongPress = false;
       let suppressNextClick = false;
 
+      const HOLD_DURATION_MS = 2000;
       const meter = surfaceEl.querySelector(".hold-meter");
+      const meterFill = surfaceEl.querySelector(".hold-meter-fill");
+
+      function setMeterProgress(ratio) {
+        if (!meterFill) return;
+        const clamped = Math.max(0, Math.min(1, ratio));
+        meterFill.style.transform = `scale3d(${clamped}, 1, 1)`;
+      }
+
+      function stopHoldMeter() {
+        if (holdRafId !== null) {
+          cancelAnimationFrame(holdRafId);
+          holdRafId = null;
+        }
+        if (meter) meter.classList.remove("active");
+        setMeterProgress(0);
+      }
+
+      function startHoldMeter() {
+        stopHoldMeter();
+        if (!meter || !meterFill) return;
+        holdStartTime = performance.now();
+        meter.classList.add("active");
+
+        const step = (now) => {
+          if (swiping || triggeredLongPress) {
+            stopHoldMeter();
+            return;
+          }
+          const elapsed = now - holdStartTime;
+          const progress = elapsed / HOLD_DURATION_MS;
+          setMeterProgress(progress);
+
+          if (elapsed >= HOLD_DURATION_MS) {
+            triggeredLongPress = true;
+            suppressNextClick = true;
+            stopHoldMeter();
+            surfaceEl.classList.remove("dragging");
+            surfaceEl.style.transform = "translate3d(0, 0, 0)";
+            underlayDelete.classList.remove("active");
+            underlayOptions.classList.remove("active");
+            openItemOverlay(kind, idx);
+            return;
+          }
+          holdRafId = requestAnimationFrame(step);
+        };
+
+        holdRafId = requestAnimationFrame(step);
+      }
+
+      function applyDragTransform() {
+        rafMoveId = null;
+        if (!swiping) return;
+        surfaceEl.style.transform = `translate3d(${currentDx}px, 0, 0)`;
+        underlayDelete.classList.toggle("active", currentDx > 24);
+        underlayOptions.classList.toggle("active", currentDx < -24);
+      }
 
       function resetVisual() {
-        clearTimeout(longPressTimer);
-        longPressTimer = null;
-        if (meter) meter.classList.remove("active");
+        if (rafMoveId !== null) {
+          cancelAnimationFrame(rafMoveId);
+          rafMoveId = null;
+        }
+        stopHoldMeter();
         surfaceEl.classList.remove("dragging");
-        surfaceEl.style.transform = "";
+        surfaceEl.style.transform = "translate3d(0, 0, 0)";
         underlayDelete.classList.remove("active");
         underlayOptions.classList.remove("active");
       }
 
       surfaceEl.addEventListener("pointerdown", (e) => {
         if (e.button !== undefined && e.button !== 0) return;
+        if (window.getSelection) {
+          const sel = window.getSelection();
+          if (sel && sel.removeAllRanges) sel.removeAllRanges();
+        }
         startX = e.clientX;
         startY = e.clientY;
         currentDx = 0;
         swiping = false;
         triggeredLongPress = false;
         surfaceEl.classList.add("dragging");
-
-        if (meter) meter.classList.add("active");
-        longPressTimer = setTimeout(() => {
-          if (!swiping) {
-            triggeredLongPress = true;
-            suppressNextClick = true;
-            resetVisual();
-            openItemOverlay(kind, idx);
-          }
-        }, 2000);
+        startHoldMeter();
       });
 
       surfaceEl.addEventListener("pointermove", (e) => {
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
 
-        if (!swiping && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
-          clearTimeout(longPressTimer);
-          longPressTimer = null;
-          if (meter) meter.classList.remove("active");
+        if (!swiping && (Math.abs(dx) > 9 || Math.abs(dy) > 9)) {
+          stopHoldMeter();
           if (Math.abs(dx) > Math.abs(dy) * 1.15) {
             swiping = true;
             suppressNextClick = true;
@@ -2314,24 +2481,27 @@
 
         if (swiping) {
           currentDx = Math.max(-130, Math.min(130, dx));
-          surfaceEl.style.transform = `translateX(${currentDx}px)`;
-          underlayDelete.classList.toggle("active", currentDx > 24);
-          underlayOptions.classList.toggle("active", currentDx < -24);
+          if (rafMoveId === null) {
+            rafMoveId = requestAnimationFrame(applyDragTransform);
+          }
         }
       });
 
       function finishGesture() {
-        clearTimeout(longPressTimer);
-        longPressTimer = null;
-        if (meter) meter.classList.remove("active");
+        if (rafMoveId !== null) {
+          cancelAnimationFrame(rafMoveId);
+          rafMoveId = null;
+        }
+        stopHoldMeter();
         surfaceEl.classList.remove("dragging");
 
         if (swiping) {
           const finalDx = currentDx;
-          surfaceEl.style.transform = "";
+          surfaceEl.style.transform = "translate3d(0, 0, 0)";
           underlayDelete.classList.remove("active");
           underlayOptions.classList.remove("active");
           swiping = false;
+          currentDx = 0;
 
           if (finalDx >= 72) {
             deleteItem(kind, idx);
@@ -2342,7 +2512,7 @@
             return;
           }
         } else if (!triggeredLongPress) {
-          surfaceEl.style.transform = "";
+          surfaceEl.style.transform = "translate3d(0, 0, 0)";
         }
       }
 
@@ -2350,9 +2520,7 @@
       surfaceEl.addEventListener("pointercancel", resetVisual);
       surfaceEl.addEventListener("pointerleave", () => {
         if (!swiping) {
-          clearTimeout(longPressTimer);
-          longPressTimer = null;
-          if (meter) meter.classList.remove("active");
+          stopHoldMeter();
         }
       });
 
@@ -2499,6 +2667,10 @@
 
     /* Sovraimpressione universale (2s pressione prolungata) */
     function openItemOverlay(kind, idx) {
+      if (window.getSelection) {
+        const sel = window.getSelection();
+        if (sel && sel.removeAllRanges) sel.removeAllRanges();
+      }
       overlayTarget = { kind, index: idx };
       const mount = document.getElementById("overlayItemMount");
       const notesEl = document.getElementById("overlayItemNotes");
@@ -2526,11 +2698,17 @@
         primaryBtn.textContent = "Verifica pass";
       }
 
-      document.getElementById("itemOverlayModal").classList.add("open");
+      const modal = document.getElementById("itemOverlayModal");
+      modal.style.display = "flex";
+      requestAnimationFrame(() => modal.classList.add("open"));
     }
 
     function closeItemOverlay() {
-      document.getElementById("itemOverlayModal").classList.remove("open");
+      const modal = document.getElementById("itemOverlayModal");
+      modal.classList.remove("open");
+      setTimeout(() => {
+        if (!modal.classList.contains("open")) modal.style.display = "none";
+      }, 240);
     }
 
     function handleItemOverlayBackdrop(e) {
@@ -2566,7 +2744,7 @@
       document.getElementById("setCardNotes").value = c.notes || "";
 
       renderSettingsSwatches();
-      document.getElementById("cardSettingsModal").classList.add("open");
+      openModalById("cardSettingsModal");
     }
 
     function renderSettingsSwatches() {
@@ -2633,7 +2811,7 @@
       document.getElementById("setFlightSeat").value = f.seat || "";
       document.getElementById("setFlightNotes").value = f.notes || "";
 
-      document.getElementById("flightSettingsModal").classList.add("open");
+      openModalById("flightSettingsModal");
     }
 
     function saveFlightSettings() {
@@ -2691,7 +2869,7 @@
       document.getElementById("setExtraCode").value = ex.code || "";
       document.getElementById("setExtraNotes").value = ex.notes || "";
 
-      document.getElementById("extraSettingsModal").classList.add("open");
+      openModalById("extraSettingsModal");
     }
 
     function saveExtraSettings() {
@@ -2719,8 +2897,20 @@
       closeModalById("extraSettingsModal");
     }
 
+    function openModalById(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.style.display = "flex";
+      requestAnimationFrame(() => modal.classList.add("open"));
+    }
+
     function closeModalById(id) {
-      document.getElementById(id).classList.remove("open");
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove("open");
+      setTimeout(() => {
+        if (!modal.classList.contains("open")) modal.style.display = "none";
+      }, 260);
     }
 
     function handleModalBackdrop(e, id) {
@@ -2926,23 +3116,26 @@
       document.getElementById("inpExtraNotes").value = "";
       document.getElementById("btnNextSaveExtra").classList.add("disabled");
 
-      renderSwatchGrid("cardSwatchGrid", selectedCardSwatch, Boolean(uploadedCardPhoto), (bg) => {
+      const pickCardSwatch = (bg) => {
         uploadedCardPhoto = null;
         document.getElementById("inpCardBgFile").value = "";
         document.getElementById("cardPhotoPickerLabel").textContent = "Scegli dalla libreria foto";
         selectedCardSwatch = bg;
-        renderSwatchGrid("cardSwatchGrid", selectedCardSwatch, false, arguments.callee);
+        renderSwatchGrid("cardSwatchGrid", selectedCardSwatch, false, pickCardSwatch);
         updateLiveCardPreview();
-      });
+      };
 
-      renderSwatchGrid("flightSwatchGrid", selectedFlightSwatch, Boolean(uploadedFlightPhoto), (bg) => {
+      const pickFlightSwatch = (bg) => {
         uploadedFlightPhoto = null;
         document.getElementById("inpFlightBgFile").value = "";
         document.getElementById("flightPhotoPickerLabel").textContent = "Scegli sfondo PNG/JPEG dalla libreria foto";
         selectedFlightSwatch = bg;
-        renderSwatchGrid("flightSwatchGrid", selectedFlightSwatch, false, arguments.callee);
+        renderSwatchGrid("flightSwatchGrid", selectedFlightSwatch, false, pickFlightSwatch);
         updateLiveFlightPreview();
-      });
+      };
+
+      renderSwatchGrid("cardSwatchGrid", selectedCardSwatch, Boolean(uploadedCardPhoto), pickCardSwatch);
+      renderSwatchGrid("flightSwatchGrid", selectedFlightSwatch, Boolean(uploadedFlightPhoto), pickFlightSwatch);
 
       updateLiveCardPreview();
       updateLiveFlightPreview();
@@ -2951,7 +3144,7 @@
     function openAddWizard() {
       resetWizardForms();
       goToStep1();
-      document.getElementById("addModal").classList.add("open");
+      openModalById("addModal");
     }
 
     function closeAddWizard() {
@@ -3257,7 +3450,7 @@
         document.getElementById("payStatus").textContent = "Tieni premuto per verificare il pass";
       }
 
-      document.getElementById("payModal").classList.add("open");
+      openModalById("payModal");
     }
 
     function updatePayHeader() {
@@ -3286,6 +3479,10 @@
 
     function startVerification(e) {
       e.preventDefault();
+      if (window.getSelection) {
+        const sel = window.getSelection();
+        if (sel && sel.removeAllRanges) sel.removeAllRanges();
+      }
       if (isVerified || !activeTarget) return;
 
       const stage = document.getElementById("bioStage");
