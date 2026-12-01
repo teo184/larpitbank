@@ -8,12 +8,13 @@
     :root {
       --bg: #000000;
       --surface: #121316;
-      --surface-2: #1c1e24;
+      --surface-2: #1c1c1e;
       --text: #ffffff;
       --muted: #8e8e93;
       --accent: #0a84ff;
       --ok: #30d158;
       --danger: #ff453a;
+      --gray-action: #3a3a3c;
       --line: rgba(255, 255, 255, 0.12);
     }
 
@@ -38,7 +39,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       padding-top: 4px;
     }
 
@@ -112,20 +113,58 @@
       animation: fadeIn 0.18s ease;
     }
 
-    /* Pila carte e pass */
+    /* Barra navigazione carte quando ce ne sono 2 o più */
+    .cards-switcher-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .cards-switcher-bar.visible {
+      display: flex;
+    }
+
+    .switcher-btn {
+      background: #1c1c1e;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .switcher-info {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .gesture-hint {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    /* Contenitore carte con azioni swipe dietro */
     .wallet-stack {
       display: flex;
       flex-direction: column;
       padding-top: 2px;
+      gap: 10px;
     }
 
-    .section-divider {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 18px 0 10px 2px;
+    .wallet-stack.stacked-mode {
+      gap: 0;
     }
 
     .empty-state {
@@ -137,6 +176,47 @@
       color: var(--muted);
       font-size: 14px;
       line-height: 1.5;
+    }
+
+    .card-swipe-row {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .wallet-stack.stacked-mode .card-swipe-row + .card-swipe-row {
+      margin-top: -54px;
+    }
+
+    .swipe-underlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 14px;
+      font-weight: 700;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .swipe-underlay.delete-bg {
+      background: var(--danger);
+      color: #ffffff;
+      justify-content: flex-start;
+    }
+
+    .swipe-underlay.options-bg {
+      background: var(--gray-action);
+      color: #ffffff;
+      justify-content: flex-end;
+    }
+
+    .swipe-underlay.active {
+      opacity: 1;
     }
 
     .card {
@@ -153,7 +233,17 @@
       cursor: pointer;
       background-size: cover;
       background-position: center;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .card.dragging {
+      transition: none;
+    }
+
+    .card.highlighted-card {
+      z-index: 30 !important;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 20px 36px rgba(0, 0, 0, 0.85);
     }
 
     .card::before {
@@ -173,27 +263,6 @@
     .card > * {
       position: relative;
       z-index: 1;
-    }
-
-    .wallet-stack .card + .card {
-      margin-top: -54px;
-    }
-
-    .card:hover,
-    .card:focus-visible {
-      transform: translateY(-10px);
-      z-index: 20 !important;
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.75);
-    }
-
-    .wallet-stack .card:last-child {
-      margin-top: -54px;
-      min-height: 198px;
-    }
-
-    .wallet-stack .card:only-child {
-      margin-top: 0;
-      min-height: 196px;
     }
 
     .card-top {
@@ -252,7 +321,44 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
     }
 
+    /* Barra progresso pressione prolungata 2s */
+    .hold-meter {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .hold-meter.active {
+      opacity: 1;
+    }
+
+    .hold-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      transition: width 2s linear;
+    }
+
+    .hold-meter.active .hold-meter-fill {
+      width: 100%;
+    }
+
     /* Boarding Pass stile Apple Wallet */
+    .section-divider {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 20px 0 10px 2px;
+    }
+
     .flight-pass {
       border-radius: 20px;
       overflow: hidden;
@@ -434,16 +540,21 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* Modali a foglio dal basso */
+    /* Modali a foglio dal basso + sovraimpressione */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: flex-end;
       justify-content: center;
       z-index: 60;
+    }
+
+    .modal.center-modal {
+      align-items: center;
+      padding: 18px;
     }
 
     .modal.open {
@@ -461,6 +572,36 @@
       padding: 10px 18px 34px;
       border-top: 1px solid var(--line);
       animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .overlay-card-box {
+      width: 100%;
+      max-width: 404px;
+      background: #121316;
+      border-radius: 24px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+      animation: fadeIn 0.18s ease;
+    }
+
+    .overlay-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary-dark {
+      background: #1c1c1e;
+      color: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .btn-danger-dark {
+      background: rgba(255, 69, 58, 0.16);
+      color: #ff6961;
+      border: 1px solid rgba(255, 69, 58, 0.35);
     }
 
     .grabber {
@@ -567,7 +708,6 @@
       margin-top: 8px;
     }
 
-    /* Step 2: Cornice scansione */
     .scan-sub {
       text-align: center;
       font-size: 13px;
@@ -610,7 +750,6 @@
       text-align: center;
     }
 
-    /* Step 3: Dettagli carta / biglietto */
     .preview-card-wrap {
       margin-bottom: 14px;
     }
@@ -739,7 +878,6 @@
       cursor: pointer;
     }
 
-    /* Modale dettaglio volo / pagamento */
     .pay-sheet {
       text-align: center;
     }
@@ -936,7 +1074,21 @@
 
   <!-- VISTA 1: WALLET (CARTE + BIGLIETTI AEREI) -->
   <section class="view active" id="viewCards">
-    <div class="wallet-stack" id="cardStack"></div>
+    <div class="cards-switcher-bar" id="cardsSwitcherBar">
+      <button class="switcher-btn" type="button" onclick="stepActiveCard(-1)">‹ Prec</button>
+      <div class="switcher-info" id="cardSwitcherLabel">Carta 1 / 1</div>
+      <div style="display:flex; gap:6px;">
+        <button class="switcher-btn" type="button" id="toggleStackBtn" onclick="toggleExpandedCards()">Espandi</button>
+        <button class="switcher-btn" type="button" onclick="stepActiveCard(1)">Succ ›</button>
+      </div>
+    </div>
+
+    <div class="gesture-hint" id="cardGestureHint" style="display:none;">
+      Tocca per pagare • Tieni premuto 2s per sovraimpressione • Trascina → per eliminare • ← per •••
+    </div>
+
+    <div class="wallet-stack stacked-mode" id="cardStack"></div>
+
     <div id="flightsSection" style="display:none;">
       <div class="section-divider">Biglietti aerei</div>
       <div id="flightStack"></div>
@@ -947,6 +1099,61 @@
   <section class="view" id="viewExpenses">
     <div class="tx-history" id="allExpensesList"></div>
   </section>
+
+  <!-- SOVRAIMPRESSIONE CARTA (PRESSIONE PROLUNGATA 2s) -->
+  <div class="modal center-modal" id="cardOverlayModal" onclick="handleCardOverlayBackdrop(event)">
+    <div class="overlay-card-box">
+      <div id="overlayCardMount"></div>
+      <div class="overlay-actions-row">
+        <button class="btn-secondary-dark" type="button" onclick="overlayPaySelectedCard()">Paga / Spesa</button>
+        <button class="btn-secondary-dark" type="button" onclick="overlayOpenSettings()">••• Impostazioni</button>
+      </div>
+      <button class="btn-close" type="button" onclick="closeCardOverlay()">Chiudi</button>
+    </div>
+  </div>
+
+  <!-- IMPOSTAZIONI CARTA (DA SWIPE SINISTRO •••) -->
+  <div class="modal" id="cardSettingsModal" onclick="handleCardSettingsBackdrop(event)">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-nav">
+        <button class="nav-link" type="button" onclick="closeCardSettings()">Annulla</button>
+        <p class="sheet-heading">Impostazioni carta</p>
+        <button class="nav-link right" type="button" onclick="saveCardSettings()">Salva</button>
+      </div>
+
+      <div class="section-label">Saldo e dettagli</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <label class="field-label" for="setCardTitle">Istituto</label>
+          <input class="field-input" id="setCardTitle" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setCardHolder">Nome</label>
+          <input class="field-input" id="setCardHolder" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setCardNumber">Numero</label>
+          <input class="field-input" id="setCardNumber" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setCardExpiry">Scadenza</label>
+          <input class="field-input" id="setCardExpiry" maxlength="5" placeholder="MM/AA" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setCardAmount">Saldo</label>
+          <input class="field-input" id="setCardAmount" type="number" step="0.01" />
+        </div>
+      </div>
+
+      <div class="section-label">Aspetto carta</div>
+      <div class="swatch-grid" id="settingsSwatchGrid"></div>
+
+      <button class="btn-danger-dark" style="width:100%; margin-top:16px;" type="button" onclick="deleteCardFromSettings()">
+        Elimina questa carta
+      </button>
+    </div>
+  </div>
 
   <!-- WIZARD AGGIUNTA CARTA / BIGLIETTO AEREO -->
   <div class="modal" id="addModal" onclick="handleAddBackdrop(event)">
@@ -1303,8 +1510,8 @@
   </nav>
 
   <script>
-    const STORAGE_CARDS_KEY = "larp_wallet_cards_v3";
-    const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v1";
+    const STORAGE_CARDS_KEY = "larp_wallet_cards_v4";
+    const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v2";
 
     const SWATCHES = [
       "linear-gradient(135deg, #0f2027, #203a43, #2c5364)",
@@ -1319,8 +1526,14 @@
 
     let cards = loadCards();
     let flights = loadFlights();
+    let activeCardIndex = 0;
+    let isCardsExpanded = false;
+    let overlayCardIdx = null;
+    let settingsCardIdx = null;
+    let settingsTempSwatch = SWATCHES[0];
+
     let wizardItemType = "card";
-    let activeTarget = null; // { kind: 'card' | 'flight', index: number }
+    let activeTarget = null;
 
     let selectedCardSwatch = SWATCHES[0];
     let uploadedCardPhoto = null;
@@ -1381,6 +1594,7 @@
     function clearAllItems() {
       cards = [];
       flights = [];
+      activeCardIndex = 0;
       saveAllData();
       renderWallet();
       renderAllExpenses();
@@ -1423,8 +1637,165 @@
       return bars;
     }
 
+    function stepActiveCard(delta) {
+      if (cards.length <= 1) return;
+      isCardsExpanded = true;
+      activeCardIndex = (activeCardIndex + delta + cards.length) % cards.length;
+      renderWallet();
+      const targetRow = document.querySelector(`[data-card-row="${activeCardIndex}"]`);
+      if (targetRow) {
+        targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function toggleExpandedCards() {
+      isCardsExpanded = !isCardsExpanded;
+      renderWallet();
+    }
+
+    function renderCardInnerHtml(c) {
+      const expiryText = c.expiry ? ` • SCAD ${c.expiry}` : "";
+      return `
+        <div class="card-top">
+          <span class="bank-name">${escapeHtml(c.title)}</span>
+          <span class="chip-tag">${escapeHtml(c.currency || "EUR")}</span>
+        </div>
+        <div class="card-middle">
+          <div class="card-balance">${escapeHtml(formatCurrency(c.amount, c.currency))}</div>
+          <div class="card-sub">${escapeHtml(c.holder || "Simulazione LARP")}</div>
+        </div>
+        <div class="card-bottom">
+          <span>${escapeHtml(c.number + expiryText)}</span>
+          <span>)))</span>
+        </div>
+      `;
+    }
+
+    function attachCardGestures(cardEl, underlayDelete, underlayOptions, idx) {
+      let startX = 0;
+      let startY = 0;
+      let currentDx = 0;
+      let swiping = false;
+      let longPressTimer = null;
+      let triggeredLongPress = false;
+      let suppressNextClick = false;
+
+      const meter = cardEl.querySelector(".hold-meter");
+
+      function resetVisual() {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+        if (meter) meter.classList.remove("active");
+        cardEl.classList.remove("dragging");
+        cardEl.style.transform = "";
+        underlayDelete.classList.remove("active");
+        underlayOptions.classList.remove("active");
+      }
+
+      cardEl.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        currentDx = 0;
+        swiping = false;
+        triggeredLongPress = false;
+        cardEl.classList.add("dragging");
+
+        if (meter) meter.classList.add("active");
+        longPressTimer = setTimeout(() => {
+          if (!swiping) {
+            triggeredLongPress = true;
+            suppressNextClick = true;
+            resetVisual();
+            openCardOverlay(idx);
+          }
+        }, 2000);
+      });
+
+      cardEl.addEventListener("pointermove", (e) => {
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!swiping && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+          clearTimeout(longPressTimer);
+          longPressTimer = null;
+          if (meter) meter.classList.remove("active");
+          if (Math.abs(dx) > Math.abs(dy) * 1.15) {
+            swiping = true;
+            suppressNextClick = true;
+          }
+        }
+
+        if (swiping) {
+          currentDx = Math.max(-130, Math.min(130, dx));
+          cardEl.style.transform = `translateX(${currentDx}px)`;
+          underlayDelete.classList.toggle("active", currentDx > 24);
+          underlayOptions.classList.toggle("active", currentDx < -24);
+        }
+      });
+
+      function finishGesture() {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+        if (meter) meter.classList.remove("active");
+        cardEl.classList.remove("dragging");
+
+        if (swiping) {
+          const finalDx = currentDx;
+          cardEl.style.transform = "";
+          underlayDelete.classList.remove("active");
+          underlayOptions.classList.remove("active");
+          swiping = false;
+
+          if (finalDx >= 72) {
+            deleteCardAtIndex(idx);
+            return;
+          }
+          if (finalDx <= -72) {
+            openCardSettings(idx);
+            return;
+          }
+        } else if (!triggeredLongPress) {
+          cardEl.style.transform = "";
+        }
+      }
+
+      cardEl.addEventListener("pointerup", finishGesture);
+      cardEl.addEventListener("pointercancel", resetVisual);
+      cardEl.addEventListener("pointerleave", () => {
+        if (!swiping) {
+          clearTimeout(longPressTimer);
+          longPressTimer = null;
+          if (meter) meter.classList.remove("active");
+        }
+      });
+
+      cardEl.addEventListener("click", () => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          return;
+        }
+        activeCardIndex = idx;
+        openPayModal("card", idx);
+      });
+    }
+
+    function deleteCardAtIndex(idx) {
+      cards.splice(idx, 1);
+      if (activeCardIndex >= cards.length) {
+        activeCardIndex = Math.max(0, cards.length - 1);
+      }
+      saveAllData();
+      renderWallet();
+      renderAllExpenses();
+    }
+
     function renderWallet() {
       const stack = document.getElementById("cardStack");
+      const switcherBar = document.getElementById("cardsSwitcherBar");
+      const switcherLabel = document.getElementById("cardSwitcherLabel");
+      const toggleBtn = document.getElementById("toggleStackBtn");
+      const hintEl = document.getElementById("cardGestureHint");
       const flightsSection = document.getElementById("flightsSection");
       const flightStack = document.getElementById("flightStack");
 
@@ -1438,33 +1809,56 @@
             Tocca <strong>+</strong> in alto a destra per aggiungerne uno.
           </div>
         `;
+        switcherBar.classList.remove("visible");
+        hintEl.style.display = "none";
         flightsSection.style.display = "none";
         return;
       }
 
-      cards.forEach((c, idx) => {
-        const el = document.createElement("div");
-        el.className = "card";
-        el.style.zIndex = String(idx + 1);
-        applyBackgroundToElement(el, c.bgStyle, c.bgImage);
+      if (cards.length > 0) {
+        hintEl.style.display = "block";
+      } else {
+        hintEl.style.display = "none";
+      }
 
-        const expiryText = c.expiry ? ` • SCAD ${c.expiry}` : "";
+      if (cards.length > 1) {
+        switcherBar.classList.add("visible");
+        switcherLabel.textContent = `Carta ${activeCardIndex + 1} / ${cards.length}`;
+        toggleBtn.textContent = isCardsExpanded ? "Impila" : "Espandi";
+      } else {
+        switcherBar.classList.remove("visible");
+      }
+
+      stack.classList.toggle("stacked-mode", !isCardsExpanded && cards.length > 1);
+
+      cards.forEach((c, idx) => {
+        const row = document.createElement("div");
+        row.className = "card-swipe-row";
+        row.setAttribute("data-card-row", String(idx));
+        row.style.zIndex = String(idx === activeCardIndex ? 15 : idx + 1);
+
+        const underDelete = document.createElement("div");
+        underDelete.className = "swipe-underlay delete-bg";
+        underDelete.innerHTML = `🗑 Elimina`;
+
+        const underOptions = document.createElement("div");
+        underOptions.className = "swipe-underlay options-bg";
+        underOptions.innerHTML = `•••`;
+
+        const el = document.createElement("div");
+        el.className = "card" + (idx === activeCardIndex && cards.length > 1 ? " highlighted-card" : "");
+        applyBackgroundToElement(el, c.bgStyle, c.bgImage);
         el.innerHTML = `
-          <div class="card-top">
-            <span class="bank-name">${escapeHtml(c.title)}</span>
-            <span class="chip-tag">${escapeHtml(c.currency || "EUR")}</span>
-          </div>
-          <div class="card-middle">
-            <div class="card-balance">${escapeHtml(formatCurrency(c.amount, c.currency))}</div>
-            <div class="card-sub">${escapeHtml(c.holder || "Simulazione LARP")}</div>
-          </div>
-          <div class="card-bottom">
-            <span>${escapeHtml(c.number + expiryText)}</span>
-            <span>)))</span>
-          </div>
+          ${renderCardInnerHtml(c)}
+          <div class="hold-meter"><div class="hold-meter-fill"></div></div>
         `;
-        el.onclick = () => openPayModal("card", idx);
-        stack.appendChild(el);
+
+        row.appendChild(underDelete);
+        row.appendChild(underOptions);
+        row.appendChild(el);
+        stack.appendChild(row);
+
+        attachCardGestures(el, underDelete, underOptions, idx);
       });
 
       if (flights.length) {
@@ -1523,6 +1917,111 @@
       } else {
         flightsSection.style.display = "none";
       }
+    }
+
+    /* Sovraimpressione carta (2s pressione prolungata) */
+    function openCardOverlay(idx) {
+      const c = cards[idx];
+      if (!c) return;
+      overlayCardIdx = idx;
+      const mount = document.getElementById("overlayCardMount");
+      mount.innerHTML = `<div class="card" style="min-height:208px; cursor:default;" id="overlayCardVisual">${renderCardInnerHtml(c)}</div>`;
+      applyBackgroundToElement(document.getElementById("overlayCardVisual"), c.bgStyle, c.bgImage);
+      document.getElementById("cardOverlayModal").classList.add("open");
+    }
+
+    function closeCardOverlay() {
+      document.getElementById("cardOverlayModal").classList.remove("open");
+    }
+
+    function handleCardOverlayBackdrop(e) {
+      if (e.target.id === "cardOverlayModal") closeCardOverlay();
+    }
+
+    function overlayPaySelectedCard() {
+      const idx = overlayCardIdx;
+      closeCardOverlay();
+      if (idx !== null && cards[idx]) {
+        openPayModal("card", idx);
+      }
+    }
+
+    function overlayOpenSettings() {
+      const idx = overlayCardIdx;
+      closeCardOverlay();
+      if (idx !== null && cards[idx]) {
+        openCardSettings(idx);
+      }
+    }
+
+    /* Impostazioni carta da swipe sinistro ••• */
+    function openCardSettings(idx) {
+      const c = cards[idx];
+      if (!c) return;
+      settingsCardIdx = idx;
+      settingsTempSwatch = c.bgStyle || SWATCHES[0];
+
+      document.getElementById("setCardTitle").value = c.title || "";
+      document.getElementById("setCardHolder").value = c.holder || "";
+      document.getElementById("setCardNumber").value = c.number || "";
+      document.getElementById("setCardExpiry").value = c.expiry || "";
+      document.getElementById("setCardAmount").value = Number(c.amount || 0);
+
+      renderSettingsSwatches();
+      document.getElementById("cardSettingsModal").classList.add("open");
+    }
+
+    function renderSettingsSwatches() {
+      const grid = document.getElementById("settingsSwatchGrid");
+      grid.innerHTML = "";
+      SWATCHES.forEach((bg, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch" + (bg === settingsTempSwatch ? " selected" : "");
+        btn.style.background = bg;
+        btn.setAttribute("aria-label", `Colore ${idx + 1}`);
+        btn.onclick = () => {
+          settingsTempSwatch = bg;
+          renderSettingsSwatches();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function closeCardSettings() {
+      document.getElementById("cardSettingsModal").classList.remove("open");
+    }
+
+    function handleCardSettingsBackdrop(e) {
+      if (e.target.id === "cardSettingsModal") closeCardSettings();
+    }
+
+    function saveCardSettings() {
+      if (settingsCardIdx === null || !cards[settingsCardIdx]) return;
+      const c = cards[settingsCardIdx];
+      const title = document.getElementById("setCardTitle").value.trim();
+      const number = document.getElementById("setCardNumber").value.trim();
+      if (!title || !number) {
+        alert("Istituto e numero carta sono obbligatori.");
+        return;
+      }
+
+      c.title = title;
+      c.holder = document.getElementById("setCardHolder").value.trim() || "Simulazione LARP";
+      c.number = number;
+      c.expiry = document.getElementById("setCardExpiry").value.trim();
+      c.amount = parseFloat(document.getElementById("setCardAmount").value) || 0;
+      c.bgStyle = settingsTempSwatch;
+
+      saveAllData();
+      renderWallet();
+      closeCardSettings();
+    }
+
+    function deleteCardFromSettings() {
+      if (settingsCardIdx === null || !cards[settingsCardIdx]) return;
+      deleteCardAtIndex(settingsCardIdx);
+      closeCardSettings();
     }
 
     function renderAllExpenses() {
@@ -1838,6 +2337,7 @@
         transactions: []
       });
 
+      activeCardIndex = cards.length - 1;
       saveAllData();
       renderWallet();
       closeAddWizard();
