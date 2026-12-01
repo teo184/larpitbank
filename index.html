@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Wallet</title>
   <style>
     :root {
@@ -22,17 +22,23 @@
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
-    body {
+    html, body {
       margin: 0;
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      padding: 18px 16px 98px;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-x: none;
+    }
+
+    body {
+      padding: 18px 16px 104px;
       max-width: 440px;
       margin-inline: auto;
-      -webkit-font-smoothing: antialiased;
     }
 
     .header {
@@ -113,7 +119,7 @@
       animation: fadeIn 0.18s ease;
     }
 
-    /* Barra navigazione carte quando ce ne sono 2 o più */
+    /* Barra navigazione carte */
     .cards-switcher-bar {
       display: none;
       align-items: center;
@@ -155,7 +161,6 @@
       line-height: 1.4;
     }
 
-    /* Contenitore carte con azioni swipe dietro */
     .wallet-stack {
       display: flex;
       flex-direction: column;
@@ -169,7 +174,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 40px 20px;
+      padding: 36px 20px;
       border-radius: 20px;
       background: var(--surface);
       border: 1px dashed var(--line);
@@ -321,7 +326,6 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
     }
 
-    /* Barra progresso pressione prolungata 2s */
     .hold-meter {
       position: absolute;
       left: 0;
@@ -382,7 +386,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -393,6 +397,12 @@
       text-transform: uppercase;
     }
 
+    .flight-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .flight-code-pill {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
@@ -400,6 +410,17 @@
       padding: 4px 9px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.14);
+    }
+
+    .boarded-stamp {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(48, 209, 88, 0.24);
+      color: #69f08a;
+      border: 1px solid rgba(48, 209, 88, 0.5);
     }
 
     .route-row {
@@ -502,7 +523,42 @@
       flex: 1;
     }
 
-    /* Libro spese (solo cronologia) */
+    /* Card extra: tessere LARP / biglietti treno-evento */
+    .extra-pass {
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+
+    .extra-pass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .extra-pass-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .extra-pass-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+
+    /* Libro spese + backup */
+    .backup-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .tx-history {
       display: flex;
       flex-direction: column;
@@ -531,6 +587,12 @@
       margin-top: 2px;
     }
 
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .tx-amount-minus {
       font-size: 15px;
       font-weight: 700;
@@ -540,7 +602,25 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* Modali a foglio dal basso + sovraimpressione */
+    .tx-amount-plus {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ok);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .del-tx-btn {
+      background: rgba(255, 69, 58, 0.16);
+      color: #ff6961;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Modali */
     .modal {
       position: fixed;
       inset: 0;
@@ -660,7 +740,7 @@
       background: #1c1c1e;
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px 14px;
       color: var(--text);
       text-align: left;
       margin-bottom: 10px;
@@ -688,6 +768,11 @@
     .option-icon.flight {
       background: #30d158;
       color: #000;
+    }
+
+    .option-icon.extra {
+      background: #bf5af2;
+      color: #fff;
     }
 
     .option-title {
@@ -882,6 +967,34 @@
       text-align: center;
     }
 
+    .mode-switch-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mode-pill {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #121316;
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .mode-pill.active-spend {
+      background: rgba(255, 69, 58, 0.2);
+      color: #ff6961;
+      border-color: rgba(255, 69, 58, 0.45);
+    }
+
+    .mode-pill.active-topup {
+      background: rgba(48, 209, 88, 0.2);
+      color: #69f08a;
+      border-color: rgba(48, 209, 88, 0.45);
+    }
+
     .pay-panel {
       margin-top: 14px;
       padding: 12px;
@@ -898,11 +1011,15 @@
       margin-bottom: 8px;
     }
 
-    .minus-prefix {
+    .sign-prefix {
       font-size: 22px;
       font-weight: 700;
       color: var(--danger);
       user-select: none;
+    }
+
+    .sign-prefix.plus {
+      color: var(--ok);
     }
 
     .pay-panel input {
@@ -1011,7 +1128,6 @@
       color: var(--text);
     }
 
-    /* Menu fisso in basso */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1072,7 +1188,7 @@
     </div>
   </div>
 
-  <!-- VISTA 1: WALLET (CARTE + BIGLIETTI AEREI) -->
+  <!-- VISTA 1: WALLET -->
   <section class="view active" id="viewCards">
     <div class="cards-switcher-bar" id="cardsSwitcherBar">
       <button class="switcher-btn" type="button" onclick="stepActiveCard(-1)">‹ Prec</button>
@@ -1084,7 +1200,7 @@
     </div>
 
     <div class="gesture-hint" id="cardGestureHint" style="display:none;">
-      Tocca per pagare • Tieni premuto 2s per sovraimpressione • Trascina → per eliminare • ← per •••
+      Tocca per spesa/ricarica • Tieni premuto 2s per sovraimpressione • Trascina → elimina • ← per •••
     </div>
 
     <div class="wallet-stack stacked-mode" id="cardStack"></div>
@@ -1093,26 +1209,40 @@
       <div class="section-divider">Biglietti aerei</div>
       <div id="flightStack"></div>
     </div>
+
+    <div id="extrasSection" style="display:none;">
+      <div class="section-divider">Tessere, treni &amp; pass LARP</div>
+      <div id="extraStack"></div>
+    </div>
   </section>
 
-  <!-- VISTA 2: LE TUE SPESE (SOLO STORICO SPESE REGISTRATE DURANTE I PAGAMENTI) -->
+  <!-- VISTA 2: LE TUE SPESE + BACKUP -->
   <section class="view" id="viewExpenses">
+    <div class="backup-bar">
+      <button class="btn-secondary-dark" style="padding:9px 10px; font-size:13px;" type="button" onclick="exportBackupJson()">
+        Esporta JSON
+      </button>
+      <label class="btn-secondary-dark" style="padding:9px 10px; font-size:13px; text-align:center; border-radius:14px; font-weight:600; cursor:pointer;">
+        Importa JSON
+        <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJson(event)" />
+      </label>
+    </div>
     <div class="tx-history" id="allExpensesList"></div>
   </section>
 
-  <!-- SOVRAIMPRESSIONE CARTA (PRESSIONE PROLUNGATA 2s) -->
+  <!-- SOVRAIMPRESSIONE CARTA (2s PRESSIONE PROLUNGATA) -->
   <div class="modal center-modal" id="cardOverlayModal" onclick="handleCardOverlayBackdrop(event)">
     <div class="overlay-card-box">
       <div id="overlayCardMount"></div>
       <div class="overlay-actions-row">
-        <button class="btn-secondary-dark" type="button" onclick="overlayPaySelectedCard()">Paga / Spesa</button>
+        <button class="btn-secondary-dark" type="button" onclick="overlayPaySelectedCard()">Spesa / Ricarica</button>
         <button class="btn-secondary-dark" type="button" onclick="overlayOpenSettings()">••• Impostazioni</button>
       </div>
       <button class="btn-close" type="button" onclick="closeCardOverlay()">Chiudi</button>
     </div>
   </div>
 
-  <!-- IMPOSTAZIONI CARTA (DA SWIPE SINISTRO •••) -->
+  <!-- IMPOSTAZIONI CARTA -->
   <div class="modal" id="cardSettingsModal" onclick="handleCardSettingsBackdrop(event)">
     <div class="sheet">
       <div class="grabber"></div>
@@ -1155,12 +1285,12 @@
     </div>
   </div>
 
-  <!-- WIZARD AGGIUNTA CARTA / BIGLIETTO AEREO -->
+  <!-- WIZARD AGGIUNTA -->
   <div class="modal" id="addModal" onclick="handleAddBackdrop(event)">
     <div class="sheet">
       <div class="grabber"></div>
 
-      <!-- STEP 1: AGGIUNGI A WALLET -->
+      <!-- STEP 1 -->
       <div id="step1">
         <div class="sheet-nav">
           <button class="nav-link" type="button" onclick="closeAddWizard()">Annulla</button>
@@ -1174,7 +1304,7 @@
             <span class="option-icon">▭</span>
             <span>
               <div class="option-title">Carta di debito o di credito</div>
-              <div class="option-sub">Carte di credito, di debito o prepagate</div>
+              <div class="option-sub">Saldo, spese, ricariche e swipe rapidi</div>
             </span>
           </span>
           <span style="color:var(--muted); font-size:18px;">›</span>
@@ -1185,18 +1315,25 @@
             <span class="option-icon flight">✈</span>
             <span>
               <div class="option-title">Biglietto aereo</div>
-              <div class="option-sub">Boarding pass con compagnia, orari, gate e posto</div>
+              <div class="option-sub">Compagnia, tratte, orari, gate, posto e timbro imbarco</div>
             </span>
           </span>
           <span style="color:var(--muted); font-size:18px;">›</span>
         </button>
 
-        <p class="helper-note">
-          Le carte e i biglietti vengono salvati solo su questo dispositivo per la sessione LARP.
-        </p>
+        <button class="option-row" type="button" onclick="chooseItemType('extra')">
+          <span class="option-left">
+            <span class="option-icon extra">✦</span>
+            <span>
+              <div class="option-title">Tessera LARP, treno o evento</div>
+              <div class="option-sub">Gilda, lasciapassare, biglietto treno o ingresso</div>
+            </span>
+          </span>
+          <span style="color:var(--muted); font-size:18px;">›</span>
+        </button>
       </div>
 
-      <!-- STEP 2: CORNICE SCANSIONE -->
+      <!-- STEP 2 -->
       <div id="step2" style="display:none;">
         <div class="sheet-nav">
           <button class="nav-link" type="button" onclick="goToStep1()">‹ Indietro</button>
@@ -1211,11 +1348,11 @@
           <span class="corner br"></span>
         </div>
         <button class="manual-link" type="button" id="manualLinkBtn" onclick="goToStep3()">
-          Inserisci i dati della carta manualmente
+          Inserisci i dati manualmente
         </button>
       </div>
 
-      <!-- STEP 3A: DETTAGLI CARTA -->
+      <!-- STEP 3A: CARTA -->
       <div id="step3Card" style="display:none;">
         <div class="sheet-nav">
           <button class="nav-link" type="button" onclick="goToStep2()">‹ Indietro</button>
@@ -1241,8 +1378,6 @@
             </div>
           </div>
         </div>
-
-        <p class="details-caption">Verifica le informazioni della carta o modificale.</p>
 
         <div class="section-label">Carta</div>
         <div class="grouped-box">
@@ -1294,16 +1429,10 @@
         <label class="photo-picker-btn" for="inpCardBgFile" id="cardPhotoPickerLabel">
           Scegli dalla libreria foto
         </label>
-        <input
-          id="inpCardBgFile"
-          type="file"
-          accept="image/png,image/jpeg,.png,.jpg,.jpeg"
-          style="display:none;"
-          onchange="handlePhotoUpload(event, 'card')"
-        />
+        <input id="inpCardBgFile" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" style="display:none;" onchange="handlePhotoUpload(event, 'card')" />
       </div>
 
-      <!-- STEP 3B: DETTAGLI BIGLIETTO AEREO -->
+      <!-- STEP 3B: BIGLIETTO AEREO -->
       <div id="step3Flight" style="display:none;">
         <div class="sheet-nav">
           <button class="nav-link" type="button" onclick="goToStep2()">‹ Indietro</button>
@@ -1446,18 +1575,48 @@
         <label class="photo-picker-btn" for="inpFlightBgFile" id="flightPhotoPickerLabel">
           Scegli sfondo PNG/JPEG dalla libreria foto
         </label>
-        <input
-          id="inpFlightBgFile"
-          type="file"
-          accept="image/png,image/jpeg,.png,.jpg,.jpeg"
-          style="display:none;"
-          onchange="handlePhotoUpload(event, 'flight')"
-        />
+        <input id="inpFlightBgFile" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" style="display:none;" onchange="handlePhotoUpload(event, 'flight')" />
+      </div>
+
+      <!-- STEP 3C: TESSERA LARP / TRENO / EVENTO -->
+      <div id="step3Extra" style="display:none;">
+        <div class="sheet-nav">
+          <button class="nav-link" type="button" onclick="goToStep2()">‹ Indietro</button>
+          <p class="sheet-heading">Nuovo pass / tessera</p>
+          <button class="nav-link right disabled" id="btnNextSaveExtra" type="button" onclick="saveNewExtra()">
+            Aggiungi
+          </button>
+        </div>
+
+        <div class="section-label">Dettagli pass</div>
+        <div class="grouped-box">
+          <div class="field-row">
+            <label class="field-label" for="inpExtraType">Categoria</label>
+            <select class="field-select" id="inpExtraType">
+              <option value="Tessera Gilda / Fazione">Tessera Gilda / Fazione</option>
+              <option value="Lasciapassare / ID LARP">Lasciapassare / ID LARP</option>
+              <option value="Biglietto Treno / Traghetto">Biglietto Treno / Traghetto</option>
+              <option value="Biglietto Evento / Ingresso">Biglietto Evento / Ingresso</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="inpExtraTitle">Titolo</label>
+            <input class="field-input" id="inpExtraTitle" placeholder="Obbligatorio" oninput="validateExtraForm()" />
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="inpExtraSub">Sottotitolo / Ruolo</label>
+            <input class="field-input" id="inpExtraSub" placeholder="Es. Mercante • Livello 3" />
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="inpExtraCode">Codice / ID</label>
+            <input class="field-input" id="inpExtraCode" placeholder="Es. LARP-042" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODALE PAGAMENTO / SPESA / CONVALIDA CON VERIFICA BIOMETRICA -->
+  <!-- MODALE SPESA/RICARICA CARTA O CONVALIDA PASS -->
   <div class="modal" id="payModal" onclick="handlePayBackdrop(event)">
     <div class="sheet pay-sheet">
       <div class="grabber"></div>
@@ -1465,11 +1624,19 @@
       <p class="scan-sub" id="payItemMeta" style="margin-bottom:8px;"></p>
 
       <div class="pay-panel" id="cardExpenseBox">
-        <div class="pay-amount-row">
-          <span class="minus-prefix">−</span>
-          <input id="payAmount" type="number" step="0.01" min="0" placeholder="Importo spesa (es. 15)" />
+        <div class="mode-switch-pills">
+          <button class="mode-pill active-spend" id="pillSpend" type="button" onclick="setTxMode('spend')">
+            − Spesa
+          </button>
+          <button class="mode-pill" id="pillTopup" type="button" onclick="setTxMode('topup')">
+            + Ricarica
+          </button>
         </div>
-        <input id="payDesc" type="text" placeholder="Descrizione spesa (es. Pozione, Cena, Pedaggio)" />
+        <div class="pay-amount-row">
+          <span class="sign-prefix" id="txSignPrefix">−</span>
+          <input id="payAmount" type="number" step="0.01" min="0" placeholder="Importo (es. 15)" />
+        </div>
+        <input id="payDesc" type="text" placeholder="Descrizione (es. Pozione, Ricompensa)" />
       </div>
 
       <div class="bio-stage" id="bioStage">
@@ -1510,8 +1677,25 @@
   </nav>
 
   <script>
-    const STORAGE_CARDS_KEY = "larp_wallet_cards_v4";
-    const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v2";
+    /* Blocca pinch-to-zoom e double-tap zoom */
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+    let lastTouchEnd = 0;
+    document.addEventListener("touchend", (e) => {
+      if (e.touches && e.touches.length > 1) {
+        e.preventDefault();
+      }
+      const now = Date.now();
+      if (now - lastTouchEnd <= 280) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    const STORAGE_CARDS_KEY = "larp_wallet_cards_v5";
+    const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v3";
+    const STORAGE_EXTRAS_KEY = "larp_wallet_extras_v1";
 
     const SWATCHES = [
       "linear-gradient(135deg, #0f2027, #203a43, #2c5364)",
@@ -1524,8 +1708,13 @@
       "linear-gradient(135deg, #1e3a8a, #1d4ed8, #38bdf8)"
     ];
 
-    let cards = loadCards();
-    let flights = loadFlights();
+    let cards = loadArray(STORAGE_CARDS_KEY).map((c) => ({
+      ...c,
+      transactions: Array.isArray(c.transactions) ? c.transactions : []
+    }));
+    let flights = loadArray(STORAGE_FLIGHTS_KEY);
+    let extras = loadArray(STORAGE_EXTRAS_KEY);
+
     let activeCardIndex = 0;
     let isCardsExpanded = false;
     let overlayCardIdx = null;
@@ -1534,6 +1723,7 @@
 
     let wizardItemType = "card";
     let activeTarget = null;
+    let txMode = "spend"; // 'spend' | 'topup'
 
     let selectedCardSwatch = SWATCHES[0];
     let uploadedCardPhoto = null;
@@ -1556,24 +1746,9 @@
       }
     }
 
-    function loadCards() {
+    function loadArray(key) {
       try {
-        const raw = localStorage.getItem(STORAGE_CARDS_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) return [];
-        return parsed.map((c) => ({
-          ...c,
-          transactions: Array.isArray(c.transactions) ? c.transactions : []
-        }));
-      } catch {
-        return [];
-      }
-    }
-
-    function loadFlights() {
-      try {
-        const raw = localStorage.getItem(STORAGE_FLIGHTS_KEY);
+        const raw = localStorage.getItem(key);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [];
@@ -1586,6 +1761,7 @@
       try {
         localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
         localStorage.setItem(STORAGE_FLIGHTS_KEY, JSON.stringify(flights));
+        localStorage.setItem(STORAGE_EXTRAS_KEY, JSON.stringify(extras));
       } catch {
         alert("Spazio locale pieno: prova con un'immagine PNG/JPEG più leggera.");
       }
@@ -1594,6 +1770,7 @@
     function clearAllItems() {
       cards = [];
       flights = [];
+      extras = [];
       activeCardIndex = 0;
       saveAllData();
       renderWallet();
@@ -1798,28 +1975,28 @@
       const hintEl = document.getElementById("cardGestureHint");
       const flightsSection = document.getElementById("flightsSection");
       const flightStack = document.getElementById("flightStack");
+      const extrasSection = document.getElementById("extrasSection");
+      const extraStack = document.getElementById("extraStack");
 
       stack.innerHTML = "";
       flightStack.innerHTML = "";
+      extraStack.innerHTML = "";
 
-      if (!cards.length && !flights.length) {
+      if (!cards.length && !flights.length && !extras.length) {
         stack.innerHTML = `
           <div class="empty-state">
-            Nessuna carta o biglietto presente.<br />
+            Nessuna carta o pass presente.<br />
             Tocca <strong>+</strong> in alto a destra per aggiungerne uno.
           </div>
         `;
         switcherBar.classList.remove("visible");
         hintEl.style.display = "none";
         flightsSection.style.display = "none";
+        extrasSection.style.display = "none";
         return;
       }
 
-      if (cards.length > 0) {
-        hintEl.style.display = "block";
-      } else {
-        hintEl.style.display = "none";
-      }
+      hintEl.style.display = cards.length > 0 ? "block" : "none";
 
       if (cards.length > 1) {
         switcherBar.classList.add("visible");
@@ -1868,11 +2045,18 @@
           pass.className = "flight-pass";
           applyBackgroundToElement(pass, f.bgStyle, f.bgImage);
 
+          const boardedBadge = f.boardedAt
+            ? `<span class="boarded-stamp">IMBARCATO ${escapeHtml(f.boardedAt)}</span>`
+            : "";
+
           pass.innerHTML = `
             <div class="flight-pass-inner">
               <div class="flight-head">
                 <span class="airline-title">${escapeHtml(f.airline)}</span>
-                <span class="flight-code-pill">${escapeHtml(f.flightCode)}</span>
+                <div class="flight-badges">
+                  ${boardedBadge}
+                  <span class="flight-code-pill">${escapeHtml(f.flightCode)}</span>
+                </div>
               </div>
               <div class="route-row">
                 <div class="airport-box">
@@ -1917,9 +2101,33 @@
       } else {
         flightsSection.style.display = "none";
       }
+
+      if (extras.length) {
+        extrasSection.style.display = "block";
+        extras.forEach((ex, idx) => {
+          const box = document.createElement("div");
+          box.className = "extra-pass";
+          box.style.background = "linear-gradient(135deg, #241736, #3c1e63)";
+          box.innerHTML = `
+            <div class="extra-pass-top">
+              <span class="extra-pass-title">${escapeHtml(ex.title)}</span>
+              <span class="chip-tag">${escapeHtml(ex.type)}</span>
+            </div>
+            <div class="extra-pass-sub">${escapeHtml(ex.subtitle || "Pass LARP")}</div>
+            <div class="pass-footer">
+              <span class="passenger-name">${escapeHtml(ex.code || "PASS-LARP")}</span>
+              <div class="barcode-strip">${buildBarcodeHtml(ex.title + ex.code)}</div>
+            </div>
+          `;
+          box.onclick = () => openPayModal("extra", idx);
+          extraStack.appendChild(box);
+        });
+      } else {
+        extrasSection.style.display = "none";
+      }
     }
 
-    /* Sovraimpressione carta (2s pressione prolungata) */
+    /* Sovraimpressione carta */
     function openCardOverlay(idx) {
       const c = cards[idx];
       if (!c) return;
@@ -1954,7 +2162,7 @@
       }
     }
 
-    /* Impostazioni carta da swipe sinistro ••• */
+    /* Impostazioni carta */
     function openCardSettings(idx) {
       const c = cards[idx];
       if (!c) return;
@@ -2024,14 +2232,33 @@
       closeCardSettings();
     }
 
+    /* Spese / ricariche + eliminazione singola */
+    function deleteSingleTransaction(cardIdx, txIdx) {
+      const card = cards[cardIdx];
+      if (!card || !Array.isArray(card.transactions) || !card.transactions[txIdx]) return;
+      const tx = card.transactions[txIdx];
+      const amt = Number(tx.amount) || 0;
+      if (tx.kind === "topup") {
+        card.amount = Number((Number(card.amount || 0) - amt).toFixed(2));
+      } else {
+        card.amount = Number((Number(card.amount || 0) + amt).toFixed(2));
+      }
+      card.transactions.splice(txIdx, 1);
+      saveAllData();
+      renderWallet();
+      renderAllExpenses();
+    }
+
     function renderAllExpenses() {
       const list = document.getElementById("allExpensesList");
       const all = [];
 
-      cards.forEach((c) => {
-        (c.transactions || []).forEach((tx) => {
+      cards.forEach((c, cIdx) => {
+        (c.transactions || []).forEach((tx, tIdx) => {
           all.push({
             ...tx,
+            cIdx,
+            tIdx,
             cardTitle: c.title,
             currency: c.currency
           });
@@ -2041,8 +2268,8 @@
       if (!all.length) {
         list.innerHTML = `
           <div class="empty-state">
-            Nessuna spesa registrata.<br />
-            Tocca una carta per fare una spesa e aggiungerla qui.
+            Nessuna spesa o ricarica registrata.<br />
+            Tocca una carta per registrare un movimento.
           </div>
         `;
         return;
@@ -2050,19 +2277,72 @@
 
       list.innerHTML = all
         .reverse()
-        .map((tx) => `
-          <div class="tx-item">
-            <div>
-              <div class="tx-desc">${escapeHtml(tx.desc || "Spesa LARP")}</div>
-              <div class="tx-meta">${escapeHtml(tx.cardTitle)} • ${escapeHtml(tx.time || "")}</div>
+        .map((tx) => {
+          const isTopup = tx.kind === "topup";
+          const signStr = isTopup ? "+ " : "− ";
+          const amtClass = isTopup ? "tx-amount-plus" : "tx-amount-minus";
+          return `
+            <div class="tx-item">
+              <div>
+                <div class="tx-desc">${escapeHtml(tx.desc || (isTopup ? "Ricarica" : "Spesa LARP"))}</div>
+                <div class="tx-meta">${escapeHtml(tx.cardTitle)} • ${escapeHtml(tx.time || "")}</div>
+              </div>
+              <div class="tx-right">
+                <div class="${amtClass}">${signStr}${escapeHtml(formatCurrency(tx.amount, tx.currency))}</div>
+                <button class="del-tx-btn" type="button" title="Elimina" onclick="deleteSingleTransaction(${tx.cIdx}, ${tx.tIdx})">×</button>
+              </div>
             </div>
-            <div class="tx-amount-minus">− ${escapeHtml(formatCurrency(tx.amount, tx.currency))}</div>
-          </div>
-        `)
+          `;
+        })
         .join("");
     }
 
-    /* Wizard aggiunta carta / biglietto */
+    /* Backup JSON */
+    function exportBackupJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        cards,
+        flights,
+        extras
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "wallet-larp-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target.result || "{}"));
+          if (Array.isArray(parsed.cards)) {
+            cards = parsed.cards.map((c) => ({
+              ...c,
+              transactions: Array.isArray(c.transactions) ? c.transactions : []
+            }));
+          }
+          if (Array.isArray(parsed.flights)) flights = parsed.flights;
+          if (Array.isArray(parsed.extras)) extras = parsed.extras;
+          activeCardIndex = 0;
+          saveAllData();
+          renderWallet();
+          renderAllExpenses();
+          alert("Backup importato con successo.");
+        } catch {
+          alert("File JSON non valido.");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    /* Wizard aggiunta */
     function renderSwatchGrid(gridId, activeSwatch, hasPhoto, onPick) {
       const grid = document.getElementById(gridId);
       grid.innerHTML = "";
@@ -2109,6 +2389,12 @@
       document.getElementById("inpFlightBgFile").value = "";
       document.getElementById("flightPhotoPickerLabel").textContent = "Scegli sfondo PNG/JPEG dalla libreria foto";
 
+      document.getElementById("inpExtraType").value = "Tessera Gilda / Fazione";
+      document.getElementById("inpExtraTitle").value = "";
+      document.getElementById("inpExtraSub").value = "";
+      document.getElementById("inpExtraCode").value = "";
+      document.getElementById("btnNextSaveExtra").classList.add("disabled");
+
       renderSwatchGrid("cardSwatchGrid", selectedCardSwatch, Boolean(uploadedCardPhoto), (bg) => {
         uploadedCardPhoto = null;
         document.getElementById("inpCardBgFile").value = "";
@@ -2151,6 +2437,10 @@
         document.getElementById("step2Title").textContent = "Aggiungi biglietto";
         document.getElementById("step2Sub").textContent = "Inquadra il codice del boarding pass all'interno della cornice.";
         document.getElementById("manualLinkBtn").textContent = "Inserisci i dati del volo manualmente";
+      } else if (type === "extra") {
+        document.getElementById("step2Title").textContent = "Aggiungi pass / tessera";
+        document.getElementById("step2Sub").textContent = "Inquadra il codice del pass all'interno della cornice.";
+        document.getElementById("manualLinkBtn").textContent = "Inserisci i dati del pass manualmente";
       } else {
         document.getElementById("step2Title").textContent = "Aggiungi carta";
         document.getElementById("step2Sub").textContent = "Posiziona la carta all'interno della cornice.";
@@ -2164,6 +2454,7 @@
       document.getElementById("step2").style.display = "none";
       document.getElementById("step3Card").style.display = "none";
       document.getElementById("step3Flight").style.display = "none";
+      document.getElementById("step3Extra").style.display = "none";
     }
 
     function goToStep2() {
@@ -2171,20 +2462,18 @@
       document.getElementById("step2").style.display = "block";
       document.getElementById("step3Card").style.display = "none";
       document.getElementById("step3Flight").style.display = "none";
+      document.getElementById("step3Extra").style.display = "none";
     }
 
     function goToStep3() {
       document.getElementById("step1").style.display = "none";
       document.getElementById("step2").style.display = "none";
-      if (wizardItemType === "flight") {
-        document.getElementById("step3Card").style.display = "none";
-        document.getElementById("step3Flight").style.display = "block";
-        updateLiveFlightPreview();
-      } else {
-        document.getElementById("step3Card").style.display = "block";
-        document.getElementById("step3Flight").style.display = "none";
-        updateLiveCardPreview();
-      }
+      document.getElementById("step3Card").style.display = wizardItemType === "card" ? "block" : "none";
+      document.getElementById("step3Flight").style.display = wizardItemType === "flight" ? "block" : "none";
+      document.getElementById("step3Extra").style.display = wizardItemType === "extra" ? "block" : "none";
+      if (wizardItemType === "card") updateLiveCardPreview();
+      if (wizardItemType === "flight") updateLiveFlightPreview();
+      if (wizardItemType === "extra") validateExtraForm();
     }
 
     function handleAirlineSelectChange() {
@@ -2216,11 +2505,8 @@
       document.getElementById("prevNumber").textContent =
         (number || "0000 •••• •••• 0000") + (expiry ? ` • ${expiry}` : "");
 
-      const previewEl = document.getElementById("liveCardPreview");
-      applyBackgroundToElement(previewEl, selectedCardSwatch, uploadedCardPhoto);
-
-      const canSave = Boolean(bank && number);
-      document.getElementById("btnNextSaveCard").classList.toggle("disabled", !canSave);
+      applyBackgroundToElement(document.getElementById("liveCardPreview"), selectedCardSwatch, uploadedCardPhoto);
+      document.getElementById("btnNextSaveCard").classList.toggle("disabled", !(bank && number));
     }
 
     function updateLiveFlightPreview() {
@@ -2253,8 +2539,7 @@
       document.getElementById("prevPassenger").textContent = passenger;
       document.getElementById("prevBarcode").innerHTML = buildBarcodeHtml(flightCode + fromIata + toIata);
 
-      const previewEl = document.getElementById("liveFlightPreview");
-      applyBackgroundToElement(previewEl, selectedFlightSwatch, uploadedFlightPhoto);
+      applyBackgroundToElement(document.getElementById("liveFlightPreview"), selectedFlightSwatch, uploadedFlightPhoto);
 
       const canSave = Boolean(
         getSelectedAirlineName() &&
@@ -2262,6 +2547,11 @@
         document.getElementById("inpToIata").value.trim()
       );
       document.getElementById("btnNextSaveFlight").classList.toggle("disabled", !canSave);
+    }
+
+    function validateExtraForm() {
+      const title = document.getElementById("inpExtraTitle").value.trim();
+      document.getElementById("btnNextSaveExtra").classList.toggle("disabled", !title);
     }
 
     function handlePhotoUpload(event, targetKind) {
@@ -2322,7 +2612,6 @@
       const expiry = document.getElementById("inpExpiry").value.trim();
       const amount = parseFloat(document.getElementById("inpAmount").value) || 0;
       const currency = document.getElementById("inpCurrency").value || "EUR";
-
       if (!title || !number) return;
 
       cards.push({
@@ -2364,7 +2653,8 @@
         gate: (document.getElementById("inpGate").value.trim() || "").toUpperCase(),
         seat: (document.getElementById("inpSeat").value.trim() || "").toUpperCase(),
         bgStyle: selectedFlightSwatch,
-        bgImage: uploadedFlightPhoto
+        bgImage: uploadedFlightPhoto,
+        boardedAt: null
       });
 
       saveAllData();
@@ -2372,9 +2662,42 @@
       closeAddWizard();
     }
 
-    /* Modale spesa carta / convalida volo */
+    function saveNewExtra() {
+      const title = document.getElementById("inpExtraTitle").value.trim();
+      if (!title) return;
+      extras.push({
+        type: document.getElementById("inpExtraType").value,
+        title,
+        subtitle: document.getElementById("inpExtraSub").value.trim(),
+        code: (document.getElementById("inpExtraCode").value.trim() || "PASS-LARP").toUpperCase()
+      });
+      saveAllData();
+      renderWallet();
+      closeAddWizard();
+    }
+
+    /* Modale spesa/ricarica/convalida */
+    function setTxMode(mode) {
+      txMode = mode;
+      const pillSpend = document.getElementById("pillSpend");
+      const pillTopup = document.getElementById("pillTopup");
+      const prefix = document.getElementById("txSignPrefix");
+      if (mode === "topup") {
+        pillTopup.classList.add("active-topup");
+        pillSpend.classList.remove("active-spend");
+        prefix.textContent = "+";
+        prefix.classList.add("plus");
+      } else {
+        pillSpend.classList.add("active-spend");
+        pillTopup.classList.remove("active-topup");
+        prefix.textContent = "−";
+        prefix.classList.remove("plus");
+      }
+    }
+
     function openPayModal(kind, index) {
       activeTarget = { kind, index };
+      setTxMode("spend");
       document.getElementById("payAmount").value = "";
       document.getElementById("payDesc").value = "";
       resetPayUI();
@@ -2384,15 +2707,22 @@
         if (!card) return;
         document.getElementById("cardExpenseBox").style.display = "block";
         updatePayHeader();
-        document.getElementById("payStatus").textContent = "Inserisci spesa e tieni premuto per autorizzare";
-      } else {
+        document.getElementById("payStatus").textContent = "Inserisci importo e tieni premuto per autorizzare";
+      } else if (kind === "flight") {
         const flight = flights[index];
         if (!flight) return;
         document.getElementById("cardExpenseBox").style.display = "none";
         document.getElementById("payItemTitle").textContent = `${flight.airline} • ${flight.flightCode}`;
         document.getElementById("payItemMeta").textContent =
           `${flight.fromIata} (${flight.depTime}) → ${flight.toIata} (${flight.arrTime}) • Posto ${flight.seat || "—"}`;
-        document.getElementById("payStatus").textContent = "Tieni premuto per simulare convalida imbarco";
+        document.getElementById("payStatus").textContent = "Tieni premuto per applicare il timbro IMBARCATO";
+      } else {
+        const ex = extras[index];
+        if (!ex) return;
+        document.getElementById("cardExpenseBox").style.display = "none";
+        document.getElementById("payItemTitle").textContent = ex.title;
+        document.getElementById("payItemMeta").textContent = `${ex.type} • ${ex.code}`;
+        document.getElementById("payStatus").textContent = "Tieni premuto per verificare il pass";
       }
 
       document.getElementById("payModal").classList.add("open");
@@ -2446,30 +2776,43 @@
 
         if (activeTarget.kind === "card") {
           const card = cards[activeTarget.index];
-          const spendVal = parseFloat(document.getElementById("payAmount").value);
-          const spendDesc = document.getElementById("payDesc").value.trim();
+          const val = parseFloat(document.getElementById("payAmount").value);
+          const desc = document.getElementById("payDesc").value.trim();
 
-          if (card && !Number.isNaN(spendVal) && spendVal > 0) {
-            card.amount = Number((Number(card.amount || 0) - spendVal).toFixed(2));
+          if (card && !Number.isNaN(val) && val > 0) {
+            const isTopup = txMode === "topup";
+            card.amount = Number(
+              (Number(card.amount || 0) + (isTopup ? val : -val)).toFixed(2)
+            );
             const nowStr = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
             card.transactions.push({
-              amount: spendVal,
-              desc: spendDesc || "Spesa senza descrizione",
+              kind: isTopup ? "topup" : "spend",
+              amount: val,
+              desc: desc || (isTopup ? "Ricarica" : "Spesa senza descrizione"),
               time: nowStr
             });
             saveAllData();
             renderWallet();
             renderAllExpenses();
             updatePayHeader();
+            const signText = isTopup ? "+ " : "− ";
             document.getElementById("payStatus").textContent =
-              `− ${formatCurrency(spendVal, card.currency)} • ${spendDesc || "Spesa"}`;
+              `${signText}${formatCurrency(val, card.currency)} • ${desc || (isTopup ? "Ricarica" : "Spesa")}`;
             document.getElementById("payAmount").value = "";
             document.getElementById("payDesc").value = "";
           } else {
-            document.getElementById("payStatus").textContent = "Pagamento simulato completato";
+            document.getElementById("payStatus").textContent = "Operazione simulata completata";
+          }
+        } else if (activeTarget.kind === "flight") {
+          const fl = flights[activeTarget.index];
+          if (fl) {
+            fl.boardedAt = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+            saveAllData();
+            renderWallet();
+            document.getElementById("payStatus").textContent = `Timbro IMBARCATO applicato (${fl.boardedAt})`;
           }
         } else {
-          document.getElementById("payStatus").textContent = "Imbarco / biglietto convalidato";
+          document.getElementById("payStatus").textContent = "Pass verificato";
         }
 
         playPaySound();
