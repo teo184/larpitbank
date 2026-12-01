@@ -119,14 +119,13 @@
       animation: fadeIn 0.18s ease;
     }
 
-    /* Barra navigazione carte */
+    /* Barra navigazione e riordino carte */
     .cards-switcher-bar {
       display: none;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
       margin-bottom: 12px;
-      padding: 8px 10px;
+      padding: 10px;
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -136,13 +135,26 @@
       display: flex;
     }
 
+    .switcher-top-row,
+    .reorder-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .switcher-btn {
       background: #1c1c1e;
       color: #ffffff;
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 13px;
+      padding: 7px 10px;
+      font-size: 12px;
       font-weight: 600;
+    }
+
+    .switcher-btn.accent-soft {
+      background: rgba(10, 132, 255, 0.18);
+      color: #64b5ff;
     }
 
     .switcher-info {
@@ -183,21 +195,27 @@
       line-height: 1.5;
     }
 
-    .card-swipe-row {
+    /* Contenitore swipe universale per carte, voli e pass extra */
+    .swipe-row {
       position: relative;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       touch-action: pan-y;
     }
 
-    .wallet-stack.stacked-mode .card-swipe-row + .card-swipe-row {
+    .wallet-stack.stacked-mode .swipe-row + .swipe-row {
       margin-top: -54px;
+    }
+
+    .flight-swipe-list .swipe-row,
+    .extra-swipe-list .swipe-row {
+      margin-bottom: 12px;
     }
 
     .swipe-underlay {
       position: absolute;
       inset: 0;
-      border-radius: 18px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       padding: 0 20px;
@@ -224,6 +242,16 @@
       opacity: 1;
     }
 
+    .swipe-surface {
+      position: relative;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .swipe-surface.dragging {
+      transition: none;
+    }
+
     .card {
       position: relative;
       min-height: 186px;
@@ -238,12 +266,6 @@
       cursor: pointer;
       background-size: cover;
       background-position: center;
-      user-select: none;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
-    }
-
-    .card.dragging {
-      transition: none;
     }
 
     .card.highlighted-card {
@@ -353,6 +375,31 @@
       width: 100%;
     }
 
+    /* Retro / Note segrete in sovraimpressione */
+    .secret-back-panel {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #1c1c1e;
+      border: 1px solid var(--line);
+    }
+
+    .secret-back-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .secret-back-body {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
     /* Boarding Pass stile Apple Wallet */
     .section-divider {
       font-size: 12px;
@@ -369,7 +416,6 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
       cursor: pointer;
-      margin-bottom: 14px;
       background-size: cover;
       background-position: center;
       position: relative;
@@ -525,9 +571,10 @@
 
     /* Card extra: tessere LARP / biglietti treno-evento */
     .extra-pass {
+      position: relative;
+      overflow: hidden;
       border-radius: 18px;
       padding: 16px 18px;
-      margin-bottom: 12px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
       cursor: pointer;
@@ -551,12 +598,55 @@
       margin-bottom: 10px;
     }
 
-    /* Libro spese + backup */
+    /* Libro spese + filtri + backup */
     .backup-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
       margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #1c1c1e;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .filter-row-selects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #1c1c1e;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
     }
 
     .tx-history {
@@ -657,6 +747,8 @@
     .overlay-card-box {
       width: 100%;
       max-width: 404px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: #121316;
       border-radius: 24px;
       padding: 16px;
@@ -786,13 +878,6 @@
       margin-top: 2px;
     }
 
-    .helper-note {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-top: 8px;
-    }
-
     .scan-sub {
       text-align: center;
       font-size: 13px;
@@ -867,12 +952,6 @@
       z-index: 1;
     }
 
-    .details-caption {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
     .section-label {
       font-size: 12px;
       font-weight: 600;
@@ -909,7 +988,8 @@
     }
 
     .field-input,
-    .field-select {
+    .field-select,
+    .field-textarea {
       width: 100%;
       background: transparent;
       border: none;
@@ -919,12 +999,21 @@
       outline: none;
     }
 
+    .field-textarea {
+      text-align: left;
+      resize: vertical;
+      min-height: 64px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
     .field-select option {
       background: #1c1c1e;
       color: #fff;
     }
 
-    .field-input::placeholder {
+    .field-input::placeholder,
+    .field-textarea::placeholder {
       color: #636366;
     }
 
@@ -1191,32 +1280,45 @@
   <!-- VISTA 1: WALLET -->
   <section class="view active" id="viewCards">
     <div class="cards-switcher-bar" id="cardsSwitcherBar">
-      <button class="switcher-btn" type="button" onclick="stepActiveCard(-1)">‹ Prec</button>
-      <div class="switcher-info" id="cardSwitcherLabel">Carta 1 / 1</div>
-      <div style="display:flex; gap:6px;">
-        <button class="switcher-btn" type="button" id="toggleStackBtn" onclick="toggleExpandedCards()">Espandi</button>
-        <button class="switcher-btn" type="button" onclick="stepActiveCard(1)">Succ ›</button>
+      <div class="switcher-top-row">
+        <button class="switcher-btn" type="button" onclick="stepActiveCard(-1)">‹ Prec</button>
+        <div class="switcher-info" id="cardSwitcherLabel">Carta 1 / 1</div>
+        <div style="display:flex; gap:6px;">
+          <button class="switcher-btn" type="button" id="toggleStackBtn" onclick="toggleExpandedCards()">Espandi</button>
+          <button class="switcher-btn" type="button" onclick="stepActiveCard(1)">Succ ›</button>
+        </div>
+      </div>
+      <div class="reorder-row">
+        <button class="switcher-btn accent-soft" style="flex:1;" type="button" onclick="moveActiveCardToTop()">
+          In cima
+        </button>
+        <button class="switcher-btn" style="flex:1;" type="button" onclick="moveActiveCardBy(-1)">
+          ↑ Su
+        </button>
+        <button class="switcher-btn" style="flex:1;" type="button" onclick="moveActiveCardBy(1)">
+          ↓ Giù
+        </button>
       </div>
     </div>
 
-    <div class="gesture-hint" id="cardGestureHint" style="display:none;">
-      Tocca per spesa/ricarica • Tieni premuto 2s per sovraimpressione • Trascina → elimina • ← per •••
+    <div class="gesture-hint" id="itemGestureHint" style="display:none;">
+      Tocca per azione • Tieni premuto 2s per sovraimpressione • Trascina → elimina • ← per •••
     </div>
 
     <div class="wallet-stack stacked-mode" id="cardStack"></div>
 
     <div id="flightsSection" style="display:none;">
       <div class="section-divider">Biglietti aerei</div>
-      <div id="flightStack"></div>
+      <div class="flight-swipe-list" id="flightStack"></div>
     </div>
 
     <div id="extrasSection" style="display:none;">
       <div class="section-divider">Tessere, treni &amp; pass LARP</div>
-      <div id="extraStack"></div>
+      <div class="extra-swipe-list" id="extraStack"></div>
     </div>
   </section>
 
-  <!-- VISTA 2: LE TUE SPESE + BACKUP -->
+  <!-- VISTA 2: LE TUE SPESE + FILTRI + BACKUP -->
   <section class="view" id="viewExpenses">
     <div class="backup-bar">
       <button class="btn-secondary-dark" style="padding:9px 10px; font-size:13px;" type="button" onclick="exportBackupJson()">
@@ -1227,29 +1329,71 @@
         <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJson(event)" />
       </label>
     </div>
+
+    <div class="filter-box">
+      <input
+        class="search-input"
+        id="txSearchInput"
+        type="search"
+        placeholder="Cerca spesa, ricarica o carta..."
+        oninput="renderAllExpenses()"
+      />
+      <div class="filter-row-selects">
+        <select class="filter-select" id="txKindFilter" onchange="renderAllExpenses()">
+          <option value="all">Tutti i movimenti</option>
+          <option value="spend">Solo spese (−)</option>
+          <option value="topup">Solo ricariche (+)</option>
+        </select>
+        <select class="filter-select" id="txCardFilter" onchange="renderAllExpenses()">
+          <option value="all">Tutte le carte</option>
+        </select>
+      </div>
+    </div>
+
     <div class="tx-history" id="allExpensesList"></div>
   </section>
 
-  <!-- SOVRAIMPRESSIONE CARTA (2s PRESSIONE PROLUNGATA) -->
-  <div class="modal center-modal" id="cardOverlayModal" onclick="handleCardOverlayBackdrop(event)">
+  <!-- SOVRAIMPRESSIONE UNIVERSALE (2s PRESSIONE PROLUNGATA + NOTE SUL RETRO) -->
+  <div class="modal center-modal" id="itemOverlayModal" onclick="handleItemOverlayBackdrop(event)">
     <div class="overlay-card-box">
-      <div id="overlayCardMount"></div>
+      <div id="overlayItemMount"></div>
+      <div class="secret-back-panel">
+        <div class="secret-back-title">Retro • Note segrete / regole</div>
+        <div class="secret-back-body" id="overlayItemNotes">Nessuna nota salvata.</div>
+      </div>
       <div class="overlay-actions-row">
-        <button class="btn-secondary-dark" type="button" onclick="overlayPaySelectedCard()">Spesa / Ricarica</button>
+        <button class="btn-secondary-dark" id="overlayPrimaryActionBtn" type="button" onclick="overlayPrimaryAction()">
+          Apri / Usa
+        </button>
         <button class="btn-secondary-dark" type="button" onclick="overlayOpenSettings()">••• Impostazioni</button>
       </div>
-      <button class="btn-close" type="button" onclick="closeCardOverlay()">Chiudi</button>
+      <button class="btn-close" type="button" onclick="closeItemOverlay()">Chiudi</button>
     </div>
   </div>
 
   <!-- IMPOSTAZIONI CARTA -->
-  <div class="modal" id="cardSettingsModal" onclick="handleCardSettingsBackdrop(event)">
+  <div class="modal" id="cardSettingsModal" onclick="handleModalBackdrop(event, 'cardSettingsModal')">
     <div class="sheet">
       <div class="grabber"></div>
       <div class="sheet-nav">
-        <button class="nav-link" type="button" onclick="closeCardSettings()">Annulla</button>
+        <button class="nav-link" type="button" onclick="closeModalById('cardSettingsModal')">Annulla</button>
         <p class="sheet-heading">Impostazioni carta</p>
         <button class="nav-link right" type="button" onclick="saveCardSettings()">Salva</button>
+      </div>
+
+      <div class="section-label">Riordino nella pila</div>
+      <div class="grouped-box">
+        <div class="field-row" style="gap:8px;">
+          <button class="switcher-btn accent-soft" style="flex:1;" type="button" onclick="reorderFromSettings('top')">
+            In cima
+          </button>
+          <button class="switcher-btn" style="flex:1;" type="button" onclick="reorderFromSettings('up')">
+            ↑ Su
+          </button>
+          <button class="switcher-btn" style="flex:1;" type="button" onclick="reorderFromSettings('down')">
+            ↓ Giù
+          </button>
+        </div>
       </div>
 
       <div class="section-label">Saldo e dettagli</div>
@@ -1276,6 +1420,17 @@
         </div>
       </div>
 
+      <div class="section-label">Note segrete sul retro</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <textarea
+            class="field-textarea"
+            id="setCardNotes"
+            placeholder="Es. PIN simulato, vincoli di gilda o appunti del personaggio..."
+          ></textarea>
+        </div>
+      </div>
+
       <div class="section-label">Aspetto carta</div>
       <div class="swatch-grid" id="settingsSwatchGrid"></div>
 
@@ -1285,8 +1440,121 @@
     </div>
   </div>
 
+  <!-- IMPOSTAZIONI BIGLIETTO AEREO -->
+  <div class="modal" id="flightSettingsModal" onclick="handleModalBackdrop(event, 'flightSettingsModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-nav">
+        <button class="nav-link" type="button" onclick="closeModalById('flightSettingsModal')">Annulla</button>
+        <p class="sheet-heading">Impostazioni volo</p>
+        <button class="nav-link right" type="button" onclick="saveFlightSettings()">Salva</button>
+      </div>
+
+      <div class="section-label">Volo e passeggero</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <label class="field-label" for="setFlightAirline">Compagnia</label>
+          <input class="field-input" id="setFlightAirline" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setFlightCode">Numero volo</label>
+          <input class="field-input" id="setFlightCode" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setFlightPassenger">Passeggero</label>
+          <input class="field-input" id="setFlightPassenger" />
+        </div>
+      </div>
+
+      <div class="section-label">Tratta e orari</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <label class="field-label" for="setFlightFrom">Partenza (IATA)</label>
+          <input class="field-input" id="setFlightFrom" maxlength="4" style="text-transform:uppercase;" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setFlightDep">Ora partenza</label>
+          <input class="field-input" id="setFlightDep" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setFlightTo">Arrivo (IATA)</label>
+          <input class="field-input" id="setFlightTo" maxlength="4" style="text-transform:uppercase;" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setFlightArr">Ora arrivo</label>
+          <input class="field-input" id="setFlightArr" />
+        </div>
+      </div>
+
+      <div class="section-label">Imbarco, gate e posto</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <label class="field-label" for="setFlightGate">Gate</label>
+          <input class="field-input" id="setFlightGate" style="text-transform:uppercase;" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setFlightSeat">Posto</label>
+          <input class="field-input" id="setFlightSeat" style="text-transform:uppercase;" />
+        </div>
+      </div>
+
+      <div class="section-label">Note segrete / retro</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <textarea class="field-textarea" id="setFlightNotes" placeholder="Es. PNR prenotazione, bagaglio, scalo o note scena..."></textarea>
+        </div>
+      </div>
+
+      <button class="btn-secondary-dark" style="width:100%; margin-top:12px;" type="button" onclick="toggleFlightBoardedFromSettings()">
+        Alterna timbro IMBARCATO
+      </button>
+      <button class="btn-danger-dark" style="width:100%; margin-top:10px;" type="button" onclick="deleteFlightFromSettings()">
+        Elimina biglietto aereo
+      </button>
+    </div>
+  </div>
+
+  <!-- IMPOSTAZIONI TESSERA / PASS EXTRA -->
+  <div class="modal" id="extraSettingsModal" onclick="handleModalBackdrop(event, 'extraSettingsModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-nav">
+        <button class="nav-link" type="button" onclick="closeModalById('extraSettingsModal')">Annulla</button>
+        <p class="sheet-heading">Impostazioni pass</p>
+        <button class="nav-link right" type="button" onclick="saveExtraSettings()">Salva</button>
+      </div>
+
+      <div class="section-label">Dettagli pass</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <label class="field-label" for="setExtraTitle">Titolo</label>
+          <input class="field-input" id="setExtraTitle" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setExtraSub">Sottotitolo</label>
+          <input class="field-input" id="setExtraSub" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setExtraCode">Codice / ID</label>
+          <input class="field-input" id="setExtraCode" style="text-transform:uppercase;" />
+        </div>
+      </div>
+
+      <div class="section-label">Note segrete / retro</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <textarea class="field-textarea" id="setExtraNotes" placeholder="Es. Regole di gilda, permessi speciali, note personaggio..."></textarea>
+        </div>
+      </div>
+
+      <button class="btn-danger-dark" style="width:100%; margin-top:16px;" type="button" onclick="deleteExtraFromSettings()">
+        Elimina pass / tessera
+      </button>
+    </div>
+  </div>
+
   <!-- WIZARD AGGIUNTA -->
-  <div class="modal" id="addModal" onclick="handleAddBackdrop(event)">
+  <div class="modal" id="addModal" onclick="handleModalBackdrop(event, 'addModal')">
     <div class="sheet">
       <div class="grabber"></div>
 
@@ -1304,7 +1572,7 @@
             <span class="option-icon">▭</span>
             <span>
               <div class="option-title">Carta di debito o di credito</div>
-              <div class="option-sub">Saldo, spese, ricariche e swipe rapidi</div>
+              <div class="option-sub">Saldo, spese, ricariche, note e swipe rapidi</div>
             </span>
           </span>
           <span style="color:var(--muted); font-size:18px;">›</span>
@@ -1420,6 +1688,13 @@
               <option value="CAD">Dollaro canadese (CA$)</option>
               <option value="AUD">Dollaro australiano (A$)</option>
             </select>
+          </div>
+        </div>
+
+        <div class="section-label">Note segrete sul retro</div>
+        <div class="grouped-box">
+          <div class="field-row">
+            <textarea class="field-textarea" id="inpCardNotes" placeholder="Appunti, PIN o regole del personaggio..."></textarea>
           </div>
         </div>
 
@@ -1569,6 +1844,13 @@
           </div>
         </div>
 
+        <div class="section-label">Note segrete sul retro</div>
+        <div class="grouped-box">
+          <div class="field-row">
+            <textarea class="field-textarea" id="inpFlightNotes" placeholder="Es. PNR prenotazione, bagaglio o note scena..."></textarea>
+          </div>
+        </div>
+
         <div class="section-label">Aspetto biglietto</div>
         <div class="swatch-grid" id="flightSwatchGrid"></div>
 
@@ -1612,12 +1894,19 @@
             <input class="field-input" id="inpExtraCode" placeholder="Es. LARP-042" />
           </div>
         </div>
+
+        <div class="section-label">Note segrete sul retro</div>
+        <div class="grouped-box">
+          <div class="field-row">
+            <textarea class="field-textarea" id="inpExtraNotes" placeholder="Es. Regole di gilda, permessi o note personaggio..."></textarea>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- MODALE SPESA/RICARICA CARTA O CONVALIDA PASS -->
-  <div class="modal" id="payModal" onclick="handlePayBackdrop(event)">
+  <div class="modal" id="payModal" onclick="handleModalBackdrop(event, 'payModal')">
     <div class="sheet pay-sheet">
       <div class="grabber"></div>
       <p class="sheet-heading" id="payItemTitle"></p>
@@ -1693,9 +1982,9 @@
       lastTouchEnd = now;
     }, { passive: false });
 
-    const STORAGE_CARDS_KEY = "larp_wallet_cards_v5";
-    const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v3";
-    const STORAGE_EXTRAS_KEY = "larp_wallet_extras_v1";
+    const STORAGE_CARDS_KEY = "larp_wallet_cards_v6";
+    const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v4";
+    const STORAGE_EXTRAS_KEY = "larp_wallet_extras_v2";
 
     const SWATCHES = [
       "linear-gradient(135deg, #0f2027, #203a43, #2c5364)",
@@ -1710,20 +1999,27 @@
 
     let cards = loadArray(STORAGE_CARDS_KEY).map((c) => ({
       ...c,
+      notes: c.notes || "",
       transactions: Array.isArray(c.transactions) ? c.transactions : []
     }));
-    let flights = loadArray(STORAGE_FLIGHTS_KEY);
-    let extras = loadArray(STORAGE_EXTRAS_KEY);
+    let flights = loadArray(STORAGE_FLIGHTS_KEY).map((f) => ({
+      ...f,
+      notes: f.notes || ""
+    }));
+    let extras = loadArray(STORAGE_EXTRAS_KEY).map((ex) => ({
+      ...ex,
+      notes: ex.notes || ""
+    }));
 
     let activeCardIndex = 0;
     let isCardsExpanded = false;
-    let overlayCardIdx = null;
-    let settingsCardIdx = null;
+    let overlayTarget = null; // { kind: 'card' | 'flight' | 'extra', index: number }
+    let settingsTargetIndex = null;
     let settingsTempSwatch = SWATCHES[0];
 
     let wizardItemType = "card";
     let activeTarget = null;
-    let txMode = "spend"; // 'spend' | 'topup'
+    let txMode = "spend";
 
     let selectedCardSwatch = SWATCHES[0];
     let uploadedCardPhoto = null;
@@ -1814,6 +2110,51 @@
       return bars;
     }
 
+    /* Riordino rapido carte */
+    function moveActiveCardToTop() {
+      if (cards.length <= 1 || activeCardIndex <= 0) return;
+      const [moved] = cards.splice(activeCardIndex, 1);
+      cards.unshift(moved);
+      activeCardIndex = 0;
+      isCardsExpanded = true;
+      saveAllData();
+      renderWallet();
+    }
+
+    function moveActiveCardBy(delta) {
+      if (cards.length <= 1) return;
+      const nextIdx = activeCardIndex + delta;
+      if (nextIdx < 0 || nextIdx >= cards.length) return;
+      const [moved] = cards.splice(activeCardIndex, 1);
+      cards.splice(nextIdx, 0, moved);
+      activeCardIndex = nextIdx;
+      isCardsExpanded = true;
+      saveAllData();
+      renderWallet();
+    }
+
+    function reorderFromSettings(direction) {
+      if (settingsTargetIndex === null || !cards[settingsTargetIndex]) return;
+      let idx = settingsTargetIndex;
+      if (direction === "top" && idx > 0) {
+        const [m] = cards.splice(idx, 1);
+        cards.unshift(m);
+        idx = 0;
+      } else if (direction === "up" && idx > 0) {
+        const [m] = cards.splice(idx, 1);
+        cards.splice(idx - 1, 0, m);
+        idx -= 1;
+      } else if (direction === "down" && idx < cards.length - 1) {
+        const [m] = cards.splice(idx, 1);
+        cards.splice(idx + 1, 0, m);
+        idx += 1;
+      }
+      activeCardIndex = idx;
+      settingsTargetIndex = idx;
+      saveAllData();
+      renderWallet();
+    }
+
     function stepActiveCard(delta) {
       if (cards.length <= 1) return;
       isCardsExpanded = true;
@@ -1848,7 +2189,75 @@
       `;
     }
 
-    function attachCardGestures(cardEl, underlayDelete, underlayOptions, idx) {
+    function renderFlightInnerHtml(f) {
+      const boardedBadge = f.boardedAt
+        ? `<span class="boarded-stamp">IMBARCATO ${escapeHtml(f.boardedAt)}</span>`
+        : "";
+      return `
+        <div class="flight-pass-inner">
+          <div class="flight-head">
+            <span class="airline-title">${escapeHtml(f.airline)}</span>
+            <div class="flight-badges">
+              ${boardedBadge}
+              <span class="flight-code-pill">${escapeHtml(f.flightCode)}</span>
+            </div>
+          </div>
+          <div class="route-row">
+            <div class="airport-box">
+              <span class="iata-code">${escapeHtml(f.fromIata)}</span>
+              <span class="city-label">${escapeHtml(f.fromCity || "")}</span>
+              <span class="time-label">${escapeHtml(f.depTime || "--:--")}</span>
+            </div>
+            <div class="plane-divider">✈</div>
+            <div class="airport-box right">
+              <span class="iata-code">${escapeHtml(f.toIata)}</span>
+              <span class="city-label">${escapeHtml(f.toCity || "")}</span>
+              <span class="time-label">${escapeHtml(f.arrTime || "--:--")}</span>
+            </div>
+          </div>
+          <div class="flight-meta-grid">
+            <div>
+              <div class="meta-cell-label">Data</div>
+              <div class="meta-cell-val">${escapeHtml(f.date || "—")}</div>
+            </div>
+            <div>
+              <div class="meta-cell-label">Imbarco</div>
+              <div class="meta-cell-val">${escapeHtml(f.boardingTime || "—")}</div>
+            </div>
+            <div>
+              <div class="meta-cell-label">Gate</div>
+              <div class="meta-cell-val">${escapeHtml(f.gate || "—")}</div>
+            </div>
+            <div>
+              <div class="meta-cell-label">Posto</div>
+              <div class="meta-cell-val">${escapeHtml(f.seat || "—")}</div>
+            </div>
+          </div>
+          <div class="pass-footer">
+            <span class="passenger-name">${escapeHtml(f.passenger || "PASSEGGERO")}</span>
+            <div class="barcode-strip">${buildBarcodeHtml(f.flightCode + f.fromIata + f.toIata)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExtraInnerHtml(ex) {
+      return `
+        <div class="extra-pass-top">
+          <span class="extra-pass-title">${escapeHtml(ex.title)}</span>
+          <span class="chip-tag">${escapeHtml(ex.type)}</span>
+        </div>
+        <div class="extra-pass-sub">${escapeHtml(ex.subtitle || "Pass LARP")}</div>
+        <div class="pass-footer">
+          <span class="passenger-name">${escapeHtml(ex.code || "PASS-LARP")}</span>
+          <div class="barcode-strip">${buildBarcodeHtml(ex.title + ex.code)}</div>
+        </div>
+      `;
+    }
+
+    /* Gesto universale: tap -> azione, hold 2s -> sovraimpressione, swipe dx -> elimina, swipe sx -> impostazioni */
+    function attachItemGestures(surfaceEl, underlayDelete, underlayOptions, kind, idx) {
+      surfaceEl.classList.add("swipe-surface");
       let startX = 0;
       let startY = 0;
       let currentDx = 0;
@@ -1857,26 +2266,26 @@
       let triggeredLongPress = false;
       let suppressNextClick = false;
 
-      const meter = cardEl.querySelector(".hold-meter");
+      const meter = surfaceEl.querySelector(".hold-meter");
 
       function resetVisual() {
         clearTimeout(longPressTimer);
         longPressTimer = null;
         if (meter) meter.classList.remove("active");
-        cardEl.classList.remove("dragging");
-        cardEl.style.transform = "";
+        surfaceEl.classList.remove("dragging");
+        surfaceEl.style.transform = "";
         underlayDelete.classList.remove("active");
         underlayOptions.classList.remove("active");
       }
 
-      cardEl.addEventListener("pointerdown", (e) => {
+      surfaceEl.addEventListener("pointerdown", (e) => {
         if (e.button !== undefined && e.button !== 0) return;
         startX = e.clientX;
         startY = e.clientY;
         currentDx = 0;
         swiping = false;
         triggeredLongPress = false;
-        cardEl.classList.add("dragging");
+        surfaceEl.classList.add("dragging");
 
         if (meter) meter.classList.add("active");
         longPressTimer = setTimeout(() => {
@@ -1884,12 +2293,12 @@
             triggeredLongPress = true;
             suppressNextClick = true;
             resetVisual();
-            openCardOverlay(idx);
+            openItemOverlay(kind, idx);
           }
         }, 2000);
       });
 
-      cardEl.addEventListener("pointermove", (e) => {
+      surfaceEl.addEventListener("pointermove", (e) => {
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
 
@@ -1905,7 +2314,7 @@
 
         if (swiping) {
           currentDx = Math.max(-130, Math.min(130, dx));
-          cardEl.style.transform = `translateX(${currentDx}px)`;
+          surfaceEl.style.transform = `translateX(${currentDx}px)`;
           underlayDelete.classList.toggle("active", currentDx > 24);
           underlayOptions.classList.toggle("active", currentDx < -24);
         }
@@ -1915,31 +2324,31 @@
         clearTimeout(longPressTimer);
         longPressTimer = null;
         if (meter) meter.classList.remove("active");
-        cardEl.classList.remove("dragging");
+        surfaceEl.classList.remove("dragging");
 
         if (swiping) {
           const finalDx = currentDx;
-          cardEl.style.transform = "";
+          surfaceEl.style.transform = "";
           underlayDelete.classList.remove("active");
           underlayOptions.classList.remove("active");
           swiping = false;
 
           if (finalDx >= 72) {
-            deleteCardAtIndex(idx);
+            deleteItem(kind, idx);
             return;
           }
           if (finalDx <= -72) {
-            openCardSettings(idx);
+            openItemSettings(kind, idx);
             return;
           }
         } else if (!triggeredLongPress) {
-          cardEl.style.transform = "";
+          surfaceEl.style.transform = "";
         }
       }
 
-      cardEl.addEventListener("pointerup", finishGesture);
-      cardEl.addEventListener("pointercancel", resetVisual);
-      cardEl.addEventListener("pointerleave", () => {
+      surfaceEl.addEventListener("pointerup", finishGesture);
+      surfaceEl.addEventListener("pointercancel", resetVisual);
+      surfaceEl.addEventListener("pointerleave", () => {
         if (!swiping) {
           clearTimeout(longPressTimer);
           longPressTimer = null;
@@ -1947,24 +2356,56 @@
         }
       });
 
-      cardEl.addEventListener("click", () => {
+      surfaceEl.addEventListener("click", () => {
         if (suppressNextClick) {
           suppressNextClick = false;
           return;
         }
-        activeCardIndex = idx;
-        openPayModal("card", idx);
+        if (kind === "card") activeCardIndex = idx;
+        openPayModal(kind, idx);
       });
     }
 
-    function deleteCardAtIndex(idx) {
-      cards.splice(idx, 1);
-      if (activeCardIndex >= cards.length) {
-        activeCardIndex = Math.max(0, cards.length - 1);
+    function deleteItem(kind, idx) {
+      if (kind === "card") {
+        cards.splice(idx, 1);
+        if (activeCardIndex >= cards.length) {
+          activeCardIndex = Math.max(0, cards.length - 1);
+        }
+      } else if (kind === "flight") {
+        flights.splice(idx, 1);
+      } else if (kind === "extra") {
+        extras.splice(idx, 1);
       }
       saveAllData();
       renderWallet();
       renderAllExpenses();
+    }
+
+    function openItemSettings(kind, idx) {
+      if (kind === "card") openCardSettings(idx);
+      else if (kind === "flight") openFlightSettings(idx);
+      else if (kind === "extra") openExtraSettings(idx);
+    }
+
+    function wrapWithSwipeRow(itemEl, kind, idx, extraRowClass = "") {
+      const row = document.createElement("div");
+      row.className = "swipe-row " + extraRowClass;
+
+      const underDelete = document.createElement("div");
+      underDelete.className = "swipe-underlay delete-bg";
+      underDelete.innerHTML = `🗑 Elimina`;
+
+      const underOptions = document.createElement("div");
+      underOptions.className = "swipe-underlay options-bg";
+      underOptions.innerHTML = `•••`;
+
+      row.appendChild(underDelete);
+      row.appendChild(underOptions);
+      row.appendChild(itemEl);
+
+      attachItemGestures(itemEl, underDelete, underOptions, kind, idx);
+      return row;
     }
 
     function renderWallet() {
@@ -1972,7 +2413,7 @@
       const switcherBar = document.getElementById("cardsSwitcherBar");
       const switcherLabel = document.getElementById("cardSwitcherLabel");
       const toggleBtn = document.getElementById("toggleStackBtn");
-      const hintEl = document.getElementById("cardGestureHint");
+      const hintEl = document.getElementById("itemGestureHint");
       const flightsSection = document.getElementById("flightsSection");
       const flightStack = document.getElementById("flightStack");
       const extrasSection = document.getElementById("extrasSection");
@@ -1982,7 +2423,8 @@
       flightStack.innerHTML = "";
       extraStack.innerHTML = "";
 
-      if (!cards.length && !flights.length && !extras.length) {
+      const hasAny = cards.length > 0 || flights.length > 0 || extras.length > 0;
+      if (!hasAny) {
         stack.innerHTML = `
           <div class="empty-state">
             Nessuna carta o pass presente.<br />
@@ -1996,7 +2438,7 @@
         return;
       }
 
-      hintEl.style.display = cards.length > 0 ? "block" : "none";
+      hintEl.style.display = "block";
 
       if (cards.length > 1) {
         switcherBar.classList.add("visible");
@@ -2009,19 +2451,6 @@
       stack.classList.toggle("stacked-mode", !isCardsExpanded && cards.length > 1);
 
       cards.forEach((c, idx) => {
-        const row = document.createElement("div");
-        row.className = "card-swipe-row";
-        row.setAttribute("data-card-row", String(idx));
-        row.style.zIndex = String(idx === activeCardIndex ? 15 : idx + 1);
-
-        const underDelete = document.createElement("div");
-        underDelete.className = "swipe-underlay delete-bg";
-        underDelete.innerHTML = `🗑 Elimina`;
-
-        const underOptions = document.createElement("div");
-        underOptions.className = "swipe-underlay options-bg";
-        underOptions.innerHTML = `•••`;
-
         const el = document.createElement("div");
         el.className = "card" + (idx === activeCardIndex && cards.length > 1 ? " highlighted-card" : "");
         applyBackgroundToElement(el, c.bgStyle, c.bgImage);
@@ -2029,13 +2458,10 @@
           ${renderCardInnerHtml(c)}
           <div class="hold-meter"><div class="hold-meter-fill"></div></div>
         `;
-
-        row.appendChild(underDelete);
-        row.appendChild(underOptions);
-        row.appendChild(el);
+        const row = wrapWithSwipeRow(el, "card", idx);
+        row.setAttribute("data-card-row", String(idx));
+        row.style.zIndex = String(idx === activeCardIndex ? 15 : idx + 1);
         stack.appendChild(row);
-
-        attachCardGestures(el, underDelete, underOptions, idx);
       });
 
       if (flights.length) {
@@ -2044,59 +2470,11 @@
           const pass = document.createElement("div");
           pass.className = "flight-pass";
           applyBackgroundToElement(pass, f.bgStyle, f.bgImage);
-
-          const boardedBadge = f.boardedAt
-            ? `<span class="boarded-stamp">IMBARCATO ${escapeHtml(f.boardedAt)}</span>`
-            : "";
-
           pass.innerHTML = `
-            <div class="flight-pass-inner">
-              <div class="flight-head">
-                <span class="airline-title">${escapeHtml(f.airline)}</span>
-                <div class="flight-badges">
-                  ${boardedBadge}
-                  <span class="flight-code-pill">${escapeHtml(f.flightCode)}</span>
-                </div>
-              </div>
-              <div class="route-row">
-                <div class="airport-box">
-                  <span class="iata-code">${escapeHtml(f.fromIata)}</span>
-                  <span class="city-label">${escapeHtml(f.fromCity || "")}</span>
-                  <span class="time-label">${escapeHtml(f.depTime || "--:--")}</span>
-                </div>
-                <div class="plane-divider">✈</div>
-                <div class="airport-box right">
-                  <span class="iata-code">${escapeHtml(f.toIata)}</span>
-                  <span class="city-label">${escapeHtml(f.toCity || "")}</span>
-                  <span class="time-label">${escapeHtml(f.arrTime || "--:--")}</span>
-                </div>
-              </div>
-              <div class="flight-meta-grid">
-                <div>
-                  <div class="meta-cell-label">Data</div>
-                  <div class="meta-cell-val">${escapeHtml(f.date || "—")}</div>
-                </div>
-                <div>
-                  <div class="meta-cell-label">Imbarco</div>
-                  <div class="meta-cell-val">${escapeHtml(f.boardingTime || "—")}</div>
-                </div>
-                <div>
-                  <div class="meta-cell-label">Gate</div>
-                  <div class="meta-cell-val">${escapeHtml(f.gate || "—")}</div>
-                </div>
-                <div>
-                  <div class="meta-cell-label">Posto</div>
-                  <div class="meta-cell-val">${escapeHtml(f.seat || "—")}</div>
-                </div>
-              </div>
-              <div class="pass-footer">
-                <span class="passenger-name">${escapeHtml(f.passenger || "PASSEGGERO")}</span>
-                <div class="barcode-strip">${buildBarcodeHtml(f.flightCode + f.fromIata + f.toIata)}</div>
-              </div>
-            </div>
+            ${renderFlightInnerHtml(f)}
+            <div class="hold-meter"><div class="hold-meter-fill"></div></div>
           `;
-          pass.onclick = () => openPayModal("flight", idx);
-          flightStack.appendChild(pass);
+          flightStack.appendChild(wrapWithSwipeRow(pass, "flight", idx));
         });
       } else {
         flightsSection.style.display = "none";
@@ -2109,64 +2487,75 @@
           box.className = "extra-pass";
           box.style.background = "linear-gradient(135deg, #241736, #3c1e63)";
           box.innerHTML = `
-            <div class="extra-pass-top">
-              <span class="extra-pass-title">${escapeHtml(ex.title)}</span>
-              <span class="chip-tag">${escapeHtml(ex.type)}</span>
-            </div>
-            <div class="extra-pass-sub">${escapeHtml(ex.subtitle || "Pass LARP")}</div>
-            <div class="pass-footer">
-              <span class="passenger-name">${escapeHtml(ex.code || "PASS-LARP")}</span>
-              <div class="barcode-strip">${buildBarcodeHtml(ex.title + ex.code)}</div>
-            </div>
+            ${renderExtraInnerHtml(ex)}
+            <div class="hold-meter"><div class="hold-meter-fill"></div></div>
           `;
-          box.onclick = () => openPayModal("extra", idx);
-          extraStack.appendChild(box);
+          extraStack.appendChild(wrapWithSwipeRow(box, "extra", idx));
         });
       } else {
         extrasSection.style.display = "none";
       }
     }
 
-    /* Sovraimpressione carta */
-    function openCardOverlay(idx) {
-      const c = cards[idx];
-      if (!c) return;
-      overlayCardIdx = idx;
-      const mount = document.getElementById("overlayCardMount");
-      mount.innerHTML = `<div class="card" style="min-height:208px; cursor:default;" id="overlayCardVisual">${renderCardInnerHtml(c)}</div>`;
-      applyBackgroundToElement(document.getElementById("overlayCardVisual"), c.bgStyle, c.bgImage);
-      document.getElementById("cardOverlayModal").classList.add("open");
-    }
+    /* Sovraimpressione universale (2s pressione prolungata) */
+    function openItemOverlay(kind, idx) {
+      overlayTarget = { kind, index: idx };
+      const mount = document.getElementById("overlayItemMount");
+      const notesEl = document.getElementById("overlayItemNotes");
+      const primaryBtn = document.getElementById("overlayPrimaryActionBtn");
 
-    function closeCardOverlay() {
-      document.getElementById("cardOverlayModal").classList.remove("open");
-    }
-
-    function handleCardOverlayBackdrop(e) {
-      if (e.target.id === "cardOverlayModal") closeCardOverlay();
-    }
-
-    function overlayPaySelectedCard() {
-      const idx = overlayCardIdx;
-      closeCardOverlay();
-      if (idx !== null && cards[idx]) {
-        openPayModal("card", idx);
+      if (kind === "card") {
+        const c = cards[idx];
+        if (!c) return;
+        mount.innerHTML = `<div class="card" style="min-height:204px; cursor:default;" id="overlayVisual">${renderCardInnerHtml(c)}</div>`;
+        applyBackgroundToElement(document.getElementById("overlayVisual"), c.bgStyle, c.bgImage);
+        notesEl.textContent = c.notes && c.notes.trim() ? c.notes.trim() : "Nessuna nota salvata per questa carta.";
+        primaryBtn.textContent = "Spesa / Ricarica";
+      } else if (kind === "flight") {
+        const f = flights[idx];
+        if (!f) return;
+        mount.innerHTML = `<div class="flight-pass" style="margin-bottom:0; cursor:default;" id="overlayVisual">${renderFlightInnerHtml(f)}</div>`;
+        applyBackgroundToElement(document.getElementById("overlayVisual"), f.bgStyle, f.bgImage);
+        notesEl.textContent = f.notes && f.notes.trim() ? f.notes.trim() : "Nessuna nota salvata per questo volo.";
+        primaryBtn.textContent = "Convalida imbarco";
+      } else {
+        const ex = extras[idx];
+        if (!ex) return;
+        mount.innerHTML = `<div class="extra-pass" style="background:linear-gradient(135deg, #241736, #3c1e63); cursor:default;">${renderExtraInnerHtml(ex)}</div>`;
+        notesEl.textContent = ex.notes && ex.notes.trim() ? ex.notes.trim() : "Nessuna nota salvata per questo pass.";
+        primaryBtn.textContent = "Verifica pass";
       }
+
+      document.getElementById("itemOverlayModal").classList.add("open");
+    }
+
+    function closeItemOverlay() {
+      document.getElementById("itemOverlayModal").classList.remove("open");
+    }
+
+    function handleItemOverlayBackdrop(e) {
+      if (e.target.id === "itemOverlayModal") closeItemOverlay();
+    }
+
+    function overlayPrimaryAction() {
+      if (!overlayTarget) return;
+      const { kind, index } = overlayTarget;
+      closeItemOverlay();
+      openPayModal(kind, index);
     }
 
     function overlayOpenSettings() {
-      const idx = overlayCardIdx;
-      closeCardOverlay();
-      if (idx !== null && cards[idx]) {
-        openCardSettings(idx);
-      }
+      if (!overlayTarget) return;
+      const { kind, index } = overlayTarget;
+      closeItemOverlay();
+      openItemSettings(kind, index);
     }
 
     /* Impostazioni carta */
     function openCardSettings(idx) {
       const c = cards[idx];
       if (!c) return;
-      settingsCardIdx = idx;
+      settingsTargetIndex = idx;
       settingsTempSwatch = c.bgStyle || SWATCHES[0];
 
       document.getElementById("setCardTitle").value = c.title || "";
@@ -2174,6 +2563,7 @@
       document.getElementById("setCardNumber").value = c.number || "";
       document.getElementById("setCardExpiry").value = c.expiry || "";
       document.getElementById("setCardAmount").value = Number(c.amount || 0);
+      document.getElementById("setCardNotes").value = c.notes || "";
 
       renderSettingsSwatches();
       document.getElementById("cardSettingsModal").classList.add("open");
@@ -2196,17 +2586,9 @@
       });
     }
 
-    function closeCardSettings() {
-      document.getElementById("cardSettingsModal").classList.remove("open");
-    }
-
-    function handleCardSettingsBackdrop(e) {
-      if (e.target.id === "cardSettingsModal") closeCardSettings();
-    }
-
     function saveCardSettings() {
-      if (settingsCardIdx === null || !cards[settingsCardIdx]) return;
-      const c = cards[settingsCardIdx];
+      if (settingsTargetIndex === null || !cards[settingsTargetIndex]) return;
+      const c = cards[settingsTargetIndex];
       const title = document.getElementById("setCardTitle").value.trim();
       const number = document.getElementById("setCardNumber").value.trim();
       if (!title || !number) {
@@ -2219,20 +2601,150 @@
       c.number = number;
       c.expiry = document.getElementById("setCardExpiry").value.trim();
       c.amount = parseFloat(document.getElementById("setCardAmount").value) || 0;
+      c.notes = document.getElementById("setCardNotes").value;
       c.bgStyle = settingsTempSwatch;
 
       saveAllData();
       renderWallet();
-      closeCardSettings();
+      renderAllExpenses();
+      closeModalById("cardSettingsModal");
     }
 
     function deleteCardFromSettings() {
-      if (settingsCardIdx === null || !cards[settingsCardIdx]) return;
-      deleteCardAtIndex(settingsCardIdx);
-      closeCardSettings();
+      if (settingsTargetIndex === null || !cards[settingsTargetIndex]) return;
+      deleteItem("card", settingsTargetIndex);
+      closeModalById("cardSettingsModal");
     }
 
-    /* Spese / ricariche + eliminazione singola */
+    /* Impostazioni volo */
+    function openFlightSettings(idx) {
+      const f = flights[idx];
+      if (!f) return;
+      settingsTargetIndex = idx;
+
+      document.getElementById("setFlightAirline").value = f.airline || "";
+      document.getElementById("setFlightCode").value = f.flightCode || "";
+      document.getElementById("setFlightPassenger").value = f.passenger || "";
+      document.getElementById("setFlightFrom").value = f.fromIata || "";
+      document.getElementById("setFlightDep").value = f.depTime || "";
+      document.getElementById("setFlightTo").value = f.toIata || "";
+      document.getElementById("setFlightArr").value = f.arrTime || "";
+      document.getElementById("setFlightGate").value = f.gate || "";
+      document.getElementById("setFlightSeat").value = f.seat || "";
+      document.getElementById("setFlightNotes").value = f.notes || "";
+
+      document.getElementById("flightSettingsModal").classList.add("open");
+    }
+
+    function saveFlightSettings() {
+      if (settingsTargetIndex === null || !flights[settingsTargetIndex]) return;
+      const f = flights[settingsTargetIndex];
+      const airline = document.getElementById("setFlightAirline").value.trim();
+      const fromIata = document.getElementById("setFlightFrom").value.trim().toUpperCase();
+      const toIata = document.getElementById("setFlightTo").value.trim().toUpperCase();
+      if (!airline || !fromIata || !toIata) {
+        alert("Compagnia, partenza e arrivo sono obbligatori.");
+        return;
+      }
+
+      f.airline = airline;
+      f.flightCode = (document.getElementById("setFlightCode").value.trim() || "VOLO").toUpperCase();
+      f.passenger = (document.getElementById("setFlightPassenger").value.trim() || "PASSEGGERO").toUpperCase();
+      f.fromIata = fromIata;
+      f.depTime = document.getElementById("setFlightDep").value.trim() || "--:--";
+      f.toIata = toIata;
+      f.arrTime = document.getElementById("setFlightArr").value.trim() || "--:--";
+      f.gate = document.getElementById("setFlightGate").value.trim().toUpperCase();
+      f.seat = document.getElementById("setFlightSeat").value.trim().toUpperCase();
+      f.notes = document.getElementById("setFlightNotes").value;
+
+      saveAllData();
+      renderWallet();
+      closeModalById("flightSettingsModal");
+    }
+
+    function toggleFlightBoardedFromSettings() {
+      if (settingsTargetIndex === null || !flights[settingsTargetIndex]) return;
+      const f = flights[settingsTargetIndex];
+      f.boardedAt = f.boardedAt
+        ? null
+        : new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+      saveAllData();
+      renderWallet();
+      closeModalById("flightSettingsModal");
+    }
+
+    function deleteFlightFromSettings() {
+      if (settingsTargetIndex === null || !flights[settingsTargetIndex]) return;
+      deleteItem("flight", settingsTargetIndex);
+      closeModalById("flightSettingsModal");
+    }
+
+    /* Impostazioni pass extra */
+    function openExtraSettings(idx) {
+      const ex = extras[idx];
+      if (!ex) return;
+      settingsTargetIndex = idx;
+
+      document.getElementById("setExtraTitle").value = ex.title || "";
+      document.getElementById("setExtraSub").value = ex.subtitle || "";
+      document.getElementById("setExtraCode").value = ex.code || "";
+      document.getElementById("setExtraNotes").value = ex.notes || "";
+
+      document.getElementById("extraSettingsModal").classList.add("open");
+    }
+
+    function saveExtraSettings() {
+      if (settingsTargetIndex === null || !extras[settingsTargetIndex]) return;
+      const ex = extras[settingsTargetIndex];
+      const title = document.getElementById("setExtraTitle").value.trim();
+      if (!title) {
+        alert("Il titolo è obbligatorio.");
+        return;
+      }
+
+      ex.title = title;
+      ex.subtitle = document.getElementById("setExtraSub").value.trim();
+      ex.code = (document.getElementById("setExtraCode").value.trim() || "PASS-LARP").toUpperCase();
+      ex.notes = document.getElementById("setExtraNotes").value;
+
+      saveAllData();
+      renderWallet();
+      closeModalById("extraSettingsModal");
+    }
+
+    function deleteExtraFromSettings() {
+      if (settingsTargetIndex === null || !extras[settingsTargetIndex]) return;
+      deleteItem("extra", settingsTargetIndex);
+      closeModalById("extraSettingsModal");
+    }
+
+    function closeModalById(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function handleModalBackdrop(e, id) {
+      if (e.target.id === id) closeModalById(id);
+    }
+
+    /* Spese / ricariche + filtri + eliminazione singola */
+    function syncCardFilterOptions() {
+      const sel = document.getElementById("txCardFilter");
+      const currentVal = sel.value;
+      sel.innerHTML = `<option value="all">Tutte le carte</option>`;
+      cards.forEach((c, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = c.title;
+        sel.appendChild(opt);
+      });
+      if ([...sel.options].some((o) => o.value === currentVal)) {
+        sel.value = currentVal;
+      } else {
+        sel.value = "all";
+      }
+    }
+
     function deleteSingleTransaction(cardIdx, txIdx) {
       const card = cards[cardIdx];
       if (!card || !Array.isArray(card.transactions) || !card.transactions[txIdx]) return;
@@ -2250,13 +2762,25 @@
     }
 
     function renderAllExpenses() {
+      syncCardFilterOptions();
       const list = document.getElementById("allExpensesList");
-      const all = [];
+      const query = (document.getElementById("txSearchInput").value || "").trim().toLowerCase();
+      const kindFilter = document.getElementById("txKindFilter").value;
+      const cardFilter = document.getElementById("txCardFilter").value;
 
+      const all = [];
       cards.forEach((c, cIdx) => {
+        if (cardFilter !== "all" && String(cIdx) !== cardFilter) return;
         (c.transactions || []).forEach((tx, tIdx) => {
+          const txKind = tx.kind === "topup" ? "topup" : "spend";
+          if (kindFilter !== "all" && txKind !== kindFilter) return;
+
+          const hay = `${tx.desc || ""} ${c.title || ""} ${tx.time || ""}`.toLowerCase();
+          if (query && !hay.includes(query)) return;
+
           all.push({
             ...tx,
+            kind: txKind,
             cIdx,
             tIdx,
             cardTitle: c.title,
@@ -2268,8 +2792,7 @@
       if (!all.length) {
         list.innerHTML = `
           <div class="empty-state">
-            Nessuna spesa o ricarica registrata.<br />
-            Tocca una carta per registrare un movimento.
+            Nessun movimento trovato con i filtri attuali.
           </div>
         `;
         return;
@@ -2324,11 +2847,16 @@
           if (Array.isArray(parsed.cards)) {
             cards = parsed.cards.map((c) => ({
               ...c,
+              notes: c.notes || "",
               transactions: Array.isArray(c.transactions) ? c.transactions : []
             }));
           }
-          if (Array.isArray(parsed.flights)) flights = parsed.flights;
-          if (Array.isArray(parsed.extras)) extras = parsed.extras;
+          if (Array.isArray(parsed.flights)) {
+            flights = parsed.flights.map((f) => ({ ...f, notes: f.notes || "" }));
+          }
+          if (Array.isArray(parsed.extras)) {
+            extras = parsed.extras.map((ex) => ({ ...ex, notes: ex.notes || "" }));
+          }
           activeCardIndex = 0;
           saveAllData();
           renderWallet();
@@ -2366,6 +2894,7 @@
       document.getElementById("inpExpiry").value = "";
       document.getElementById("inpAmount").value = "";
       document.getElementById("inpCurrency").value = "EUR";
+      document.getElementById("inpCardNotes").value = "";
       document.getElementById("inpCardBgFile").value = "";
       document.getElementById("cardPhotoPickerLabel").textContent = "Scegli dalla libreria foto";
 
@@ -2386,6 +2915,7 @@
       document.getElementById("inpBoardingTime").value = "";
       document.getElementById("inpGate").value = "";
       document.getElementById("inpSeat").value = "";
+      document.getElementById("inpFlightNotes").value = "";
       document.getElementById("inpFlightBgFile").value = "";
       document.getElementById("flightPhotoPickerLabel").textContent = "Scegli sfondo PNG/JPEG dalla libreria foto";
 
@@ -2393,6 +2923,7 @@
       document.getElementById("inpExtraTitle").value = "";
       document.getElementById("inpExtraSub").value = "";
       document.getElementById("inpExtraCode").value = "";
+      document.getElementById("inpExtraNotes").value = "";
       document.getElementById("btnNextSaveExtra").classList.add("disabled");
 
       renderSwatchGrid("cardSwatchGrid", selectedCardSwatch, Boolean(uploadedCardPhoto), (bg) => {
@@ -2424,11 +2955,7 @@
     }
 
     function closeAddWizard() {
-      document.getElementById("addModal").classList.remove("open");
-    }
-
-    function handleAddBackdrop(e) {
-      if (e.target.id === "addModal") closeAddWizard();
+      closeModalById("addModal");
     }
 
     function chooseItemType(type) {
@@ -2612,6 +3139,7 @@
       const expiry = document.getElementById("inpExpiry").value.trim();
       const amount = parseFloat(document.getElementById("inpAmount").value) || 0;
       const currency = document.getElementById("inpCurrency").value || "EUR";
+      const notes = document.getElementById("inpCardNotes").value;
       if (!title || !number) return;
 
       cards.push({
@@ -2621,6 +3149,7 @@
         expiry,
         amount,
         currency,
+        notes,
         bgStyle: selectedCardSwatch,
         bgImage: uploadedCardPhoto,
         transactions: []
@@ -2629,6 +3158,7 @@
       activeCardIndex = cards.length - 1;
       saveAllData();
       renderWallet();
+      renderAllExpenses();
       closeAddWizard();
     }
 
@@ -2652,6 +3182,7 @@
         boardingTime: document.getElementById("inpBoardingTime").value.trim() || "",
         gate: (document.getElementById("inpGate").value.trim() || "").toUpperCase(),
         seat: (document.getElementById("inpSeat").value.trim() || "").toUpperCase(),
+        notes: document.getElementById("inpFlightNotes").value,
         bgStyle: selectedFlightSwatch,
         bgImage: uploadedFlightPhoto,
         boardedAt: null
@@ -2669,7 +3200,8 @@
         type: document.getElementById("inpExtraType").value,
         title,
         subtitle: document.getElementById("inpExtraSub").value.trim(),
-        code: (document.getElementById("inpExtraCode").value.trim() || "PASS-LARP").toUpperCase()
+        code: (document.getElementById("inpExtraCode").value.trim() || "PASS-LARP").toUpperCase(),
+        notes: document.getElementById("inpExtraNotes").value
       });
       saveAllData();
       renderWallet();
@@ -2739,11 +3271,7 @@
 
     function closePayModal() {
       cancelVerification();
-      document.getElementById("payModal").classList.remove("open");
-    }
-
-    function handlePayBackdrop(e) {
-      if (e.target.id === "payModal") closePayModal();
+      closeModalById("payModal");
     }
 
     function resetPayUI() {
