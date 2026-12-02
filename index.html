@@ -537,7 +537,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(240px 150px at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 75%),
+        radial-gradient(240px 150px at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 75%),
         linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.12) 52%, rgba(0, 0, 0, 0.56) 100%);
       pointer-events: none;
       z-index: 0;
@@ -1399,8 +1399,18 @@
     .modal-title {
       font-size: 18px;
       font-weight: 700;
-      margin: 0 0 14px;
+      margin: 0 0 8px;
       text-align: center;
+    }
+
+    .wizard-step-indicator {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
     }
 
     .field {
@@ -1532,7 +1542,7 @@
       width: 100%;
       background: linear-gradient(180deg, #1b8eff 0%, var(--accent) 100%);
       color: #ffffff;
-      box-shadow: 0 6px 18px var(--accent-glow);
+      box-shadow: 0 6px 18px rgba(10, 132, 255, 0.28);
     }
 
     .btn-secondary {
@@ -1744,12 +1754,6 @@
       border-color: rgba(255, 69, 58, 0.28);
     }
 
-    .sheet-action-btn.ok-tint {
-      color: #69f08a;
-      background: rgba(48, 209, 88, 0.12);
-      border-color: rgba(48, 209, 88, 0.28);
-    }
-
     .detail-hero-preview {
       margin-bottom: 14px;
     }
@@ -1881,32 +1885,36 @@
       <h1>Wallet</h1>
     </div>
     <div class="header-actions">
-      <button type="button" class="clear-link-btn" id="clearHistoryBtn" title="Svuota storico movimenti">Svuota storico</button>
+      <button type="button" class="clear-link-btn" id="clearHistoryBtn" title="Azzera storico movimenti">Azzera storico</button>
       <button type="button" class="icon-plus-btn" id="openAddModalBtn" aria-label="Aggiungi elemento">+</button>
     </div>
   </header>
 
   <div class="top-more-dropdown" id="topMoreDropdown" role="menu">
-    <button type="button" class="dropdown-action-btn" id="menuToggleNotificationsBtn">
-      <span>Notifiche soglia</span>
-      <span class="toggle-badge" id="notifBadgeState">ON</span>
+    <button type="button" class="dropdown-action-btn" id="menuToggleMaskBtn">
+      <span>Maschera numeri carta</span>
+      <span class="toggle-badge" id="maskBadgeState">ON</span>
     </button>
-    <button type="button" class="dropdown-action-btn" id="menuSetThresholdBtn">
-      <span>Imposta soglia avviso...</span>
+    <button type="button" class="dropdown-action-btn" id="menuToggleSoundBtn">
+      <span>Suono conferma</span>
+      <span class="toggle-badge" id="soundBadgeState">ON</span>
     </button>
-    <div class="dropdown-sep"></div>
-    <button type="button" class="dropdown-action-btn" id="menuExportJsonBtn">
-      <span>Esporta dati (JSON)</span>
-    </button>
-    <button type="button" class="dropdown-action-btn" id="menuImportJsonBtn">
-      <span>Importa dati (JSON)...</span>
+    <button type="button" class="dropdown-action-btn" id="menuToggleHapticBtn">
+      <span>Vibrazione aptica</span>
+      <span class="toggle-badge" id="hapticBadgeState">ON</span>
     </button>
     <div class="dropdown-sep"></div>
-    <button type="button" class="dropdown-action-btn danger" id="menuResetDemoBtn">
-      <span>Ripristina carte predefinite</span>
+    <button type="button" class="dropdown-action-btn" id="menuCopyJsonBtn">
+      <span>Copia backup JSON</span>
+    </button>
+    <button type="button" class="dropdown-action-btn" id="menuDownloadJsonBtn">
+      <span>Scarica backup JSON</span>
+    </button>
+    <div class="dropdown-sep"></div>
+    <button type="button" class="dropdown-action-btn danger" id="menuClearHistoryBtn">
+      <span>Azzera storico movimenti</span>
     </button>
   </div>
-  <input type="file" id="importJsonFileInput" accept="application/json,.json" style="display:none" />
 
   <section id="view-cards" class="view active">
     <div class="wallet-overview-strip" id="walletOverviewStrip">
@@ -1914,7 +1922,7 @@
         <span id="overviewCardCount">0 carte</span>
         <span class="overview-pill" id="overviewPassCount">0 pass</span>
       </div>
-      <button type="button" class="overview-link-btn" id="jumpToExpensesBtn">Vedi movimenti</button>
+      <button type="button" class="overview-link-btn" id="jumpToExpensesBtn">Le tue spese</button>
     </div>
 
     <div class="cards-switcher-bar" id="cardsSwitcherBar">
@@ -1931,7 +1939,7 @@
     </div>
 
     <div class="gesture-hint" id="gestureHint">
-      Tocca carta: paga • Scorri →: elimina • Scorri ←: opzioni • Tieni premuto: dettagli
+      Tocca: paga • Scorri →: elimina • Scorri ←: opzioni • Tieni premuto: dettagli
     </div>
 
     <div class="wallet-stack" id="cardStack"></div>
@@ -1987,218 +1995,236 @@
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" id="tabCardsBtn">Portafoglio</button>
-    <button type="button" class="nav-btn" id="tabExpensesBtn">Movimenti</button>
+    <button type="button" class="nav-btn active" id="tabCardsBtn">Le tue carte</button>
+    <button type="button" class="nav-btn" id="tabExpensesBtn">Le tue spese</button>
   </nav>
 
-  <!-- Modal Aggiungi Carta / Imbarco / Pass -->
+  <!-- Modal Aggiungi Carta / Imbarco / Pass (Wizard Step 1 / 2 / 3) -->
   <div class="modal" id="addModal" aria-hidden="true">
     <div class="modal-sheet">
-      <h2 class="modal-title">Aggiungi a Wallet</h2>
-      <div class="field">
-        <label for="itemKindSelect">Tipo di elemento</label>
-        <select id="itemKindSelect">
-          <option value="card">Carta di pagamento</option>
-          <option value="flight">Carta d'imbarco (con QR Code)</option>
-          <option value="pass">Biglietto / Pass / Abbonamento (con QR Code)</option>
-        </select>
-      </div>
+      <h2 class="modal-title" id="addModalTitle">Aggiungi a Wallet</h2>
+      <div class="wizard-step-indicator" id="wizardStepIndicator">Step 1 di 3 • Tipo e Modello</div>
 
-      <div id="cardFields">
+      <div id="wizardStep1">
         <div class="field">
-          <label>Modelli di carte disponibili</label>
-          <div class="preset-grid" id="cardPresetGrid">
-            <button type="button" class="preset-tile active" data-preset="intesa_xme">
-              <span class="preset-swatch" style="background: linear-gradient(135deg, #003e82 0%, #0088d1 100%);"></span>
-              <span class="preset-meta">
-                <span class="preset-name">Intesa Sanpaolo</span>
-                <span class="preset-sub">XME Debit Card</span>
-              </span>
-            </button>
-            <button type="button" class="preset-tile" data-preset="amex_gold">
-              <span class="preset-swatch" style="background: linear-gradient(135deg, #edd282 0%, #c49a2c 100%);"></span>
-              <span class="preset-meta">
-                <span class="preset-name">American Express</span>
-                <span class="preset-sub">Gold Card</span>
-              </span>
-            </button>
-            <button type="button" class="preset-tile" data-preset="swiss_life">
-              <span class="preset-swatch" style="background: linear-gradient(135deg, #e31825 0%, #9e0913 100%);"></span>
-              <span class="preset-meta">
-                <span class="preset-name">Swiss Bankers</span>
-                <span class="preset-sub">Life Rosso</span>
-              </span>
-            </button>
-            <button type="button" class="preset-tile" data-preset="swiss_value">
-              <span class="preset-swatch" style="background: linear-gradient(135deg, #eef1f3 0%, #c2c7cc 100%);"></span>
-              <span class="preset-meta">
-                <span class="preset-name">Swiss Bankers</span>
-                <span class="preset-sub">Value Argento</span>
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="bankSelect">Istituto bancario</label>
-          <select id="bankSelect">
-            <option value="Intesa Sanpaolo">Intesa Sanpaolo</option>
-            <option value="American Express">American Express</option>
-            <option value="Swiss Bankers">Swiss Bankers</option>
-            <option value="UniCredit">UniCredit</option>
-            <option value="Revolut">Revolut</option>
-            <option value="Fineco">Fineco</option>
-            <option value="N26">N26</option>
-            <option value="Banca Mediolanum">Banca Mediolanum</option>
-            <option value="Poste Italiane">Poste Italiane</option>
-            <option value="ING">ING</option>
-            <option value="Buddy">Buddy</option>
-            <option value="__custom__">Altro istituto...</option>
+          <label for="itemKindSelect">Tipo di elemento</label>
+          <select id="itemKindSelect">
+            <option value="card">Carta di pagamento</option>
+            <option value="flight">Carta d'imbarco (con QR Code)</option>
+            <option value="pass">Biglietto / Pass / Abbonamento (con QR Code)</option>
           </select>
         </div>
 
-        <div class="field" id="customBankNameWrap" style="display:none;">
-          <label for="customBankNameInput">Nome altro istituto</label>
-          <input type="text" id="customBankNameInput" placeholder="Es. Banco BPM, Hype, Satispay..." />
-        </div>
-
-        <div class="field">
-          <label for="cardLabelInput">Nome o linea carta</label>
-          <input type="text" id="cardLabelInput" placeholder="Es. XME Debit Card, Gold, Life, Value" />
-        </div>
-
-        <div class="field-row-2">
+        <div id="step1CardPresets">
           <div class="field">
-            <label for="last4Input">Ultime 4 cifre</label>
-            <input type="text" id="last4Input" maxlength="4" inputmode="numeric" placeholder="1234" />
+            <label>Modelli di carte disponibili</label>
+            <div class="preset-grid" id="cardPresetGrid">
+              <button type="button" class="preset-tile active" data-preset="intesa_xme">
+                <span class="preset-swatch" style="background: linear-gradient(135deg, #003e82 0%, #0088d1 100%);"></span>
+                <span class="preset-meta">
+                  <span class="preset-name">Intesa Sanpaolo</span>
+                  <span class="preset-sub">XME Debit Card</span>
+                </span>
+              </button>
+              <button type="button" class="preset-tile" data-preset="amex_gold">
+                <span class="preset-swatch" style="background: linear-gradient(135deg, #edd282 0%, #c49a2c 100%);"></span>
+                <span class="preset-meta">
+                  <span class="preset-name">American Express</span>
+                  <span class="preset-sub">Gold Card</span>
+                </span>
+              </button>
+              <button type="button" class="preset-tile" data-preset="swiss_life">
+                <span class="preset-swatch" style="background: linear-gradient(135deg, #e31825 0%, #9e0913 100%);"></span>
+                <span class="preset-meta">
+                  <span class="preset-name">Swiss Bankers</span>
+                  <span class="preset-sub">Life</span>
+                </span>
+              </button>
+              <button type="button" class="preset-tile" data-preset="swiss_value">
+                <span class="preset-swatch" style="background: linear-gradient(135deg, #eef1f3 0%, #c2c7cc 100%);"></span>
+                <span class="preset-meta">
+                  <span class="preset-name">Swiss Bankers</span>
+                  <span class="preset-sub">Value</span>
+                </span>
+              </button>
+            </div>
           </div>
-          <div class="field">
-            <label for="balanceInput">Saldo (€)</label>
-            <input type="number" id="balanceInput" step="0.01" inputmode="decimal" placeholder="1500.00" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="cardNetworkSelect">Circuito</label>
-          <select id="cardNetworkSelect">
-            <option value="Visa / Bancomat">Visa / Bancomat</option>
-            <option value="American Express">American Express</option>
-            <option value="Mastercard">Mastercard</option>
-            <option value="Visa">Visa</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="cardImageFile">Immagine carta (PNG, JPG, WebP — ritaglio bordi &amp; nitidezza)</label>
-          <div class="file-upload-row">
-            <button type="button" class="file-upload-btn" id="pickCardImageBtn">Carica immagine</button>
-            <button type="button" class="file-upload-btn" id="clearCardImageBtn" style="display:none;">Rimuovi foto</button>
-            <span class="file-upload-status" id="cardImageStatus">Nessuna foto caricata</span>
-          </div>
-          <input type="file" id="cardImageFile" accept="image/png,image/jpeg,image/webp" style="display:none;" />
-        </div>
-
-        <div class="field">
-          <label for="cardSecretNoteInput">Note private sul retro carta (opzionale)</label>
-          <input type="text" id="cardSecretNoteInput" placeholder="Es. IBAN o promemoria personale" />
         </div>
       </div>
 
-      <div id="flightFields" style="display:none;">
-        <div class="field-row-2">
+      <div id="wizardStep2" style="display:none;">
+        <div id="step2CardFields">
           <div class="field">
-            <label for="airlineInput">Compagnia aerea</label>
-            <input type="text" id="airlineInput" placeholder="Es. ITA Airways" />
+            <label for="bankSelect">Istituto bancario</label>
+            <select id="bankSelect">
+              <option value="Intesa Sanpaolo">Intesa Sanpaolo</option>
+              <option value="American Express">American Express</option>
+              <option value="Swiss Bankers">Swiss Bankers</option>
+              <option value="UniCredit">UniCredit</option>
+              <option value="Revolut">Revolut</option>
+              <option value="Fineco">Fineco</option>
+              <option value="N26">N26</option>
+              <option value="Banca Mediolanum">Banca Mediolanum</option>
+              <option value="Poste Italiane">Poste Italiane</option>
+              <option value="ING">ING</option>
+              <option value="Buddy">Buddy</option>
+              <option value="__custom__">Altro istituto...</option>
+            </select>
           </div>
-          <div class="field">
-            <label for="flightCodeInput">Codice volo</label>
-            <input type="text" id="flightCodeInput" placeholder="Es. AZ 2042" />
-          </div>
-        </div>
-        <div class="field-row-2">
-          <div class="field">
-            <label for="fromAirportInput">Partenza (IATA)</label>
-            <input type="text" id="fromAirportInput" maxlength="3" placeholder="FCO" style="text-transform:uppercase;" />
-          </div>
-          <div class="field">
-            <label for="toAirportInput">Arrivo (IATA)</label>
-            <input type="text" id="toAirportInput" maxlength="3" placeholder="LIN" style="text-transform:uppercase;" />
-          </div>
-        </div>
-        <div class="field-row-2">
-          <div class="field">
-            <label for="fromCityInput">Città partenza</label>
-            <input type="text" id="fromCityInput" placeholder="Roma" />
-          </div>
-          <div class="field">
-            <label for="toCityInput">Città arrivo</label>
-            <input type="text" id="toCityInput" placeholder="Milano" />
-          </div>
-        </div>
-        <div class="field-row-2">
-          <div class="field">
-            <label for="depTimeInput">Orario partenza</label>
-            <input type="text" id="depTimeInput" placeholder="08:30" />
-          </div>
-          <div class="field">
-            <label for="arrTimeInput">Orario arrivo</label>
-            <input type="text" id="arrTimeInput" placeholder="09:40" />
-          </div>
-        </div>
-        <div class="field-row-3">
-          <div class="field">
-            <label for="gateInput">Gate</label>
-            <input type="text" id="gateInput" placeholder="B14" />
-          </div>
-          <div class="field">
-            <label for="seatInput">Posto</label>
-            <input type="text" id="seatInput" placeholder="07A" />
-          </div>
-          <div class="field">
-            <label for="groupInput">Gruppo</label>
-            <input type="text" id="groupInput" placeholder="2" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="passengerInput">Passeggero</label>
-          <input type="text" id="passengerInput" placeholder="MARIO ROSSI" />
-        </div>
-      </div>
 
-      <div id="extraPassFields" style="display:none;">
-        <div class="field-row-2">
-          <div class="field">
-            <label for="extraTitleInput">Titolo pass / biglietto</label>
-            <input type="text" id="extraTitleInput" placeholder="Es. Frecciarossa 9518" />
+          <div class="field" id="customBankNameWrap" style="display:none;">
+            <label for="customBankNameInput">Nome altro istituto</label>
+            <input type="text" id="customBankNameInput" placeholder="Es. Banco BPM, Hype, Satispay..." />
           </div>
+
           <div class="field">
-            <label for="extraCategoryInput">Categoria</label>
-            <input type="text" id="extraCategoryInput" placeholder="Es. Treno / Evento / Palestra" />
+            <label for="cardLabelInput">Nome o linea carta</label>
+            <input type="text" id="cardLabelInput" placeholder="Es. XME Debit Card, Gold, Life, Value" />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label for="last4Input">Ultime 4 cifre</label>
+              <input type="text" id="last4Input" maxlength="4" inputmode="numeric" placeholder="1234" />
+            </div>
+            <div class="field">
+              <label for="balanceInput">Saldo (€)</label>
+              <input type="number" id="balanceInput" step="0.01" inputmode="decimal" placeholder="1500.00" />
+            </div>
           </div>
         </div>
-        <div class="field-row-2">
+
+        <div id="step2FlightFields" style="display:none;">
+          <div class="field-row-2">
+            <div class="field">
+              <label for="airlineInput">Compagnia aerea</label>
+              <input type="text" id="airlineInput" placeholder="Es. ITA Airways" />
+            </div>
+            <div class="field">
+              <label for="flightCodeInput">Codice volo</label>
+              <input type="text" id="flightCodeInput" placeholder="Es. AZ 2042" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field">
+              <label for="fromAirportInput">Partenza (IATA)</label>
+              <input type="text" id="fromAirportInput" maxlength="3" placeholder="FCO" style="text-transform:uppercase;" />
+            </div>
+            <div class="field">
+              <label for="toAirportInput">Arrivo (IATA)</label>
+              <input type="text" id="toAirportInput" maxlength="3" placeholder="LIN" style="text-transform:uppercase;" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field">
+              <label for="fromCityInput">Città partenza</label>
+              <input type="text" id="fromCityInput" placeholder="Roma" />
+            </div>
+            <div class="field">
+              <label for="toCityInput">Città arrivo</label>
+              <input type="text" id="toCityInput" placeholder="Milano" />
+            </div>
+          </div>
+        </div>
+
+        <div id="step2PassFields" style="display:none;">
+          <div class="field-row-2">
+            <div class="field">
+              <label for="extraTitleInput">Titolo pass / biglietto</label>
+              <input type="text" id="extraTitleInput" placeholder="Es. Frecciarossa 9518" />
+            </div>
+            <div class="field">
+              <label for="extraCategoryInput">Categoria</label>
+              <input type="text" id="extraCategoryInput" placeholder="Es. Treno / Evento / Palestra" />
+            </div>
+          </div>
           <div class="field">
             <label for="extraSubtitleInput">Dettaglio / Data / Ora</label>
             <input type="text" id="extraSubtitleInput" placeholder="Es. 18:15 • Carrozza 4 • Posto 12B" />
           </div>
+        </div>
+      </div>
+
+      <div id="wizardStep3" style="display:none;">
+        <div id="step3CardFields">
+          <div class="field">
+            <label for="cardNetworkSelect">Circuito</label>
+            <select id="cardNetworkSelect">
+              <option value="Visa / Bancomat">Visa / Bancomat</option>
+              <option value="American Express">American Express</option>
+              <option value="Mastercard">Mastercard</option>
+              <option value="Visa">Visa</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cardImageFile">Immagine carta (PNG, JPG, WebP — ritaglio bordi &amp; nitidezza)</label>
+            <div class="file-upload-row">
+              <button type="button" class="file-upload-btn" id="pickCardImageBtn">Carica immagine</button>
+              <button type="button" class="file-upload-btn" id="clearCardImageBtn" style="display:none;">Rimuovi foto</button>
+              <span class="file-upload-status" id="cardImageStatus">Nessuna foto caricata</span>
+            </div>
+            <input type="file" id="cardImageFile" accept="image/png,image/jpeg,image/webp" style="display:none;" />
+          </div>
+
+          <div class="field">
+            <label for="cardSecretNoteInput">Note private sul retro carta (opzionale)</label>
+            <input type="text" id="cardSecretNoteInput" placeholder="Es. IBAN o promemoria personale" />
+          </div>
+        </div>
+
+        <div id="step3FlightFields" style="display:none;">
+          <div class="field-row-2">
+            <div class="field">
+              <label for="depTimeInput">Orario partenza</label>
+              <input type="text" id="depTimeInput" placeholder="08:30" />
+            </div>
+            <div class="field">
+              <label for="arrTimeInput">Orario arrivo</label>
+              <input type="text" id="arrTimeInput" placeholder="09:40" />
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="gateInput">Gate</label>
+              <input type="text" id="gateInput" placeholder="B14" />
+            </div>
+            <div class="field">
+              <label for="seatInput">Posto</label>
+              <input type="text" id="seatInput" placeholder="07A" />
+            </div>
+            <div class="field">
+              <label for="groupInput">Gruppo</label>
+              <input type="text" id="groupInput" placeholder="2" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="passengerInput">Passeggero</label>
+            <input type="text" id="passengerInput" placeholder="MARIO ROSSI" />
+          </div>
+        </div>
+
+        <div id="step3PassFields" style="display:none;">
           <div class="field">
             <label for="extraHolderInput">Intestatario</label>
             <input type="text" id="extraHolderInput" placeholder="MARIO ROSSI" />
           </div>
-        </div>
-        <div class="field">
-          <label for="extraThemeSelect">Colore pass</label>
-          <select id="extraThemeSelect">
-            <option value="emerald">Verde smeraldo</option>
-            <option value="violet">Viola sera</option>
-            <option value="amber">Ambra caldo</option>
-            <option value="ocean">Oceano blu</option>
-          </select>
+          <div class="field">
+            <label for="extraThemeSelect">Colore pass</label>
+            <select id="extraThemeSelect">
+              <option value="emerald">Verde smeraldo</option>
+              <option value="violet">Viola sera</option>
+              <option value="amber">Ambra caldo</option>
+              <option value="ocean">Oceano blu</option>
+            </select>
+          </div>
         </div>
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn-primary" id="saveItemBtn">Salva in Wallet</button>
+        <button type="button" class="btn-primary" id="wizardNextBtn">Avanti</button>
+        <button type="button" class="btn-primary" id="saveItemBtn" style="display:none;">Salva in Wallet</button>
+        <button type="button" class="btn-secondary" id="wizardBackBtn" style="display:none;">Indietro</button>
         <button type="button" class="btn-secondary" id="cancelAddModalBtn">Annulla</button>
       </div>
     </div>
@@ -2437,11 +2463,11 @@
 
   <script>
     const STORAGE_KEYS = {
-      cards: "wallet_demo_cards_v4",
-      flights: "wallet_demo_flights_v4",
-      passes: "wallet_demo_passes_v4",
-      tx: "wallet_demo_tx_v4",
-      prefs: "wallet_demo_prefs_v4"
+      cards: "wallet_home_cards_v5",
+      flights: "wallet_home_flights_v5",
+      passes: "wallet_home_passes_v5",
+      tx: "wallet_home_tx_v5",
+      prefs: "wallet_home_prefs_v5"
     };
 
     const KNOWN_BANKS = [
@@ -2459,10 +2485,11 @@
     ];
 
     /**
-     * Genera grafica ad alta risoluzione (senza chip stampato sullo sfondo, poiché l'app usa l'unico .emv-chip)
-     * e senza bordi bianchi o neri esterni.
+     * Genera ad alta risoluzione su canvas in memoria i 4 sfondi modello
+     * (Intesa Sanpaolo XME Debit Card, American Express Gold, Swiss Bankers Life e Value)
+     * senza bordi esterni bianchi/neri e senza chip EMV stampato sullo sfondo.
      */
-    function buildCardArtworkDataUrl(presetKey, bankName, labelText, networkText) {
+    function buildCardArtworkDataUrl(presetKey) {
       const canvas = document.createElement("canvas");
       const dpr = 2;
       const width = 900;
@@ -2473,7 +2500,6 @@
       ctx.scale(dpr, dpr);
 
       if (presetKey === "amex_gold") {
-        // American Express Gold dorata ad alta risoluzione, senza bordi esterni e senza chip stampato
         const goldGrad = ctx.createLinearGradient(0, 0, width, height);
         goldGrad.addColorStop(0, "#EED488");
         goldGrad.addColorStop(0.35, "#D6B142");
@@ -2482,7 +2508,6 @@
         ctx.fillStyle = goldGrad;
         ctx.fillRect(0, 0, width, height);
 
-        // Pattern sottile guilloché
         ctx.save();
         ctx.strokeStyle = "rgba(74, 52, 8, 0.14)";
         ctx.lineWidth = 1.2;
@@ -2497,12 +2522,10 @@
         }
         ctx.restore();
 
-        // Cornice interna elegante
         ctx.strokeStyle = "rgba(58, 39, 5, 0.42)";
         ctx.lineWidth = 3;
         ctx.strokeRect(24, 24, width - 48, height - 48);
 
-        // Emblema centrale sobrio
         ctx.save();
         ctx.translate(width / 2, height / 2 - 4);
         ctx.strokeStyle = "rgba(48, 32, 4, 0.45)";
@@ -2530,7 +2553,6 @@
         ctx.textAlign = "center";
         ctx.fillText("MEMBER SINCE", width / 2 + 170, height / 2 + 24);
       } else if (presetKey === "swiss_life" || presetKey === "swiss_value") {
-        // Swiss Bankers Life (rosso) e Swiss Bankers Value (grigio argento) con montagne geometriche, senza chip stampato
         const isLife = presetKey === "swiss_life";
         const bgGrad = ctx.createLinearGradient(0, 0, width, height);
         if (isLife) {
@@ -2545,7 +2567,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
 
-        // Triangoli geometrici alpini
         const peaks = [
           [0, height, 150, 340, 310, 460],
           [150, 340, 480, 295, 310, 460],
@@ -2572,7 +2593,6 @@
           ctx.stroke();
         });
 
-        // Vetta innevata Matterhorn
         ctx.beginPath();
         ctx.moveTo(750, 115);
         ctx.lineTo(815, 245);
@@ -2581,7 +2601,6 @@
         ctx.fillStyle = isLife ? "rgba(255, 255, 255, 0.34)" : "rgba(255, 255, 255, 0.72)";
         ctx.fill();
       } else {
-        // Intesa Sanpaolo XME Debit Card blu con raggi/onde geometriche, senza chip stampato
         const blueGrad = ctx.createLinearGradient(0, 0, width, height);
         blueGrad.addColorStop(0, "#003B7E");
         blueGrad.addColorStop(0.52, "#0064B5");
@@ -2602,7 +2621,6 @@
         ctx.restore();
       }
 
-      // Sfumatura sottile in alto e in basso per leggibilità
       const topFade = ctx.createLinearGradient(0, 0, 0, 120);
       topFade.addColorStop(0, "rgba(0,0,0,0.22)");
       topFade.addColorStop(1, "rgba(0,0,0,0)");
@@ -2613,8 +2631,8 @@
     }
 
     /**
-     * Ritaglia bordi esterni bianchi/neri superflui e fa upscaling/nitidezza tramite canvas
-     * quando l'utente carica un file PNG, JPG o WebP personalizzato.
+     * Ritaglia i bordi esterni bianchi/neri e fa upscaling/nitidezza tramite canvas
+     * per le immagini caricate dall'utente (PNG, JPEG, WebP).
      */
     function processUploadedCardImage(file) {
       return new Promise((resolve, reject) => {
@@ -2627,7 +2645,6 @@
             const srcW = img.naturalWidth || img.width;
             const srcH = img.naturalHeight || img.height;
 
-            // Ritaglio del 5% per lato per eliminare eventuali bordi esterni bianchi o neri
             const cropX = Math.round(srcW * 0.05);
             const cropY = Math.round(srcH * 0.05);
             const cropW = Math.max(10, srcW - cropX * 2);
@@ -2642,7 +2659,6 @@
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = "high";
 
-            // Adatta il ritaglio al rapporto 1.586:1 senza bande nere/bianche
             const srcRatio = cropW / cropH;
             const dstRatio = targetW / targetH;
             let sx = cropX;
@@ -2706,130 +2722,10 @@
       }
     };
 
-    const defaultCards = [
-      {
-        id: "card-intesa-xme",
-        preset: "intesa_xme",
-        bank: "Intesa Sanpaolo",
-        label: "XME Debit Card",
-        last4: "1234",
-        network: "Visa / Bancomat",
-        balance: 3420.50,
-        bgImage: buildCardArtworkDataUrl("intesa_xme"),
-        textColor: "#ffffff",
-        accent: "#0072ce",
-        status: "active",
-        secretNote: ""
-      },
-      {
-        id: "card-amex-gold",
-        preset: "amex_gold",
-        bank: "American Express",
-        label: "Gold Card",
-        last4: "8094",
-        network: "American Express",
-        balance: 6850.00,
-        bgImage: buildCardArtworkDataUrl("amex_gold"),
-        textColor: "#261a03",
-        accent: "#d4af37",
-        status: "active",
-        secretNote: ""
-      },
-      {
-        id: "card-swiss-life",
-        preset: "swiss_life",
-        bank: "Swiss Bankers",
-        label: "Life",
-        last4: "5519",
-        network: "Mastercard",
-        balance: 1940.80,
-        bgImage: buildCardArtworkDataUrl("swiss_life"),
-        textColor: "#ffffff",
-        accent: "#e31825",
-        status: "active",
-        secretNote: ""
-      },
-      {
-        id: "card-swiss-value",
-        preset: "swiss_value",
-        bank: "Swiss Bankers",
-        label: "Value",
-        last4: "3702",
-        network: "Mastercard",
-        balance: 1125.00,
-        bgImage: buildCardArtworkDataUrl("swiss_value"),
-        textColor: "#14151a",
-        accent: "#8e969e",
-        status: "active",
-        secretNote: ""
-      }
-    ];
-
-    const defaultFlights = [
-      {
-        id: "flight-demo-1",
-        airline: "ITA Airways",
-        flightCode: "AZ 2042",
-        fromCode: "FCO",
-        toCode: "LIN",
-        fromCity: "Roma Fiumicino",
-        toCity: "Milano Linate",
-        depTime: "08:30",
-        arrTime: "09:40",
-        gate: "B14",
-        seat: "07A",
-        group: "2",
-        passenger: "MARIO ROSSI",
-        boarded: false
-      }
-    ];
-
-    const defaultExtraPasses = [
-      {
-        id: "pass-demo-1",
-        title: "Frecciarossa 9518",
-        category: "Treno Alta Velocità",
-        subtitle: "18:15 • Carrozza 4 • Posto 12B",
-        holder: "MARIO ROSSI",
-        theme: "ocean"
-      }
-    ];
-
-    const defaultTx = [
-      {
-        id: "tx-demo-1",
-        cardId: "card-intesa-xme",
-        cardName: "Intesa Sanpaolo •• 1234",
-        desc: "Esselunga Superstore",
-        category: "Alimentari",
-        amount: 64.30,
-        type: "expense",
-        date: "Oggi, 14:20"
-      },
-      {
-        id: "tx-demo-2",
-        cardId: "card-amex-gold",
-        cardName: "American Express •• 8094",
-        desc: "Apple Store Online",
-        category: "Shopping",
-        amount: 249.00,
-        type: "expense",
-        date: "Ieri, 18:42"
-      },
-      {
-        id: "tx-demo-3",
-        cardId: "card-swiss-life",
-        cardName: "Swiss Bankers •• 5519",
-        desc: "Ricarica viaggio",
-        category: "Ricarica",
-        amount: 500.00,
-        type: "income",
-        date: "29 Nov, 09:15"
-      }
-    ];
-
     const defaultPrefs = {
-      notificationsEnabled: true,
+      maskNumbers: true,
+      soundEnabled: true,
+      hapticEnabled: true,
       lowBalanceThreshold: 100,
       stackMode: false
     };
@@ -2872,8 +2768,9 @@
       }
     }
 
-    let cards = loadJSON(STORAGE_KEYS.cards, defaultCards);
-    if (!Array.isArray(cards) || cards.length === 0) cards = [...defaultCards];
+    // Stato iniziale vuoto di default finché l'utente non aggiunge elementi o ricarica da localStorage
+    let cards = loadJSON(STORAGE_KEYS.cards, []);
+    if (!Array.isArray(cards)) cards = [];
     cards = cards.map((c) => {
       const hasCustom = Boolean(c.hasCustomImage && c.bgImage);
       const presetKey = c.preset && CARD_PRESETS[c.preset] ? c.preset : "intesa_xme";
@@ -2887,14 +2784,14 @@
       };
     });
 
-    let flights = loadJSON(STORAGE_KEYS.flights, defaultFlights);
-    if (!Array.isArray(flights)) flights = [...defaultFlights];
+    let flights = loadJSON(STORAGE_KEYS.flights, []);
+    if (!Array.isArray(flights)) flights = [];
 
-    let extraPasses = loadJSON(STORAGE_KEYS.passes, defaultExtraPasses);
-    if (!Array.isArray(extraPasses)) extraPasses = [...defaultExtraPasses];
+    let extraPasses = loadJSON(STORAGE_KEYS.passes, []);
+    if (!Array.isArray(extraPasses)) extraPasses = [];
 
-    let transactions = loadJSON(STORAGE_KEYS.tx, defaultTx);
-    if (!Array.isArray(transactions)) transactions = [...defaultTx];
+    let transactions = loadJSON(STORAGE_KEYS.tx, []);
+    if (!Array.isArray(transactions)) transactions = [];
 
     let prefs = { ...defaultPrefs, ...loadJSON(STORAGE_KEYS.prefs, defaultPrefs) };
 
@@ -2907,10 +2804,10 @@
     let activeFlightId = null;
     let activeExtraPassId = null;
     let nfcTimer = null;
-    let nfcResetTimer = null;
     let undoTimer = null;
     let lastUndoAction = null;
 
+    let wizardStep = 1;
     let draftCardPreset = "intesa_xme";
     let draftCardCustomImage = null;
     let editCardCustomImage = null;
@@ -2998,6 +2895,38 @@
       }
     }
 
+    function triggerHaptic(pattern = 14) {
+      if (!prefs.hapticEnabled) return;
+      try {
+        if (navigator && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
+      } catch {}
+    }
+
+    function playConfirmTone() {
+      if (!prefs.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.17);
+        setTimeout(() => {
+          try { ctx.close(); } catch {}
+        }, 250);
+      } catch {}
+    }
+
     function persistAll() {
       saveJSON(STORAGE_KEYS.cards, cards);
       saveJSON(STORAGE_KEYS.flights, flights);
@@ -3010,6 +2939,11 @@
       const num = Number(n) || 0;
       const sign = num < 0 ? "-" : "";
       return sign + Math.abs(num).toFixed(2).replace(".", ",") + " €";
+    }
+
+    function formatCardNumberDisplay(last4) {
+      const clean = (String(last4 || "0000").replace(/\D/g, "") || "0000").slice(0, 4).padStart(4, "0");
+      return prefs.maskNumbers ? `•••• ${clean}` : `4532 •••• •••• ${clean}`;
     }
 
     function formatDateNow() {
@@ -3030,7 +2964,7 @@
     function getBalanceAlertState(balance) {
       const num = Number(balance) || 0;
       if (num < 0) return "negative";
-      if (prefs.notificationsEnabled && num < Number(prefs.lowBalanceThreshold || 0)) {
+      if (num < Number(prefs.lowBalanceThreshold || 0)) {
         return "low-threshold";
       }
       return "normal";
@@ -3049,6 +2983,7 @@
 
       lastUndoAction = undoCallback;
       textEl.textContent = message;
+      btnEl.style.display = typeof undoCallback === "function" ? "inline-block" : "none";
       toast.classList.add("visible");
 
       undoTimer = setTimeout(() => {
@@ -3145,21 +3080,26 @@
       return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" aria-label="QR Code">${rects}</svg>`;
     }
 
+    // Menu in alto a sinistra
     const moreDotsBtn = document.getElementById("moreDotsBtn");
     const topMoreDropdown = document.getElementById("topMoreDropdown");
-    const menuToggleNotificationsBtn = document.getElementById("menuToggleNotificationsBtn");
-    const menuSetThresholdBtn = document.getElementById("menuSetThresholdBtn");
-    const menuExportJsonBtn = document.getElementById("menuExportJsonBtn");
-    const menuImportJsonBtn = document.getElementById("menuImportJsonBtn");
-    const menuResetDemoBtn = document.getElementById("menuResetDemoBtn");
-    const importJsonFileInput = document.getElementById("importJsonFileInput");
+    const menuToggleMaskBtn = document.getElementById("menuToggleMaskBtn");
+    const menuToggleSoundBtn = document.getElementById("menuToggleSoundBtn");
+    const menuToggleHapticBtn = document.getElementById("menuToggleHapticBtn");
+    const menuCopyJsonBtn = document.getElementById("menuCopyJsonBtn");
+    const menuDownloadJsonBtn = document.getElementById("menuDownloadJsonBtn");
+    const menuClearHistoryBtn = document.getElementById("menuClearHistoryBtn");
+
+    function setBadgeState(el, isOn) {
+      if (!el) return;
+      el.textContent = isOn ? "ON" : "OFF";
+      el.classList.toggle("off", !isOn);
+    }
 
     function syncMoreMenuUI() {
-      const badge = document.getElementById("notifBadgeState");
-      if (badge) {
-        badge.textContent = prefs.notificationsEnabled ? "ON" : "OFF";
-        badge.classList.toggle("off", !prefs.notificationsEnabled);
-      }
+      setBadgeState(document.getElementById("maskBadgeState"), Boolean(prefs.maskNumbers));
+      setBadgeState(document.getElementById("soundBadgeState"), Boolean(prefs.soundEnabled));
+      setBadgeState(document.getElementById("hapticBadgeState"), Boolean(prefs.hapticEnabled));
     }
 
     function openTopMoreMenu() {
@@ -3185,52 +3125,68 @@
       }
     });
 
-    menuToggleNotificationsBtn.addEventListener("click", () => {
-      prefs.notificationsEnabled = !prefs.notificationsEnabled;
+    menuToggleMaskBtn.addEventListener("click", () => {
+      prefs.maskNumbers = !prefs.maskNumbers;
       persistAll();
       syncMoreMenuUI();
       renderCards();
       if (activePayCardId) refreshPayModalPreview(activePayCardId);
-      showUndoToast(
-        prefs.notificationsEnabled
-          ? `Avvisi soglia attivi (${formatEuro(prefs.lowBalanceThreshold)})`
-          : "Avvisi soglia disattivati",
-        null
-      );
       closeTopMoreMenu();
     });
 
-    menuSetThresholdBtn.addEventListener("click", () => {
-      closeTopMoreMenu();
-      const input = prompt(
-        "Inserisci la soglia di avviso saldo basso (€):",
-        String(prefs.lowBalanceThreshold ?? 100)
-      );
-      if (input === null) return;
-      const parsed = parseFloat(String(input).replace(",", "."));
-      if (Number.isNaN(parsed) || parsed < 0) {
-        showUndoToast("Valore soglia non valido", null);
-        return;
-      }
-      prefs.lowBalanceThreshold = parsed;
-      prefs.notificationsEnabled = true;
+    menuToggleSoundBtn.addEventListener("click", () => {
+      prefs.soundEnabled = !prefs.soundEnabled;
       persistAll();
-      renderCards();
-      if (activePayCardId) refreshPayModalPreview(activePayCardId);
-      showUndoToast(`Soglia impostata a ${formatEuro(parsed)}`, null);
+      syncMoreMenuUI();
+      if (prefs.soundEnabled) playConfirmTone();
+      closeTopMoreMenu();
     });
 
-    menuExportJsonBtn.addEventListener("click", () => {
+    menuToggleHapticBtn.addEventListener("click", () => {
+      prefs.hapticEnabled = !prefs.hapticEnabled;
+      persistAll();
+      syncMoreMenuUI();
+      if (prefs.hapticEnabled) triggerHaptic(18);
       closeTopMoreMenu();
-      const payload = {
+    });
+
+    function buildBackupPayloadString() {
+      return JSON.stringify({
         exportedAt: new Date().toISOString(),
         cards,
         flights,
         extraPasses,
         transactions,
         prefs
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      }, null, 2);
+    }
+
+    menuCopyJsonBtn.addEventListener("click", () => {
+      closeTopMoreMenu();
+      const jsonText = buildBackupPayloadString();
+      let copied = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = jsonText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch {
+        copied = false;
+      }
+      if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(jsonText).catch(() => {});
+      }
+      showUndoToast("Backup JSON copiato negli appunti", null);
+    });
+
+    menuDownloadJsonBtn.addEventListener("click", () => {
+      closeTopMoreMenu();
+      const blob = new Blob([buildBackupPayloadString()], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -3239,77 +3195,25 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showUndoToast("Backup JSON esportato", null);
+      showUndoToast("Backup JSON scaricato", null);
     });
 
-    menuImportJsonBtn.addEventListener("click", () => {
-      closeTopMoreMenu();
-      importJsonFileInput.value = "";
-      importJsonFileInput.click();
-    });
-
-    importJsonFileInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(String(reader.result || "{}"));
-          if (!data || !Array.isArray(data.cards)) {
-            showUndoToast("File JSON non valido", null);
-            return;
-          }
-          cards = data.cards;
-          flights = Array.isArray(data.flights) ? data.flights : [];
-          extraPasses = Array.isArray(data.extraPasses) ? data.extraPasses : [];
-          transactions = Array.isArray(data.transactions) ? data.transactions : [];
-          if (data.prefs && typeof data.prefs === "object") {
-            prefs = { ...defaultPrefs, ...data.prefs };
-          }
-          activeCardId = cards[0]?.id || null;
-          persistAll();
-          renderCards();
-          renderFlights();
-          renderExtraPasses();
-          renderTransactions();
-          showUndoToast("Dati importati con successo", null);
-        } catch {
-          showUndoToast("Errore nella lettura del JSON", null);
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    menuResetDemoBtn.addEventListener("click", () => {
-      closeTopMoreMenu();
-      const prevCards = cards.map((c) => ({ ...c }));
-      const prevFlights = flights.map((f) => ({ ...f }));
-      const prevPasses = extraPasses.map((p) => ({ ...p }));
-      const prevTx = transactions.map((t) => ({ ...t }));
-
-      cards = defaultCards.map((c) => ({ ...c, bgImage: buildCardArtworkDataUrl(c.preset) }));
-      flights = [...defaultFlights];
-      extraPasses = [...defaultExtraPasses];
-      transactions = [...defaultTx];
-      activeCardId = cards[0]?.id || null;
+    function clearHistoryAction() {
+      if (!transactions.length) return;
+      const backupTx = transactions.map((t) => ({ ...t }));
+      transactions = [];
       persistAll();
-      renderCards();
-      renderFlights();
-      renderExtraPasses();
       renderTransactions();
-
-      showUndoToast("Carte predefinite ripristinate", () => {
-        cards = prevCards;
-        flights = prevFlights;
-        extraPasses = prevPasses;
-        transactions = prevTx;
-        activeCardId = cards[0]?.id || null;
+      showUndoToast("Storico movimenti azzerato", () => {
+        transactions = backupTx;
         persistAll();
-        renderCards();
-        renderFlights();
-        renderExtraPasses();
         renderTransactions();
       });
+    }
+
+    menuClearHistoryBtn.addEventListener("click", () => {
+      closeTopMoreMenu();
+      clearHistoryAction();
     });
 
     const tabCardsBtn = document.getElementById("tabCardsBtn");
@@ -3460,6 +3364,7 @@
             longPressTriggered = true;
             stopHoldMeter();
             resetSurface();
+            triggerHaptic(22);
             if (typeof onLongPress === "function") onLongPress();
           }
         }, LONG_PRESS_MS);
@@ -3549,8 +3454,10 @@
 
         if (wasSwipe) {
           if (dx > SWIPE_THRESHOLD && typeof onSwipeRightDelete === "function") {
+            triggerHaptic(16);
             onSwipeRightDelete();
           } else if (enableSwipeLeft && dx < -SWIPE_THRESHOLD && typeof onSwipeLeftOptions === "function") {
+            triggerHaptic(12);
             onSwipeLeftOptions();
           }
           return;
@@ -3688,7 +3595,7 @@
           <div class="emv-chip" aria-hidden="true"></div>
         </div>
         <div class="card-bottom">
-          <span>•••• ${escapeHtml(card.last4 || "0000")}</span>
+          <span>${escapeHtml(formatCardNumberDisplay(card.last4))}</span>
           <span class="contactless-wave">)))</span>
         </div>
         ${secretHtml}
@@ -3762,7 +3669,7 @@
       stack.innerHTML = "";
 
       if (!cards.length) {
-        stack.innerHTML = `<div class="empty-state">Nessuna carta nel portafoglio.<br>Tocca <b>+</b> in alto per aggiungere una carta.</div>`;
+        stack.innerHTML = `<div class="empty-state">Nessuna carta presente in Wallet.<br>Tocca <b>+</b> in alto a destra per aggiungere la tua prima carta.</div>`;
         return;
       }
 
@@ -3957,7 +3864,7 @@
       const card = cards.find((c) => c.id === cardId);
       if (!card) return;
       sheetTargetCardId = cardId;
-      actionSheetTitle.textContent = `${card.bank} •• ${card.last4 || "0000"}`;
+      actionSheetTitle.textContent = `${card.bank} ${formatCardNumberDisplay(card.last4)}`;
       actionSheetSub.textContent = `Saldo: ${formatEuro(card.balance)}`;
       sheetLockLabel.textContent = card.status === "locked" ? "Sblocca carta" : "Blocca carta";
       sheetLostLabel.textContent = card.status === "lost" ? "Segna come ritrovata" : "Segna come smarrita";
@@ -4017,7 +3924,7 @@
       const card = cards.find((c) => c.id === cardId);
       if (!card) return;
       detailTargetCardId = cardId;
-      detailModalTitle.textContent = `${card.bank} •• ${card.last4 || "0000"}`;
+      detailModalTitle.textContent = `${card.bank} ${formatCardNumberDisplay(card.last4)}`;
 
       detailCardPreview.innerHTML = "";
       detailCardPreview.appendChild(buildCardElement(card, { showSecretBack: true }));
@@ -4169,14 +4076,26 @@
 
     document.getElementById("closeEditCardModalBtn").addEventListener("click", () => closeModal(editCardModal));
 
+    // Wizard a 3 step per Aggiungi a Wallet
     const addModal = document.getElementById("addModal");
     const openAddModalBtn = document.getElementById("openAddModalBtn");
     const cancelAddModalBtn = document.getElementById("cancelAddModalBtn");
+    const wizardStepIndicator = document.getElementById("wizardStepIndicator");
+    const wizardStep1 = document.getElementById("wizardStep1");
+    const wizardStep2 = document.getElementById("wizardStep2");
+    const wizardStep3 = document.getElementById("wizardStep3");
+    const wizardNextBtn = document.getElementById("wizardNextBtn");
+    const wizardBackBtn = document.getElementById("wizardBackBtn");
     const saveItemBtn = document.getElementById("saveItemBtn");
+
     const itemKindSelect = document.getElementById("itemKindSelect");
-    const cardFields = document.getElementById("cardFields");
-    const flightFields = document.getElementById("flightFields");
-    const extraPassFields = document.getElementById("extraPassFields");
+    const step1CardPresets = document.getElementById("step1CardPresets");
+    const step2CardFields = document.getElementById("step2CardFields");
+    const step2FlightFields = document.getElementById("step2FlightFields");
+    const step2PassFields = document.getElementById("step2PassFields");
+    const step3CardFields = document.getElementById("step3CardFields");
+    const step3FlightFields = document.getElementById("step3FlightFields");
+    const step3PassFields = document.getElementById("step3PassFields");
 
     const bankSelect = document.getElementById("bankSelect");
     const customBankNameWrap = document.getElementById("customBankNameWrap");
@@ -4194,6 +4113,42 @@
     bankSelect.addEventListener("change", () => {
       customBankNameWrap.style.display = bankSelect.value === "__custom__" ? "block" : "none";
     });
+
+    function syncWizardStepUI() {
+      const kind = itemKindSelect.value;
+      const stepLabels = {
+        1: "Step 1 di 3 • Tipo e Modello",
+        2: kind === "card"
+          ? "Step 2 di 3 • Istituto, Numero e Saldo"
+          : kind === "flight"
+          ? "Step 2 di 3 • Volo e Tratta"
+          : "Step 2 di 3 • Titolo e Dettagli",
+        3: kind === "card"
+          ? "Step 3 di 3 • Circuito, Foto e Note"
+          : kind === "flight"
+          ? "Step 3 di 3 • Orari, Gate e Passeggero"
+          : "Step 3 di 3 • Intestatario e Colore"
+      };
+
+      wizardStepIndicator.textContent = stepLabels[wizardStep] || stepLabels[1];
+      wizardStep1.style.display = wizardStep === 1 ? "block" : "none";
+      wizardStep2.style.display = wizardStep === 2 ? "block" : "none";
+      wizardStep3.style.display = wizardStep === 3 ? "block" : "none";
+
+      step1CardPresets.style.display = kind === "card" ? "block" : "none";
+
+      step2CardFields.style.display = wizardStep === 2 && kind === "card" ? "block" : "none";
+      step2FlightFields.style.display = wizardStep === 2 && kind === "flight" ? "block" : "none";
+      step2PassFields.style.display = wizardStep === 2 && kind === "pass" ? "block" : "none";
+
+      step3CardFields.style.display = wizardStep === 3 && kind === "card" ? "block" : "none";
+      step3FlightFields.style.display = wizardStep === 3 && kind === "flight" ? "block" : "none";
+      step3PassFields.style.display = wizardStep === 3 && kind === "pass" ? "block" : "none";
+
+      wizardBackBtn.style.display = wizardStep > 1 ? "block" : "none";
+      wizardNextBtn.style.display = wizardStep < 3 ? "block" : "none";
+      saveItemBtn.style.display = wizardStep === 3 ? "block" : "none";
+    }
 
     function selectCardPreset(presetKey) {
       const p = CARD_PRESETS[presetKey];
@@ -4246,18 +4201,27 @@
       clearCardImageBtn.style.display = "none";
     });
 
-    function syncAddKindFields() {
-      const kind = itemKindSelect.value;
-      cardFields.style.display = kind === "card" ? "block" : "none";
-      flightFields.style.display = kind === "flight" ? "block" : "none";
-      extraPassFields.style.display = kind === "pass" ? "block" : "none";
-    }
+    itemKindSelect.addEventListener("change", () => {
+      syncWizardStepUI();
+    });
 
-    itemKindSelect.addEventListener("change", syncAddKindFields);
+    wizardNextBtn.addEventListener("click", () => {
+      if (wizardStep < 3) {
+        wizardStep += 1;
+        syncWizardStepUI();
+      }
+    });
+
+    wizardBackBtn.addEventListener("click", () => {
+      if (wizardStep > 1) {
+        wizardStep -= 1;
+        syncWizardStepUI();
+      }
+    });
 
     openAddModalBtn.addEventListener("click", () => {
+      wizardStep = 1;
       itemKindSelect.value = "card";
-      syncAddKindFields();
       draftCardCustomImage = null;
       cardImageFile.value = "";
       cardImageStatus.textContent = "Nessuna foto caricata";
@@ -4266,6 +4230,7 @@
       balanceInput.value = "";
       cardSecretNoteInput.value = "";
       selectCardPreset("intesa_xme");
+      syncWizardStepUI();
       openModal(addModal);
     });
 
@@ -4393,10 +4358,6 @@
         clearTimeout(nfcTimer);
         nfcTimer = null;
       }
-      if (nfcResetTimer) {
-        clearTimeout(nfcResetTimer);
-        nfcResetTimer = null;
-      }
     }
 
     function setNfcIdleState(card) {
@@ -4433,7 +4394,6 @@
       const threshold = Number(prefs.lowBalanceThreshold || 0);
       const showThresh = Boolean(
         card &&
-        prefs.notificationsEnabled &&
         amount > 0 &&
         projectedBal >= 0 &&
         projectedBal < threshold
@@ -4450,7 +4410,7 @@
       payPreviewBal.className =
         "pay-preview-bal" +
         (alertState === "negative" ? " negative" : alertState === "low-threshold" ? " low-threshold" : "");
-      payPreviewSub.textContent = `${card.label || "Carta"} •••• ${card.last4 || "0000"}`;
+      payPreviewSub.textContent = `${card.label || "Carta"} • ${formatCardNumberDisplay(card.last4)}`;
       payCardPreview.style.color = card.textColor || "#ffffff";
       if (card.bgImage) {
         payCardPreview.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.58) 100%), url("${card.bgImage}")`;
@@ -4525,7 +4485,7 @@
         const newTx = {
           id: txId,
           cardId: card.id,
-          cardName: `${card.bank} •• ${card.last4 || "0000"}`,
+          cardName: `${card.bank} ${formatCardNumberDisplay(card.last4)}`,
           desc,
           category,
           amount,
@@ -4537,6 +4497,9 @@
         renderCards();
         renderTransactions();
         refreshPayModalPreview(card.id);
+
+        playConfirmTone();
+        triggerHaptic(18);
 
         nfcZone.classList.remove("scanning");
         nfcZone.classList.add("success");
@@ -4554,7 +4517,7 @@
         txAmountInput.value = "";
         txDescInput.value = "";
         updateInsufficientBalanceWarning();
-      }, 420);
+      }, 400);
     });
 
     const flightDetailModal = document.getElementById("flightDetailModal");
@@ -4630,7 +4593,7 @@
       cards.forEach((c) => {
         const opt = document.createElement("option");
         opt.value = c.id;
-        opt.textContent = `${c.bank} •• ${c.last4 || "0000"}`;
+        opt.textContent = `${c.bank} ${formatCardNumberDisplay(c.last4)}`;
         txCardFilter.appendChild(opt);
       });
       if ([...txCardFilter.options].some((o) => o.value === prev)) {
@@ -4702,7 +4665,7 @@
 
       txHistoryEl.innerHTML = "";
       if (!filtered.length) {
-        txHistoryEl.innerHTML = `<div class="empty-state">Nessun movimento trovato.</div>`;
+        txHistoryEl.innerHTML = `<div class="empty-state">Nessun movimento registrato.</div>`;
         return;
       }
 
@@ -4762,19 +4725,7 @@
     txSearchInput.addEventListener("input", renderTransactions);
     txCardFilter.addEventListener("change", renderTransactions);
     txCategoryFilter.addEventListener("change", renderTransactions);
-
-    clearHistoryBtn.addEventListener("click", () => {
-      if (!transactions.length) return;
-      const backupTx = transactions.map((t) => ({ ...t }));
-      transactions = [];
-      persistAll();
-      renderTransactions();
-      showUndoToast("Storico movimenti svuotato", () => {
-        transactions = backupTx;
-        persistAll();
-        renderTransactions();
-      });
-    });
+    clearHistoryBtn.addEventListener("click", clearHistoryAction);
 
     initAppBrandIdentity();
     syncMoreMenuUI();
