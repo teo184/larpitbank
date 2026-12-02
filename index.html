@@ -28,6 +28,7 @@
       --accent-glow: rgba(10, 132, 255, 0.28);
       --ok: #30d158;
       --danger: #ff453a;
+      --warn: #ff9f0a;
       --gray-action: #3a3a3e;
       --line: rgba(255, 255, 255, 0.11);
       --line-strong: rgba(255, 255, 255, 0.22);
@@ -116,7 +117,7 @@
       position: fixed;
       top: calc(58px + env(safe-area-inset-top));
       left: 16px;
-      min-width: 238px;
+      min-width: 244px;
       max-width: calc(100vw - 32px);
       background: #17181f;
       border: 1px solid var(--line-strong);
@@ -496,6 +497,8 @@
     }
 
     .card {
+      --glare-x: 24%;
+      --glare-y: 12%;
       position: relative;
       min-height: 192px;
       border-radius: 20px;
@@ -512,6 +515,12 @@
       cursor: pointer;
       background-size: cover;
       background-position: center;
+      transition: filter 0.25s var(--ease-smooth), opacity 0.25s var(--ease-smooth);
+    }
+
+    .card.status-locked,
+    .card.status-lost {
+      filter: grayscale(0.45) brightness(0.76);
     }
 
     .card.highlighted-card {
@@ -528,7 +537,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(120% 80% at 15% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 55%),
+        radial-gradient(240px 150px at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 75%),
         linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.16) 52%, rgba(0, 0, 0, 0.62) 100%);
       pointer-events: none;
       z-index: 0;
@@ -543,7 +552,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .bank-name {
@@ -551,6 +560,34 @@
       font-weight: 700;
       letter-spacing: -0.2px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .card-badges-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+
+    .status-pill.locked {
+      background: rgba(255, 159, 10, 0.25);
+      color: #ffd073;
+      border: 1px solid rgba(255, 159, 10, 0.55);
+    }
+
+    .status-pill.lost {
+      background: rgba(255, 69, 58, 0.28);
+      color: #ff8a84;
+      border: 1px solid rgba(255, 69, 58, 0.6);
     }
 
     .chip-tag {
@@ -584,6 +621,10 @@
 
     .card-balance.negative {
       color: #ff6961;
+    }
+
+    .card-balance.low-threshold {
+      color: #ffd073;
     }
 
     .card-sub {
@@ -1148,7 +1189,7 @@
       font-weight: 700;
     }
 
-    /* Avviso saldo insufficiente (visivo, non bloccante) */
+    /* Avviso saldo insufficiente e soglia (visivo, non bloccante) */
     .insufficient-balance-alert {
       display: none;
       margin-bottom: 8px;
@@ -1165,6 +1206,67 @@
     .insufficient-balance-alert.visible {
       display: block;
       animation: fadeIn 0.16s var(--ease-smooth) both;
+    }
+
+    .threshold-alert {
+      display: none;
+      margin-bottom: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: rgba(255, 159, 10, 0.15);
+      border: 1px solid rgba(255, 159, 10, 0.48);
+      color: #ffd073;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .threshold-alert.visible {
+      display: block;
+      animation: fadeIn 0.16s var(--ease-smooth) both;
+    }
+
+    /* Ricevuta simulata post-autorizzazione */
+    .receipt-card {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: #14161c;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .receipt-card.visible {
+      display: block;
+      animation: itemEnter 0.24s var(--ease-decel) both;
+    }
+
+    .receipt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #69f08a;
+      margin-bottom: 6px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .receipt-row strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
     }
 
     /* Toast Undo in basso */
@@ -2003,6 +2105,10 @@
 
     <div class="dropdown-sep"></div>
 
+    <button class="dropdown-action-btn" type="button" onclick="toggleMaskPref()">
+      <span>Maschera numeri carta</span>
+      <span class="toggle-badge off" id="maskBadge">OFF</span>
+    </button>
     <button class="dropdown-action-btn" type="button" onclick="toggleSoundPref()">
       <span>Suono conferma</span>
       <span class="toggle-badge" id="soundBadge">ON</span>
@@ -2180,6 +2286,22 @@
           <button class="switcher-btn" style="flex:1;" type="button" onclick="reorderFromSettings('down')">
             ↓ Giù
           </button>
+        </div>
+      </div>
+
+      <div class="section-label">Stato e soglia avviso</div>
+      <div class="grouped-box">
+        <div class="field-row">
+          <label class="field-label" for="setCardStatus">Stato carta</label>
+          <select class="field-select" id="setCardStatus">
+            <option value="active">Attiva</option>
+            <option value="locked">Bloccata / Congelata</option>
+            <option value="lost">Smarrita</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="setCardThreshold">Soglia avviso</label>
+          <input class="field-input" id="setCardThreshold" type="number" step="0.01" min="0" placeholder="Opzionale (es. 20)" />
         </div>
       </div>
 
@@ -2467,11 +2589,15 @@
           </div>
         </div>
 
-        <div class="section-label">Scadenza</div>
+        <div class="section-label">Scadenza &amp; soglia</div>
         <div class="grouped-box">
           <div class="field-row">
             <label class="field-label" for="inpExpiry">Data di scadenza</label>
             <input class="field-input" id="inpExpiry" placeholder="MM/AA" maxlength="5" oninput="updateLiveCardPreview()" />
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="inpThreshold">Soglia avviso</label>
+            <input class="field-input" id="inpThreshold" type="number" step="0.01" min="0" placeholder="Opzionale (es. 25)" />
           </div>
         </div>
 
@@ -2730,11 +2856,10 @@
         </div>
         <div class="pay-amount-row">
           <span class="sign-prefix" id="txSignPrefix">−</span>
-          <input id="payAmount" type="number" step="0.01" min="0" placeholder="Importo (es. 15)" oninput="updateInsufficientBalanceWarning()" />
+          <input id="payAmount" type="number" step="0.01" min="0" placeholder="Importo (es. 15)" oninput="updateBalanceAndThresholdAlerts()" />
         </div>
-        <div class="insufficient-balance-alert" id="insufficientBalanceAlert">
-          Saldo in rosso: la spesa supera il saldo attuale della carta. Puoi comunque registrarla.
-        </div>
+        <div class="insufficient-balance-alert" id="insufficientBalanceAlert"></div>
+        <div class="threshold-alert" id="thresholdAlert"></div>
         <select id="payCategory" aria-label="Categoria movimento">
           <option value="Cibo/Taverna">Cibo/Taverna</option>
           <option value="Equipaggiamento">Equipaggiamento</option>
@@ -2765,6 +2890,18 @@
       </div>
 
       <div class="status-text" id="payStatus">Tieni premuto per autorizzare</div>
+
+      <div class="receipt-card" id="receiptCard">
+        <div class="receipt-head">
+          <span>✓ Ricevuta simulata</span>
+          <span id="rcptAuth">AUTH-0000</span>
+        </div>
+        <div class="receipt-row"><span>Movimento</span><strong id="rcptAmount">—</strong></div>
+        <div class="receipt-row"><span>Categoria</span><strong id="rcptCategory">—</strong></div>
+        <div class="receipt-row"><span>Ora</span><strong id="rcptTime">—</strong></div>
+        <div class="receipt-row"><span>Saldo residuo</span><strong id="rcptBalance">—</strong></div>
+      </div>
+
       <button class="btn-close" type="button" onclick="closePayModal()">Chiudi</button>
     </div>
   </div>
@@ -2941,6 +3078,17 @@
       } else closeModalById(topModal.id);
     });
 
+    // Riflesso dinamico con inclinazione dispositivo (se disponibile)
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.gamma === null || e.beta === null) return;
+      const gx = Math.max(5, Math.min(95, 50 + (e.gamma || 0) * 1.4));
+      const gy = Math.max(5, Math.min(95, 35 + ((e.beta || 0) - 35) * 1.1));
+      document.querySelectorAll(".card").forEach((c) => {
+        c.style.setProperty("--glare-x", `${gx}%`);
+        c.style.setProperty("--glare-y", `${gy}%`);
+      });
+    }, { passive: true });
+
     const STORAGE_CARDS_KEY = "larp_wallet_cards_v6";
     const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v4";
     const STORAGE_EXTRAS_KEY = "larp_wallet_extras_v2";
@@ -2964,6 +3112,8 @@
     let cards = loadArray(STORAGE_CARDS_KEY).map((c) => ({
       ...c,
       notes: c.notes || "",
+      status: ["active", "locked", "lost"].includes(c.status) ? c.status : "active",
+      threshold: typeof c.threshold === "number" && !Number.isNaN(c.threshold) ? c.threshold : null,
       transactions: Array.isArray(c.transactions)
         ? c.transactions.map((t) => ({
             ...t,
@@ -3003,21 +3153,21 @@
     let cameraStream = null;
     let scanLoopId = null;
 
-    // Stato Undo per eliminazioni accidentali
     let undoStackItem = null;
     let undoTimerId = null;
 
     function loadPrefs() {
       try {
         const raw = localStorage.getItem(STORAGE_PREFS_KEY);
-        if (!raw) return { sound: true, vibration: true };
+        if (!raw) return { sound: true, vibration: true, maskNumbers: false };
         const parsed = JSON.parse(raw);
         return {
           sound: parsed.sound !== false,
-          vibration: parsed.vibration !== false
+          vibration: parsed.vibration !== false,
+          maskNumbers: Boolean(parsed.maskNumbers)
         };
       } catch {
-        return { sound: true, vibration: true };
+        return { sound: true, vibration: true, maskNumbers: false };
       }
     }
 
@@ -3028,8 +3178,13 @@
     }
 
     function syncPrefsBadges() {
+      const mBadge = document.getElementById("maskBadge");
       const sBadge = document.getElementById("soundBadge");
       const vBadge = document.getElementById("vibrationBadge");
+      if (mBadge) {
+        mBadge.textContent = prefs.maskNumbers ? "ON" : "OFF";
+        mBadge.classList.toggle("off", !prefs.maskNumbers);
+      }
       if (sBadge) {
         sBadge.textContent = prefs.sound ? "ON" : "OFF";
         sBadge.classList.toggle("off", !prefs.sound);
@@ -3038,6 +3193,22 @@
         vBadge.textContent = prefs.vibration ? "ON" : "OFF";
         vBadge.classList.toggle("off", !prefs.vibration);
       }
+    }
+
+    function toggleMaskPref() {
+      prefs.maskNumbers = !prefs.maskNumbers;
+      savePrefs();
+      syncPrefsBadges();
+      renderWallet();
+      if (activeTarget && activeTarget.kind === "card") updatePayHeader();
+    }
+
+    function formatCardNumberDisplay(rawNum) {
+      const clean = String(rawNum || "").trim();
+      if (!prefs.maskNumbers) return clean;
+      const digitsOnly = clean.replace(/\D/g, "");
+      const last4 = digitsOnly.length >= 4 ? digitsOnly.slice(-4) : clean.slice(-4);
+      return `•••• •••• •••• ${last4 || "0000"}`;
     }
 
     function toggleSoundPref() {
@@ -3383,23 +3554,38 @@
       renderWallet();
     }
 
+    function getStatusBadgeHtml(status) {
+      if (status === "locked") return `<span class="status-pill locked">Bloccata</span>`;
+      if (status === "lost") return `<span class="status-pill lost">Smarrita</span>`;
+      return "";
+    }
+
     function renderCardInnerHtml(c) {
       const expiryText = c.expiry ? ` • SCAD ${c.expiry}` : "";
-      const negClass = Number(c.amount || 0) < 0 ? " negative" : "";
+      const balNum = Number(c.amount || 0);
+      const hasThreshold = typeof c.threshold === "number" && !Number.isNaN(c.threshold) && c.threshold > 0;
+      const isLowThreshold = hasThreshold && balNum >= 0 && balNum <= c.threshold;
+      const balClass =
+        balNum < 0 ? "card-balance negative" : isLowThreshold ? "card-balance low-threshold" : "card-balance";
+      const displayNum = formatCardNumberDisplay(c.number);
+
       return `
         <div class="card-top">
           <span class="bank-name">${escapeHtml(c.title)}</span>
-          <span class="chip-tag">${escapeHtml(c.currency || "EUR")}</span>
+          <div class="card-badges-right">
+            ${getStatusBadgeHtml(c.status)}
+            <span class="chip-tag">${escapeHtml(c.currency || "EUR")}</span>
+          </div>
         </div>
         <div class="card-middle">
           <div>
-            <div class="card-balance${negClass}">${escapeHtml(formatCurrency(c.amount, c.currency))}</div>
+            <div class="${balClass}">${escapeHtml(formatCurrency(c.amount, c.currency))}</div>
             <div class="card-sub">${escapeHtml(c.holder || "Simulazione LARP")}</div>
           </div>
           <div class="emv-chip" aria-hidden="true"></div>
         </div>
         <div class="card-bottom">
-          <span>${escapeHtml(c.number + expiryText)}</span>
+          <span>${escapeHtml(displayNum + expiryText)}</span>
           <span class="contactless-wave">)))</span>
         </div>
       `;
@@ -3497,6 +3683,16 @@
       const meter = surfaceEl.querySelector(".hold-meter");
       const meterFill = surfaceEl.querySelector(".hold-meter-fill");
 
+      function updateGlareFromClientPoint(clientX, clientY) {
+        if (!surfaceEl.classList.contains("card")) return;
+        const rect = surfaceEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        const py = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+        surfaceEl.style.setProperty("--glare-x", `${px.toFixed(1)}%`);
+        surfaceEl.style.setProperty("--glare-y", `${py.toFixed(1)}%`);
+      }
+
       function setMeterProgress(ratio) {
         if (!meterFill) return;
         const clamped = Math.max(0, Math.min(1, ratio));
@@ -3570,6 +3766,7 @@
           const sel = window.getSelection();
           if (sel && sel.removeAllRanges) sel.removeAllRanges();
         }
+        updateGlareFromClientPoint(e.clientX, e.clientY);
         startX = e.clientX;
         startY = e.clientY;
         currentDx = 0;
@@ -3580,6 +3777,7 @@
       });
 
       surfaceEl.addEventListener("pointermove", (e) => {
+        updateGlareFromClientPoint(e.clientX, e.clientY);
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
 
@@ -3778,7 +3976,9 @@
       cards.forEach((c, idx) => {
         const isCurrent = idx === activeCardIndex && cards.length > 1;
         const el = document.createElement("div");
-        el.className = "card" + (isCurrent ? " highlighted-card" : "");
+        const statusClass =
+          c.status === "locked" ? " status-locked" : c.status === "lost" ? " status-lost" : "";
+        el.className = "card" + statusClass + (isCurrent ? " highlighted-card" : "");
         applyBackgroundToElement(el, c.bgStyle, c.bgImage);
         el.innerHTML = `
           ${renderCardInnerHtml(c)}
@@ -3862,7 +4062,7 @@
         const payload = `CARD|${c.title}|${c.number}|${c.currency || "EUR"}`;
         kioskFrame.innerHTML = buildQrSvgHtml(payload);
         kioskTitle.textContent = c.title;
-        kioskSub.textContent = c.number;
+        kioskSub.textContent = formatCardNumberDisplay(c.number);
       } else if (kind === "flight") {
         const f = flights[idx];
         if (!f) return;
@@ -3924,6 +4124,9 @@
       settingsTargetIndex = idx;
       settingsTempSwatch = c.bgStyle || SWATCHES[0];
 
+      document.getElementById("setCardStatus").value = c.status || "active";
+      document.getElementById("setCardThreshold").value =
+        typeof c.threshold === "number" && !Number.isNaN(c.threshold) ? c.threshold : "";
       document.getElementById("setCardTitle").value = c.title || "";
       document.getElementById("setCardHolder").value = c.holder || "";
       document.getElementById("setCardNumber").value = c.number || "";
@@ -3962,6 +4165,9 @@
         return;
       }
 
+      const rawThresh = parseFloat(document.getElementById("setCardThreshold").value);
+      c.status = document.getElementById("setCardStatus").value || "active";
+      c.threshold = !Number.isNaN(rawThresh) && rawThresh > 0 ? rawThresh : null;
       c.title = title;
       c.holder = document.getElementById("setCardHolder").value.trim() || "Simulazione LARP";
       c.number = number;
@@ -4294,6 +4500,7 @@
       document.getElementById("inpHolder").value = "";
       document.getElementById("inpNumber").value = "";
       document.getElementById("inpExpiry").value = "";
+      document.getElementById("inpThreshold").value = "";
       document.getElementById("inpAmount").value = "";
       document.getElementById("inpCurrency").value = "EUR";
       document.getElementById("inpCardNotes").value = "";
@@ -4571,7 +4778,7 @@
       prevBal.classList.toggle("negative", amount < 0);
       document.getElementById("prevHolder").textContent = holder || "Simulazione LARP";
       document.getElementById("prevNumber").textContent =
-        (number || "0000 •••• •••• 0000") + (expiry ? ` • ${expiry}` : "");
+        formatCardNumberDisplay(number || "0000 •••• •••• 0000") + (expiry ? ` • ${expiry}` : "");
 
       applyBackgroundToElement(document.getElementById("liveCardPreview"), selectedCardSwatch, uploadedCardPhoto);
       document.getElementById("btnNextSaveCard").classList.toggle("disabled", !(bank && number));
@@ -4678,6 +4885,8 @@
       const holder = document.getElementById("inpHolder").value.trim() || "Simulazione LARP";
       const number = document.getElementById("inpNumber").value.trim();
       const expiry = document.getElementById("inpExpiry").value.trim();
+      const rawThresh = parseFloat(document.getElementById("inpThreshold").value);
+      const threshold = !Number.isNaN(rawThresh) && rawThresh > 0 ? rawThresh : null;
       const amount = parseFloat(document.getElementById("inpAmount").value) || 0;
       const currency = document.getElementById("inpCurrency").value || "EUR";
       const notes = document.getElementById("inpCardNotes").value;
@@ -4688,6 +4897,8 @@
         holder,
         number,
         expiry,
+        status: "active",
+        threshold,
         amount,
         currency,
         notes,
@@ -4749,21 +4960,47 @@
       closeAddWizard();
     }
 
-    function updateInsufficientBalanceWarning() {
+    function updateBalanceAndThresholdAlerts() {
       const alertEl = document.getElementById("insufficientBalanceAlert");
-      if (!alertEl) return;
-      if (!activeTarget || activeTarget.kind !== "card" || txMode !== "spend") {
+      const threshEl = document.getElementById("thresholdAlert");
+      if (!alertEl || !threshEl) return;
+
+      if (!activeTarget || activeTarget.kind !== "card") {
         alertEl.classList.remove("visible");
+        threshEl.classList.remove("visible");
         return;
       }
+
       const card = cards[activeTarget.index];
       const val = parseFloat(document.getElementById("payAmount").value);
-      if (card && !Number.isNaN(val) && val > 0 && val > Number(card.amount || 0)) {
-        const afterBal = Number((Number(card.amount || 0) - val).toFixed(2));
-        alertEl.textContent = `Saldo in rosso: la spesa supera il saldo disponibile (${formatCurrency(card.amount, card.currency)}). Saldo finale: ${formatCurrency(afterBal, card.currency)}.`;
+      const curBal = Number(card ? card.amount || 0 : 0);
+
+      if (card && txMode === "spend" && !Number.isNaN(val) && val > 0 && val > curBal) {
+        const afterBal = Number((curBal - val).toFixed(2));
+        alertEl.textContent = `Saldo in rosso: la spesa supera il saldo disponibile (${formatCurrency(curBal, card.currency)}). Saldo finale: ${formatCurrency(afterBal, card.currency)}.`;
         alertEl.classList.add("visible");
       } else {
         alertEl.classList.remove("visible");
+      }
+
+      const hasThreshold = card && typeof card.threshold === "number" && !Number.isNaN(card.threshold) && card.threshold > 0;
+      if (hasThreshold) {
+        const projected = !Number.isNaN(val) && val > 0
+          ? Number((curBal + (txMode === "topup" ? val : -val)).toFixed(2))
+          : curBal;
+        const overSingleSpend = txMode === "spend" && !Number.isNaN(val) && val > card.threshold;
+        const belowAfterTx = projected <= card.threshold;
+
+        if (overSingleSpend || belowAfterTx) {
+          threshEl.textContent = `Avviso soglia (${formatCurrency(card.threshold, card.currency)}): ${
+            overSingleSpend ? "spesa superiore alla soglia impostata" : `saldo su/sotto soglia (${formatCurrency(projected, card.currency)})`
+          }.`;
+          threshEl.classList.add("visible");
+        } else {
+          threshEl.classList.remove("visible");
+        }
+      } else {
+        threshEl.classList.remove("visible");
       }
     }
 
@@ -4783,16 +5020,33 @@
         prefix.textContent = "−";
         prefix.classList.remove("plus");
       }
-      updateInsufficientBalanceWarning();
+      updateBalanceAndThresholdAlerts();
+    }
+
+    function hideReceiptCard() {
+      const rc = document.getElementById("receiptCard");
+      if (rc) rc.classList.remove("visible");
+    }
+
+    function showReceiptCard(data) {
+      const rc = document.getElementById("receiptCard");
+      if (!rc) return;
+      document.getElementById("rcptAuth").textContent = data.authCode;
+      document.getElementById("rcptAmount").textContent = data.amountStr;
+      document.getElementById("rcptCategory").textContent = data.categoryStr;
+      document.getElementById("rcptTime").textContent = data.timeStr;
+      document.getElementById("rcptBalance").textContent = data.balanceStr;
+      rc.classList.add("visible");
     }
 
     function openPayModal(kind, index) {
       activeTarget = { kind, index };
       setTxMode("spend");
+      hideReceiptCard();
       document.getElementById("payAmount").value = "";
       document.getElementById("payCategory").value = "Cibo/Taverna";
       document.getElementById("payDesc").value = "";
-      updateInsufficientBalanceWarning();
+      updateBalanceAndThresholdAlerts();
       resetPayUI();
 
       if (kind === "card") {
@@ -4800,7 +5054,12 @@
         if (!card) return;
         document.getElementById("cardExpenseBox").style.display = "block";
         updatePayHeader();
-        document.getElementById("payStatus").textContent = "Inserisci importo e tieni premuto per autorizzare";
+        if (card.status === "locked" || card.status === "lost") {
+          const stateLabel = card.status === "lost" ? "SMARRITA" : "BLOCCATA";
+          document.getElementById("payStatus").textContent = `Carta ${stateLabel}: tieni premuto solo se autorizzato in scena`;
+        } else {
+          document.getElementById("payStatus").textContent = "Inserisci importo e tieni premuto per autorizzare";
+        }
       } else if (kind === "flight") {
         const flight = flights[index];
         if (!flight) return;
@@ -4825,9 +5084,11 @@
       if (!activeTarget || activeTarget.kind !== "card") return;
       const card = cards[activeTarget.index];
       if (!card) return;
+      const stSuffix =
+        card.status === "locked" ? " • BLOCCATA" : card.status === "lost" ? " • SMARRITA" : "";
       document.getElementById("payItemTitle").textContent = card.title;
       document.getElementById("payItemMeta").textContent =
-        `Saldo: ${formatCurrency(card.amount, card.currency)} • ${card.number}`;
+        `Saldo: ${formatCurrency(card.amount, card.currency)} • ${formatCardNumberDisplay(card.number)}${stSuffix}`;
     }
 
     function closePayModal() {
@@ -4853,6 +5114,17 @@
       }
       if (isVerified || !activeTarget) return;
 
+      if (activeTarget.kind === "card") {
+        const card = cards[activeTarget.index];
+        if (card && (card.status === "locked" || card.status === "lost")) {
+          const msg =
+            card.status === "lost"
+              ? "Questa carta risulta SMARRITA. Vuoi comunque procedere con l'autorizzazione?"
+              : "Questa carta risulta BLOCCATA. Vuoi comunque procedere con l'autorizzazione?";
+          if (!confirm(msg)) return;
+        }
+      }
+
       const stage = document.getElementById("bioStage");
       stage.classList.remove("verified");
       stage.classList.add("scanning");
@@ -4867,6 +5139,10 @@
         document.getElementById("bioIcon").textContent = "✓";
         document.getElementById("bioLabel").textContent = "AUTORIZZATO";
 
+        const nowStr = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const shortTimeStr = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+        const authCode = `AUTH-${Math.floor(100000 + Math.random() * 900000)}`;
+
         if (activeTarget.kind === "card") {
           const card = cards[activeTarget.index];
           const val = parseFloat(document.getElementById("payAmount").value);
@@ -4878,37 +5154,66 @@
             card.amount = Number(
               (Number(card.amount || 0) + (isTopup ? val : -val)).toFixed(2)
             );
-            const nowStr = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
             card.transactions.push({
               kind: isTopup ? "topup" : "spend",
               category,
               amount: val,
               desc: desc || (isTopup ? "Ricarica" : "Spesa senza descrizione"),
-              time: nowStr
+              time: shortTimeStr
             });
             saveAllData();
             renderWallet();
             renderAllExpenses();
             updatePayHeader();
-            updateInsufficientBalanceWarning();
+            updateBalanceAndThresholdAlerts();
             const signText = isTopup ? "+ " : "− ";
+            const amtFormatted = `${signText}${formatCurrency(val, card.currency)}`;
             document.getElementById("payStatus").textContent =
-              `${signText}${formatCurrency(val, card.currency)} • ${category} • ${desc || (isTopup ? "Ricarica" : "Spesa")}`;
+              `${amtFormatted} • ${category} • ${desc || (isTopup ? "Ricarica" : "Spesa")}`;
+            showReceiptCard({
+              authCode,
+              amountStr: amtFormatted,
+              categoryStr: category,
+              timeStr: nowStr,
+              balanceStr: formatCurrency(card.amount, card.currency)
+            });
             document.getElementById("payAmount").value = "";
             document.getElementById("payDesc").value = "";
           } else {
             document.getElementById("payStatus").textContent = "Operazione simulata completata";
+            showReceiptCard({
+              authCode,
+              amountStr: "0,00 €",
+              categoryStr: "Verifica",
+              timeStr: nowStr,
+              balanceStr: card ? formatCurrency(card.amount, card.currency) : "—"
+            });
           }
         } else if (activeTarget.kind === "flight") {
           const fl = flights[activeTarget.index];
           if (fl) {
-            fl.boardedAt = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+            fl.boardedAt = shortTimeStr;
             saveAllData();
             renderWallet();
             document.getElementById("payStatus").textContent = `Timbro IMBARCATO applicato (${fl.boardedAt})`;
+            showReceiptCard({
+              authCode,
+              amountStr: "IMBARCO",
+              categoryStr: `${fl.fromIata} → ${fl.toIata}`,
+              timeStr: nowStr,
+              balanceStr: `Posto ${fl.seat || "—"}`
+            });
           }
         } else {
+          const ex = extras[activeTarget.index];
           document.getElementById("payStatus").textContent = "Pass verificato";
+          showReceiptCard({
+            authCode,
+            amountStr: "VALIDO",
+            categoryStr: ex ? ex.type : "Pass",
+            timeStr: nowStr,
+            balanceStr: ex ? ex.code || "PASS-LARP" : "—"
+          });
         }
 
         if (prefs.sound) playWalletConfirmSound();
