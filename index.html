@@ -413,7 +413,7 @@
     .swipe-row {
       position: relative;
       border-radius: 20px;
-      overflow: hidden;
+      overflow: visible;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
@@ -425,13 +425,21 @@
       margin-top: -66px;
     }
 
-    .wallet-stack.stacked-mode .swipe-row:not(.is-active-card) {
+    .wallet-stack.stacked-mode .swipe-row:not(.is-active-card):not(.is-flipped) {
       opacity: 0.94;
       transform: scale3d(0.985, 0.985, 1);
     }
 
     .wallet-stack.stacked-mode .swipe-row.is-active-card {
       transform: translate3d(0, -4px, 0) scale3d(1, 1, 1);
+    }
+
+    .wallet-stack.stacked-mode .swipe-row.is-flipped {
+      margin-top: 12px;
+      margin-bottom: 12px;
+      opacity: 1;
+      transform: none;
+      z-index: 40 !important;
     }
 
     .flight-swipe-list .swipe-row,
@@ -495,34 +503,76 @@
       transition: none;
     }
 
-    .card {
+    /* Struttura Flip 3D isolata e affidabile */
+    .card-flip-scene {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      min-height: 196px;
+      width: 100%;
+    }
+
+    .card-flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 196px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.62s var(--ease-decel);
+      will-change: transform;
+    }
+
+    .card-flip-scene.flipped .card-flip-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .card-face {
       --glare-x: 24%;
       --glare-y: 12%;
       position: relative;
       min-height: 196px;
+      width: 100%;
       border-radius: 20px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       box-shadow:
         0 -10px 24px rgba(0, 0, 0, 0.72),
         0 16px 32px rgba(0, 0, 0, 0.72),
         inset 0 1px 0 rgba(255, 255, 255, 0.24);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      cursor: pointer;
       background-size: cover;
       background-position: center;
       transition: filter 0.25s var(--ease-smooth), opacity 0.25s var(--ease-smooth);
     }
 
-    .card.status-locked,
-    .card.status-lost {
+    .card-front {
+      cursor: pointer;
+      z-index: 2;
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+    }
+
+    .card-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      padding: 0 0 16px;
+      justify-content: flex-start;
+    }
+
+    .card-face.status-locked,
+    .card-face.status-lost {
       filter: grayscale(0.45) brightness(0.76);
     }
 
-    .card.highlighted-card {
+    .card-face.highlighted-card {
       border-color: rgba(255, 255, 255, 0.48);
       box-shadow:
         0 0 0 1.5px rgba(255, 255, 255, 0.55),
@@ -530,20 +580,124 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
 
-    .card::before {
+    .card-face::before {
       content: "";
       position: absolute;
       inset: 0;
       background:
         radial-gradient(240px 150px at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 75%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.26) 0%, rgba(0, 0, 0, 0.14) 52%, rgba(0, 0, 0, 0.64) 100%);
+        linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.22) 52%, rgba(0, 0, 0, 0.72) 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    .card > * {
+    .card-face > * {
       position: relative;
       z-index: 1;
+    }
+
+    .magnetic-stripe {
+      width: 100%;
+      height: 34px;
+      margin-top: 14px;
+      background: linear-gradient(90deg, #0b0c10 0%, #23252e 50%, #0b0c10 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .card-back-body {
+      padding: 10px 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .card-back-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-back-sig-cvv {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .signature-strip {
+      flex: 1;
+      height: 28px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        -12deg,
+        rgba(255, 255, 255, 0.88),
+        rgba(255, 255, 255, 0.88) 6px,
+        rgba(220, 224, 232, 0.88) 6px,
+        rgba(220, 224, 232, 0.88) 12px
+      );
+      color: #161820;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .cvv-badge-box {
+      background: rgba(0, 0, 0, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .card-back-details {
+      background: rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 11px;
+      line-height: 1.38;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .card-back-iban {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      word-break: break-all;
+    }
+
+    .card-back-notes {
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-back-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.9;
     }
 
     .card-top {
@@ -563,7 +717,7 @@
     .card-badges-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -601,24 +755,21 @@
       -webkit-backdrop-filter: blur(8px);
     }
 
-    .card-quick-action-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      padding: 0;
-      background: rgba(0, 0, 0, 0.52);
+    .card-mini-pill-btn {
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: rgba(0, 0, 0, 0.56);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
 
-    .card-quick-action-btn:active {
-      transform: scale3d(0.9, 0.9, 1);
+    .card-mini-pill-btn:active {
+      transform: scale3d(0.92, 0.92, 1);
       border-color: var(--accent);
     }
 
@@ -750,6 +901,72 @@
       transform: scaleX(0);
       background: linear-gradient(90deg, #64b5ff 0%, #ffffff 100%);
       will-change: transform;
+    }
+
+    /* Anteprima Flip 3D dentro la modale Informazioni carta */
+    .modal-flip-scene {
+      perspective: 1100px;
+      -webkit-perspective: 1100px;
+      margin-bottom: 12px;
+    }
+
+    .modal-flip-inner {
+      position: relative;
+      min-height: 174px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.6s var(--ease-decel);
+    }
+
+    .modal-flip-scene.flipped .modal-flip-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .modal-flip-face {
+      border-radius: 18px;
+      min-height: 174px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .modal-flip-front {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+    }
+
+    .modal-flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-bottom: 12px;
+    }
+
+    .modal-flip-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.72) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .modal-flip-face > * {
+      position: relative;
+      z-index: 1;
     }
 
     .section-divider {
@@ -2006,7 +2223,7 @@
     </div>
 
     <div class="gesture-hint" id="gestureHint" style="display:none;">
-      Tocca una carta per selezionarla o aprirla • Tieni premuto 1s (Paga) o 2s (Info) • Scorri orizzontale per opzioni/elimina
+      Tocca una carta per selezionarla/aprirla • ↻ Retro per IBAN/CVV/note • Tieni premuto 1s (Paga) o 2s (Info)
     </div>
 
     <div id="cardsStack" class="wallet-stack stacked-mode"></div>
@@ -2084,7 +2301,7 @@
         <div class="type-choice-grid">
           <button type="button" class="type-choice-btn selected" data-item-type="card">
             <span class="type-choice-title">Carta di pagamento</span>
-            <span class="type-choice-desc">Debito, credito o prepagata con saldo, numero, scadenza e movimenti</span>
+            <span class="type-choice-desc">Debito, credito o prepagata con saldo, numero, IBAN, scadenza e movimenti</span>
           </button>
           <button type="button" class="type-choice-btn" data-item-type="flight">
             <span class="type-choice-title">Carta d'imbarco</span>
@@ -2224,8 +2441,12 @@
               </div>
             </div>
             <div class="field">
+              <label for="cardIban">IBAN (opzionale • visibile sul retro)</label>
+              <input type="text" id="cardIban" placeholder="IT60 X054 2811 1010 0000 0123 456" maxlength="34" />
+            </div>
+            <div class="field">
               <label for="cardSecretNotes">Note / retro carta (opzionale)</label>
-              <textarea id="cardSecretNotes" placeholder="Es. IBAN, limite mensile, appunti..."></textarea>
+              <textarea id="cardSecretNotes" placeholder="Es. Limite mensile, appunti..."></textarea>
             </div>
           </div>
 
@@ -2330,7 +2551,6 @@
     </div>
   </div>
 
-  <!-- Scheda operativa carta (chiara e accessibile) -->
   <div class="modal" id="cardActionChoiceModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-title" id="choiceCardTitle">Carta</div>
@@ -2349,8 +2569,8 @@
 
       <div class="choice-stack">
         <button type="button" class="choice-btn info" id="choiceInfoBtn">
-          <span>Informazioni carta</span>
-          <span>i</span>
+          <span>Informazioni e Flip 3D</span>
+          <span>↻</span>
         </button>
         <button type="button" class="choice-btn warn" id="choiceLockBtn">
           <span>Blocca carta</span>
@@ -2445,7 +2665,48 @@
   <div class="modal" id="cardInfoModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-title" id="infoCardTitle">Informazioni carta</div>
-      <div class="modal-sub" id="infoCardSub">Dettagli completi</div>
+      <div class="modal-sub" id="infoCardSub">Dettagli completi e Flip 3D</div>
+
+      <div class="modal-flip-scene" id="modalFlipScene">
+        <div class="modal-flip-inner">
+          <div class="modal-flip-face modal-flip-front" id="modalFlipFront">
+            <div class="card-top">
+              <span class="bank-name" id="modalFrontBank">Banca</span>
+              <div class="card-badges-right">
+                <span class="chip-tag" id="modalFrontNet">VISA</span>
+                <button type="button" class="card-mini-pill-btn" id="modalFlipToBackBtn">↻ Retro</button>
+              </div>
+            </div>
+            <div>
+              <div class="card-balance" id="modalFrontBalance">0,00 €</div>
+              <div class="card-sub" id="modalFrontNumber">•••• •••• •••• ••••</div>
+            </div>
+            <div class="card-bottom">
+              <span class="card-holder-line" id="modalFrontHolder">INTESTATARIO</span>
+              <span class="card-expiry-line" id="modalFrontExpiry">SCAD --/--</span>
+            </div>
+          </div>
+
+          <div class="modal-flip-face modal-flip-back" id="modalFlipBack">
+            <div class="magnetic-stripe"></div>
+            <div class="card-back-body">
+              <div class="card-back-sig-cvv">
+                <div class="signature-strip" id="modalBackHolder">INTESTATARIO</div>
+                <div class="cvv-badge-box" id="modalBackCvv">CVV •••</div>
+              </div>
+              <div class="card-back-details">
+                <div class="card-back-iban" id="modalBackIban">IBAN: —</div>
+                <div class="card-back-notes" id="modalBackNotes">Note: —</div>
+              </div>
+              <div class="card-back-footer">
+                <span id="modalBackCircuit">CIRCUITO • TIPO</span>
+                <button type="button" class="card-mini-pill-btn" id="modalFlipToFrontBtn">↻ Fronte</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="info-box" id="infoCardRows"></div>
       <div class="modal-actions">
         <button type="button" class="btn-secondary-outline" id="infoEditBtn">Modifica</button>
@@ -2457,7 +2718,7 @@
   <div class="modal" id="editCardModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-title">Modifica carta</div>
-      <div class="modal-sub">Aggiorna dati, stile o immagine</div>
+      <div class="modal-sub">Aggiorna dati, IBAN, stile o immagine</div>
       <form id="editCardForm">
         <div class="field">
           <label for="editBankName">Istituto bancario</label>
@@ -2526,6 +2787,10 @@
             <label for="editCardCvv">CVV / Codice</label>
             <input type="text" id="editCardCvv" inputmode="numeric" maxlength="4" />
           </div>
+        </div>
+        <div class="field">
+          <label for="editCardIban">IBAN</label>
+          <input type="text" id="editCardIban" placeholder="IT60 X054 2811 1010 0000 0123 456" maxlength="34" />
         </div>
         <div class="field">
           <label>Modelli di carte pronti</label>
@@ -2685,7 +2950,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "apple_wallet_sim_v7";
+    const STORAGE_KEY = "apple_wallet_sim_v8";
     const KNOWN_BANKS = [
       "Intesa Sanpaolo",
       "American Express",
@@ -3050,6 +3315,7 @@
     let activeCardIndex = 0;
     let isStackedMode = true;
     let activeTab = "cards";
+    let flippedCardIds = new Set();
     let lastDeletedRecord = null;
     let undoTimer = null;
 
@@ -3151,6 +3417,12 @@
       const digits = String(raw || "").replace(/\D+/g, "").slice(0, 4);
       if (digits.length <= 2) return digits;
       return digits.slice(0, 2) + "/" + digits.slice(2);
+    }
+
+    function formatIbanDisplay(rawIban) {
+      const clean = String(rawIban || "").replace(/\s+/g, "").toUpperCase();
+      if (!clean) return "IBAN non impostato";
+      return clean.replace(/(.{4})/g, "$1 ").trim();
     }
 
     function formatCardNumberDisplay(num, masked) {
@@ -3267,6 +3539,17 @@
         el.style.background = theme.bg;
         el.style.color = card.textColor || theme.textColor || "#ffffff";
       }
+    }
+
+    function toggleCardFlip(cardId) {
+      if (!cardId) return;
+      if (flippedCardIds.has(cardId)) {
+        flippedCardIds.delete(cardId);
+      } else {
+        flippedCardIds.add(cardId);
+      }
+      triggerHaptic("light");
+      renderCardsStack();
     }
 
     function syncMenuBadges() {
@@ -3387,7 +3670,7 @@
 
       surface.addEventListener("pointerdown", (e) => {
         if (e.button !== undefined && e.button !== 0) return;
-        if (e.target.closest("[data-card-action-btn]")) return;
+        if (e.target.closest("[data-card-action-btn], [data-card-flip-btn]")) return;
 
         isPointerDown = true;
         startX = e.clientX;
@@ -3529,6 +3812,7 @@
       }
 
       state.cards.forEach((card, idx) => {
+        const isFlipped = flippedCardIds.has(card.id);
         const row = document.createElement("div");
         row.className = "swipe-row";
         const isActiveInStack = isStackedMode && totalCards > 1 && idx === activeCardIndex;
@@ -3537,6 +3821,9 @@
           row.style.zIndex = String(totalCards + 5);
         } else {
           row.style.zIndex = String(idx + 1);
+        }
+        if (isFlipped) {
+          row.classList.add("is-flipped");
         }
 
         const isLocked = card.status === "locked";
@@ -3556,48 +3843,80 @@
         const expiryStr = card.expiry ? `SCAD ${escapeHtml(card.expiry)}` : "";
         const holderStr = card.holder ? escapeHtml(card.holder) : "";
         const showEmvChip = !card.imageData;
+        const cvvLabel = card.cvv ? `CVV ${escapeHtml(card.cvv)}` : "CVV •••";
+        const ibanLabel = `IBAN: ${escapeHtml(formatIbanDisplay(card.iban))}`;
+        const notesLabel = `Note: ${escapeHtml(card.secretNotes || "Nessuna nota")}`;
 
         row.innerHTML = `
           <div class="swipe-underlay delete-bg">Elimina</div>
           <div class="swipe-underlay options-bg">Opzioni</div>
           <div class="swipe-surface">
-            <div class="card ${isLocked ? "status-locked" : ""} ${isLost ? "status-lost" : ""} ${(!isStackedMode || idx === activeCardIndex) ? "highlighted-card" : ""}" data-card-id="${escapeHtml(card.id)}">
-              <div class="card-top">
-                <span class="bank-name">${escapeHtml(card.bank)}</span>
-                <div class="card-badges-right">
-                  ${statusBadges.join("")}
-                  <span class="chip-tag">${escapeHtml(card.network || card.type)}</span>
-                  <button type="button" class="card-quick-action-btn" data-card-action-btn="${escapeHtml(card.id)}" aria-label="Azioni carta">•••</button>
+            <div class="card-flip-scene ${isFlipped ? "flipped" : ""}" data-flip-scene-id="${escapeHtml(card.id)}">
+              <div class="card-flip-inner">
+                <div class="card-face card-front ${isLocked ? "status-locked" : ""} ${isLost ? "status-lost" : ""} ${(!isStackedMode || idx === activeCardIndex) ? "highlighted-card" : ""}" data-card-id="${escapeHtml(card.id)}">
+                  <div class="card-top">
+                    <span class="bank-name">${escapeHtml(card.bank)}</span>
+                    <div class="card-badges-right">
+                      ${statusBadges.join("")}
+                      <span class="chip-tag">${escapeHtml(card.network || card.type)}</span>
+                      <button type="button" class="card-mini-pill-btn" data-card-flip-btn="${escapeHtml(card.id)}" aria-label="Ruota carta sul retro">↻ Retro</button>
+                      <button type="button" class="card-mini-pill-btn" data-card-action-btn="${escapeHtml(card.id)}" aria-label="Azioni carta">•••</button>
+                    </div>
+                  </div>
+                  <div class="card-middle">
+                    <div>
+                      <div class="card-balance ${balanceClass}">${formatEur(card.balance)}</div>
+                      <div class="card-sub">${escapeHtml(card.type)}${hasThreshold ? ` • Soglia ${formatEur(card.lowThreshold)}` : ""}</div>
+                    </div>
+                    ${showEmvChip ? `<div class="emv-chip" aria-hidden="true"></div>` : ""}
+                  </div>
+                  <div class="card-bottom">
+                    <div class="card-bottom-left">
+                      <span>${escapeHtml(formattedNum)}</span>
+                      ${holderStr ? `<span class="card-holder-line">${holderStr}</span>` : ""}
+                    </div>
+                    <div class="card-bottom-right">
+                      <span class="contactless-wave">)))</span>
+                      ${expiryStr ? `<span class="card-expiry-line">${expiryStr}</span>` : ""}
+                    </div>
+                  </div>
+                  <div class="hold-meter"><div class="hold-meter-fill"></div></div>
+                </div>
+
+                <div class="card-face card-back ${isLocked ? "status-locked" : ""} ${isLost ? "status-lost" : ""}">
+                  <div class="magnetic-stripe"></div>
+                  <div class="card-back-body">
+                    <div class="card-back-sig-cvv">
+                      <div class="signature-strip">${holderStr || "FIRMA AUTORIZZATA"}</div>
+                      <div class="cvv-badge-box">${cvvLabel}</div>
+                    </div>
+                    <div class="card-back-details">
+                      <div class="card-back-iban">${ibanLabel}</div>
+                      <div class="card-back-notes">${notesLabel}</div>
+                    </div>
+                    <div class="card-back-footer">
+                      <span>${escapeHtml(card.network || "CARTA")} • ${escapeHtml(card.type)}</span>
+                      <button type="button" class="card-mini-pill-btn" data-card-flip-btn="${escapeHtml(card.id)}" aria-label="Ruota carta sul fronte">↻ Fronte</button>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="card-middle">
-                <div>
-                  <div class="card-balance ${balanceClass}">${formatEur(card.balance)}</div>
-                  <div class="card-sub">${escapeHtml(card.type)}${hasThreshold ? ` • Soglia ${formatEur(card.lowThreshold)}` : ""}</div>
-                </div>
-                ${showEmvChip ? `<div class="emv-chip" aria-hidden="true"></div>` : ""}
-              </div>
-              <div class="card-bottom">
-                <div class="card-bottom-left">
-                  <span>${escapeHtml(formattedNum)}</span>
-                  ${holderStr ? `<span class="card-holder-line">${holderStr}</span>` : ""}
-                </div>
-                <div class="card-bottom-right">
-                  <span class="contactless-wave">)))</span>
-                  ${expiryStr ? `<span class="card-expiry-line">${expiryStr}</span>` : ""}
-                </div>
-              </div>
-              <div class="hold-meter"><div class="hold-meter-fill"></div></div>
             </div>
           </div>
         `;
 
         const surface = row.querySelector(".swipe-surface");
-        const cardEl = row.querySelector(".card");
-        applyCardSurfaceStyle(cardEl, card);
+        const frontFace = row.querySelector(".card-front");
+        const backFace = row.querySelector(".card-back");
+        applyCardSurfaceStyle(frontFace, card);
+        applyCardSurfaceStyle(backFace, card);
 
-        attachSwipeAndPressGestures(row, surface, cardEl, {
+        attachSwipeAndPressGestures(row, surface, frontFace, {
           onSingleTap: () => {
+            if (isFlipped) {
+              toggleCardFlip(card.id);
+              return;
+            }
             if (isStackedMode && totalCards > 1 && idx !== activeCardIndex) {
               activeCardIndex = idx;
               triggerHaptic("light");
@@ -4163,13 +4482,40 @@
       currentTxCardId = null;
     }
 
+    function setModalFlip(flipped) {
+      const scene = document.getElementById("modalFlipScene");
+      if (!scene) return;
+      scene.classList.toggle("flipped", Boolean(flipped));
+      triggerHaptic("light");
+    }
+
     function openCardInfoModal(cardId) {
       const card = state.cards.find((c) => c.id === cardId);
       if (!card) return;
       currentInfoCardId = cardId;
 
       document.getElementById("infoCardTitle").textContent = `${card.bank} • ${card.type}`;
-      document.getElementById("infoCardSub").textContent = `Circuito ${card.network || "Carta"}`;
+      document.getElementById("infoCardSub").textContent = `Circuito ${card.network || "Carta"} • Tocca ↻ Retro per girare`;
+
+      const frontFace = document.getElementById("modalFlipFront");
+      const backFace = document.getElementById("modalFlipBack");
+      applyCardSurfaceStyle(frontFace, card);
+      applyCardSurfaceStyle(backFace, card);
+
+      document.getElementById("modalFrontBank").textContent = card.bank || "Carta";
+      document.getElementById("modalFrontNet").textContent = card.network || card.type || "CARTA";
+      document.getElementById("modalFrontBalance").textContent = formatEur(card.balance);
+      document.getElementById("modalFrontNumber").textContent = formatCardNumberDisplay(card.cardNumber, false);
+      document.getElementById("modalFrontHolder").textContent = card.holder || "INTESTATARIO";
+      document.getElementById("modalFrontExpiry").textContent = card.expiry ? `SCAD ${card.expiry}` : "SCAD --/--";
+
+      document.getElementById("modalBackHolder").textContent = card.holder || "FIRMA AUTORIZZATA";
+      document.getElementById("modalBackCvv").textContent = card.cvv ? `CVV ${card.cvv}` : "CVV •••";
+      document.getElementById("modalBackIban").textContent = `IBAN: ${formatIbanDisplay(card.iban)}`;
+      document.getElementById("modalBackNotes").textContent = `Note: ${card.secretNotes || "Nessuna nota"}`;
+      document.getElementById("modalBackCircuit").textContent = `${card.network || "CARTA"} • ${card.type || ""}`;
+
+      setModalFlip(flippedCardIds.has(card.id));
 
       const statusLabel = card.status === "lost"
         ? "Smarrita"
@@ -4187,6 +4533,7 @@
         ["Scadenza", card.expiry || "—"],
         ["Intestatario", card.holder || "—"],
         ["CVV / Codice", card.cvv || "—"],
+        ["IBAN", formatIbanDisplay(card.iban)],
         ["Note / Retro", card.secretNotes || "Nessuna nota"]
       ];
 
@@ -4234,6 +4581,7 @@
       document.getElementById("editCardExpiry").value = card.expiry || "";
       document.getElementById("editCardHolder").value = card.holder || "";
       document.getElementById("editCardCvv").value = card.cvv || "";
+      document.getElementById("editCardIban").value = card.iban || "";
       document.getElementById("editCardSecretNotes").value = card.secretNotes || "";
 
       const previewWrap = document.getElementById("editUploadPreviewWrap");
@@ -4279,6 +4627,7 @@
     function deleteCardWithUndo(cardId) {
       const idx = state.cards.findIndex((c) => c.id === cardId);
       if (idx === -1) return;
+      flippedCardIds.delete(cardId);
       const removedCard = state.cards[idx];
       const removedTx = state.transactions.filter((t) => t.cardId === cardId);
       const prevIndex = activeCardIndex;
@@ -4465,13 +4814,30 @@
       });
 
       document.getElementById("cardsStack").addEventListener("click", (e) => {
+        const flipBtn = e.target.closest("[data-card-flip-btn]");
+        if (flipBtn) {
+          e.stopPropagation();
+          toggleCardFlip(flipBtn.dataset.cardFlipBtn);
+          return;
+        }
         const actionBtn = e.target.closest("[data-card-action-btn]");
-        if (!actionBtn) return;
+        if (actionBtn) {
+          e.stopPropagation();
+          const cardId = actionBtn.dataset.cardActionBtn;
+          const idx = state.cards.findIndex((c) => c.id === cardId);
+          if (idx !== -1) activeCardIndex = idx;
+          openChoiceModal(cardId);
+        }
+      });
+
+      document.getElementById("modalFlipToBackBtn").addEventListener("click", (e) => {
         e.stopPropagation();
-        const cardId = actionBtn.dataset.cardActionBtn;
-        const idx = state.cards.findIndex((c) => c.id === cardId);
-        if (idx !== -1) activeCardIndex = idx;
-        openChoiceModal(cardId);
+        setModalFlip(true);
+      });
+
+      document.getElementById("modalFlipToFrontBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        setModalFlip(false);
       });
 
       document.getElementById("toggleMaskNumbersBtn").addEventListener("click", () => {
@@ -4532,6 +4898,7 @@
               transactions: Array.isArray(imported.transactions) ? imported.transactions : [],
               prefs: { ...DEFAULT_PREFS, ...(imported.prefs || {}) }
             };
+            flippedCardIds.clear();
             activeCardIndex = 0;
             saveState();
             renderAll();
@@ -4565,6 +4932,7 @@
         state.flights = [];
         state.extras = [];
         state.transactions = [];
+        flippedCardIds.clear();
         activeCardIndex = 0;
         saveState();
         renderAll();
@@ -4732,6 +5100,7 @@
           const expiry = document.getElementById("cardExpiry").value.trim();
           const holder = document.getElementById("cardHolder").value.trim().toUpperCase();
           const cvv = document.getElementById("cardCvv").value.trim();
+          const iban = document.getElementById("cardIban").value.trim().toUpperCase();
           const secretNotes = document.getElementById("cardSecretNotes").value.trim();
 
           const tpl = CARD_TEMPLATES.find((t) => t.id === wizardSelectedTemplateId);
@@ -4749,6 +5118,7 @@
             expiry,
             holder,
             cvv,
+            iban,
             secretNotes,
             themeId: wizardSelectedThemeId,
             templateId: wizardSelectedTemplateId || null,
@@ -4936,6 +5306,7 @@
         card.expiry = document.getElementById("editCardExpiry").value.trim();
         card.holder = document.getElementById("editCardHolder").value.trim().toUpperCase();
         card.cvv = document.getElementById("editCardCvv").value.trim();
+        card.iban = document.getElementById("editCardIban").value.trim().toUpperCase();
         card.secretNotes = document.getElementById("editCardSecretNotes").value.trim();
         card.themeId = editSelectedThemeId;
 
