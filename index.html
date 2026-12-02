@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wallet" />
+  <meta name="theme-color" content="#000000" />
   <title>Wallet</title>
   <style>
     :root {
       --bg: #000000;
-      --surface: #121316;
-      --surface-2: #1c1c1e;
+      --surface: rgba(20, 21, 26, 0.86);
+      --surface-elevated: rgba(28, 29, 36, 0.92);
+      --surface-2: #1c1d22;
       --text: #ffffff;
-      --muted: #8e8e93;
+      --muted: #8e8e96;
       --accent: #0a84ff;
+      --accent-glow: rgba(10, 132, 255, 0.28);
       --ok: #30d158;
       --danger: #ff453a;
-      --gray-action: #3a3a3c;
-      --line: rgba(255, 255, 255, 0.12);
+      --gray-action: #3a3a3e;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.2);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-decel: cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -37,28 +44,51 @@
       overscroll-behavior-x: none;
     }
 
+    /* Sfumatura ambientale sottile in alto per dare profondità OLED */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 540px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(10, 132, 255, 0.13) 0%, rgba(168, 85, 247, 0.06) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     body {
-      padding: 18px 16px 104px;
+      position: relative;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 112px;
       max-width: 440px;
       margin-inline: auto;
     }
 
+    .header, .view, .bottom-nav, .modal {
+      position: relative;
+    }
+
     .header {
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       padding-top: 4px;
     }
 
     .header h1 {
       font-size: 34px;
       font-weight: 700;
-      letter-spacing: -0.6px;
-      line-height: 1.1;
+      letter-spacing: -0.7px;
+      line-height: 1.08;
       margin: 0;
       user-select: none;
       -webkit-user-select: none;
+      background: linear-gradient(180deg, #ffffff 0%, #c8c8d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .header-actions {
@@ -68,12 +98,13 @@
     }
 
     .icon-plus-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: #1c1c1e;
+      background: linear-gradient(180deg, #28292e 0%, #191a1e 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       font-size: 22px;
       font-weight: 400;
       line-height: 1;
@@ -83,30 +114,32 @@
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
+      transition: transform 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
     }
 
     .icon-plus-btn:active {
-      transform: scale3d(0.92, 0.92, 1);
-      background: #2c2c2e;
+      transform: scale3d(0.91, 0.91, 1);
+      border-color: var(--accent);
     }
 
     .clear-link-btn {
-      background: #1c1c1e;
+      background: rgba(28, 29, 34, 0.9);
       color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 7px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.18s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
+      transition: transform 0.18s var(--ease-smooth), color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
     }
 
     .clear-link-btn:active {
       transform: scale3d(0.95, 0.95, 1);
+      color: #ff6961;
+      border-color: rgba(255, 69, 58, 0.4);
     }
 
     button {
@@ -119,7 +152,7 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-      transition: transform 0.2s var(--ease-smooth), opacity 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
+      transition: transform 0.2s var(--ease-smooth), opacity 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
     }
 
     button:active {
@@ -128,11 +161,12 @@
 
     .view {
       display: none;
+      z-index: 1;
     }
 
     .view.active {
       display: block;
-      animation: viewReveal 0.26s var(--ease-decel) both;
+      animation: viewReveal 0.28s var(--ease-decel) both;
     }
 
     /* Barra navigazione e riordino carte */
@@ -141,11 +175,13 @@
       flex-direction: column;
       gap: 8px;
       margin-bottom: 12px;
-      padding: 10px;
-      border-radius: 14px;
+      padding: 10px 11px;
+      border-radius: 16px;
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--line);
-      transition: opacity 0.22s var(--ease-smooth), transform 0.25s var(--ease-decel);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .cards-switcher-bar.visible {
@@ -161,8 +197,9 @@
     }
 
     .switcher-btn {
-      background: #1c1c1e;
+      background: #23242a;
       color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 10px;
       padding: 7px 10px;
       font-size: 12px;
@@ -170,8 +207,9 @@
     }
 
     .switcher-btn.accent-soft {
-      background: rgba(10, 132, 255, 0.18);
-      color: #64b5ff;
+      background: rgba(10, 132, 255, 0.16);
+      border-color: rgba(10, 132, 255, 0.28);
+      color: #6ab7ff;
     }
 
     .switcher-info {
@@ -188,8 +226,12 @@
       font-size: 11px;
       color: var(--muted);
       text-align: center;
-      margin-bottom: 12px;
-      line-height: 1.4;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      line-height: 1.35;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -198,7 +240,7 @@
       display: flex;
       flex-direction: column;
       padding-top: 2px;
-      gap: 10px;
+      gap: 12px;
     }
 
     .wallet-stack.stacked-mode {
@@ -207,17 +249,17 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px dashed var(--line);
+      padding: 40px 22px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(24, 25, 31, 0.85) 0%, rgba(14, 15, 19, 0.92) 100%);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       animation: fadeIn 0.25s var(--ease-smooth) both;
     }
 
-    /* Contenitore swipe universale per carte, voli e pass extra */
+    /* Contenitore swipe universale */
     .swipe-row {
       position: relative;
       border-radius: 20px;
@@ -226,16 +268,16 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-      transition: margin-top 0.32s var(--ease-decel);
+      transition: margin-top 0.34s var(--ease-decel);
     }
 
     .wallet-stack.stacked-mode .swipe-row + .swipe-row {
-      margin-top: -54px;
+      margin-top: -58px;
     }
 
     .flight-swipe-list .swipe-row,
     .extra-swipe-list .swipe-row {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .swipe-underlay {
@@ -244,9 +286,10 @@
       border-radius: 20px;
       display: flex;
       align-items: center;
-      padding: 0 20px;
+      padding: 0 22px;
       font-size: 14px;
       font-weight: 700;
+      letter-spacing: 0.2px;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
@@ -255,13 +298,13 @@
     }
 
     .swipe-underlay.delete-bg {
-      background: var(--danger);
+      background: linear-gradient(90deg, #ff3b30 0%, #c41e14 100%);
       color: #ffffff;
       justify-content: flex-start;
     }
 
     .swipe-underlay.options-bg {
-      background: var(--gray-action);
+      background: linear-gradient(90deg, #2c2c30 0%, #48484e 100%);
       color: #ffffff;
       justify-content: flex-end;
     }
@@ -292,17 +335,21 @@
       will-change: transform;
     }
 
+    /* Carta stile Apple Card / Wallet con rifrazione superiore */
     .card {
       position: relative;
-      min-height: 186px;
-      border-radius: 18px;
+      min-height: 192px;
+      border-radius: 20px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.65), 0 14px 28px rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 -10px 24px rgba(0, 0, 0, 0.72),
+        0 16px 32px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       cursor: pointer;
       background-size: cover;
       background-position: center;
@@ -310,19 +357,20 @@
 
     .card.highlighted-card {
       z-index: 30 !important;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 20px 36px rgba(0, 0, 0, 0.85);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 0 0 1.5px rgba(255, 255, 255, 0.5),
+        0 22px 42px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.36) 0%,
-        rgba(0, 0, 0, 0.2) 50%,
-        rgba(0, 0, 0, 0.58) 100%
-      );
+      background:
+        radial-gradient(120% 80% at 15% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.16) 52%, rgba(0, 0, 0, 0.62) 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -343,37 +391,64 @@
       font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.2px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
 
     .chip-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.42);
-      backdrop-filter: blur(6px);
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .card-middle {
-      margin-top: 10px;
+      margin-top: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .card-balance {
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 700;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.5px;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .card-sub {
       font-size: 13px;
       opacity: 0.9;
-      margin-top: 2px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      margin-top: 3px;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Chip EMV metallico decorativo */
+    .emv-chip {
+      width: 38px;
+      height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #e5d29f 0%, #bfa05a 48%, #f3e5be 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emv-chip::before {
+      content: "";
+      position: absolute;
+      inset: 6px 8px;
+      border: 1px solid rgba(70, 52, 16, 0.42);
+      border-radius: 3px;
     }
 
     .card-bottom {
@@ -382,10 +457,17 @@
       align-items: flex-end;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       font-variant-numeric: tabular-nums;
       opacity: 0.95;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+    }
+
+    .contactless-wave {
+      font-family: -apple-system, sans-serif;
+      font-size: 14px;
+      letter-spacing: -1px;
+      opacity: 0.85;
     }
 
     .hold-meter {
@@ -410,24 +492,24 @@
       width: 100%;
       transform-origin: left center;
       transform: scaleX(0);
-      background: rgba(255, 255, 255, 0.92);
+      background: linear-gradient(90deg, #64b5ff 0%, #ffffff 100%);
       will-change: transform;
     }
 
     /* Retro / Note segrete in sovraimpressione */
     .secret-back-panel {
       margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: #1c1c1e;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(28, 29, 35, 0.95);
       border: 1px solid var(--line);
     }
 
     .secret-back-title {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.7px;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -441,21 +523,21 @@
 
     /* Boarding Pass stile Apple Wallet */
     .section-divider {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 20px 0 10px 2px;
+      margin: 22px 0 10px 4px;
       user-select: none;
       -webkit-user-select: none;
     }
 
     .flight-pass {
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       cursor: pointer;
       background-size: cover;
       background-position: center;
@@ -465,7 +547,7 @@
     .flight-pass-inner {
       position: relative;
       z-index: 1;
-      background: linear-gradient(180deg, rgba(10, 12, 18, 0.55) 0%, rgba(16, 18, 25, 0.92) 55%, #14161d 100%);
+      background: linear-gradient(180deg, rgba(12, 15, 24, 0.58) 0%, rgba(17, 20, 30, 0.93) 50%, #12141c 100%);
       padding: 16px 18px 18px;
     }
 
@@ -478,9 +560,9 @@
     }
 
     .airline-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
     }
 
@@ -497,6 +579,7 @@
       padding: 4px 9px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .boarded-stamp {
@@ -505,7 +588,7 @@
       letter-spacing: 0.5px;
       padding: 4px 8px;
       border-radius: 8px;
-      background: rgba(48, 209, 88, 0.24);
+      background: rgba(48, 209, 88, 0.22);
       color: #69f08a;
       border: 1px solid rgba(48, 209, 88, 0.5);
     }
@@ -514,7 +597,7 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -528,9 +611,9 @@
     }
 
     .iata-code {
-      font-size: 32px;
+      font-size: 33px;
       font-weight: 800;
-      letter-spacing: -0.8px;
+      letter-spacing: -0.9px;
       line-height: 1.05;
       font-variant-numeric: tabular-nums;
     }
@@ -549,19 +632,29 @@
     }
 
     .plane-divider {
-      font-size: 18px;
-      color: rgba(255, 255, 255, 0.78);
-      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 16px;
+    }
+
+    .plane-divider::before,
+    .plane-divider::after {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.45) 0 3px, transparent 3px 6px);
     }
 
     .flight-meta-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      padding: 10px 0 12px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.16);
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
-      margin-bottom: 12px;
+      padding: 11px 0 13px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+      margin-bottom: 13px;
     }
 
     .meta-cell-label {
@@ -587,22 +680,24 @@
     }
 
     .passenger-name {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
+      opacity: 0.92;
     }
 
     .barcode-strip {
       height: 34px;
       width: 118px;
-      border-radius: 6px;
+      border-radius: 7px;
       background: #ffffff;
       padding: 4px 6px;
       display: flex;
       align-items: stretch;
       gap: 2px;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
     .bar-line {
@@ -614,29 +709,52 @@
     .extra-pass {
       position: relative;
       overflow: hidden;
-      border-radius: 18px;
-      padding: 16px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      border-radius: 20px;
+      padding: 17px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       cursor: pointer;
+    }
+
+    .extra-pass::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+      pointer-events: none;
     }
 
     .extra-pass-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
     }
 
     .extra-pass-title {
       font-size: 16px;
       font-weight: 700;
+      letter-spacing: -0.2px;
     }
 
     .extra-pass-sub {
       font-size: 13px;
       color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .extra-pass .pass-footer {
+      position: relative;
+      z-index: 1;
     }
 
     /* Libro spese + filtri + backup */
@@ -649,8 +767,10 @@
 
     .filter-box {
       background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 10px;
       margin-bottom: 12px;
       display: flex;
@@ -660,10 +780,10 @@
 
     .search-input {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
       border: 1px solid var(--line);
-      background: #1c1c1e;
+      background: #1a1b20;
       color: var(--text);
       font-size: 14px;
       outline: none;
@@ -672,7 +792,7 @@
 
     .search-input:focus,
     .filter-select:focus {
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: var(--accent);
     }
 
     .search-input::placeholder {
@@ -687,10 +807,10 @@
 
     .filter-select {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 9px 10px;
+      border-radius: 11px;
       border: 1px solid var(--line);
-      background: #1c1c1e;
+      background: #1a1b20;
       color: var(--text);
       font-size: 13px;
       outline: none;
@@ -709,7 +829,7 @@
       align-items: center;
       gap: 10px;
       padding: 13px 14px;
-      border-radius: 14px;
+      border-radius: 16px;
       background: var(--surface);
       border: 1px solid var(--line);
       animation: itemEnter 0.24s var(--ease-decel) both;
@@ -753,9 +873,9 @@
     .del-tx-btn {
       background: rgba(255, 69, 58, 0.16);
       color: #ff6961;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 12px;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 13px;
       font-weight: 700;
     }
 
@@ -764,8 +884,8 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -789,10 +909,11 @@
       max-width: 440px;
       max-height: 92vh;
       overflow-y: auto;
-      background: #121316;
-      border-radius: 26px 26px 0 0;
-      padding: 10px 18px 34px;
-      border-top: 1px solid var(--line);
+      background: #121318;
+      border-radius: 28px 28px 0 0;
+      padding: 10px 18px calc(34px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line-strong);
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.85);
       transform: translate3d(0, 28px, 0);
       opacity: 0;
       transition: transform 0.36s var(--ease-decel), opacity 0.24s var(--ease-smooth);
@@ -809,11 +930,11 @@
       max-width: 404px;
       max-height: 88vh;
       overflow-y: auto;
-      background: #121316;
-      border-radius: 24px;
+      background: #121318;
+      border-radius: 26px;
       padding: 16px;
-      border: 1px solid var(--line);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.9);
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
@@ -836,7 +957,7 @@
     }
 
     .btn-secondary-dark {
-      background: #1c1c1e;
+      background: #1e1f26;
       color: #ffffff;
       border: 1px solid var(--line);
     }
@@ -851,13 +972,13 @@
       width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
-      margin: 0 auto 12px;
+      background: rgba(255, 255, 255, 0.26);
+      margin: 2px auto 12px;
     }
 
     .sheet-nav {
       display: grid;
-      grid-template-columns: 76px 1fr 76px;
+      grid-template-columns: 82px 1fr 82px;
       align-items: center;
       margin-bottom: 14px;
     }
@@ -876,7 +997,7 @@
     }
 
     .nav-link.disabled {
-      opacity: 0.35;
+      opacity: 0.32;
       pointer-events: none;
     }
 
@@ -890,7 +1011,7 @@
     .big-wizard-title {
       font-size: 28px;
       font-weight: 700;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.6px;
       margin: 6px 0 18px;
     }
 
@@ -900,13 +1021,17 @@
       justify-content: space-between;
       gap: 12px;
       width: 100%;
-      background: #1c1c1e;
+      background: #1c1d23;
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 14px;
+      border-radius: 16px;
+      padding: 14px;
       color: var(--text);
       text-align: left;
       margin-bottom: 10px;
+    }
+
+    .option-row:active {
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .option-left {
@@ -916,10 +1041,11 @@
     }
 
     .option-icon {
-      width: 34px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--accent);
+      width: 36px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #2b95ff 0%, #0a84ff 100%);
+      box-shadow: 0 4px 12px rgba(10, 132, 255, 0.35);
       display: grid;
       place-items: center;
       font-size: 13px;
@@ -929,12 +1055,14 @@
     }
 
     .option-icon.flight {
-      background: #30d158;
+      background: linear-gradient(135deg, #4ce072 0%, #30d158 100%);
+      box-shadow: 0 4px 12px rgba(48, 209, 88, 0.3);
       color: #000;
     }
 
     .option-icon.extra {
-      background: #bf5af2;
+      background: linear-gradient(135deg, #d27dff 0%, #bf5af2 100%);
+      box-shadow: 0 4px 12px rgba(191, 90, 242, 0.32);
       color: #fff;
     }
 
@@ -960,25 +1088,42 @@
       position: relative;
       width: 100%;
       height: 205px;
-      border-radius: 16px;
-      background: #050608;
+      border-radius: 18px;
+      background: radial-gradient(circle at center, rgba(10, 132, 255, 0.08) 0%, #06070a 75%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       margin-bottom: 24px;
       display: grid;
       place-items: center;
+      overflow: hidden;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(100, 181, 255, 0.75), transparent);
+      box-shadow: 0 0 12px rgba(10, 132, 255, 0.7);
+      animation: scanSweep 2.6s var(--ease-smooth) infinite;
+    }
+
+    @keyframes scanSweep {
+      0%, 100% { top: 24px; opacity: 0.4; }
+      50% { top: calc(100% - 24px); opacity: 1; }
     }
 
     .corner {
       position: absolute;
-      width: 32px;
-      height: 32px;
-      border-color: #fff;
+      width: 30px;
+      height: 30px;
+      border-color: rgba(255, 255, 255, 0.92);
       border-style: solid;
     }
 
-    .corner.tl { top: 14px; left: 14px; border-width: 4px 0 0 4px; border-radius: 6px 0 0 0; }
-    .corner.tr { top: 14px; right: 14px; border-width: 4px 4px 0 0; border-radius: 0 6px 0 0; }
-    .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 4px 4px; border-radius: 0 0 0 6px; }
-    .corner.br { bottom: 14px; right: 14px; border-width: 0 4px 4px 0; border-radius: 0 0 6px 0; }
+    .corner.tl { top: 14px; left: 14px; border-width: 3.5px 0 0 3.5px; border-radius: 7px 0 0 0; }
+    .corner.tr { top: 14px; right: 14px; border-width: 3.5px 3.5px 0 0; border-radius: 0 7px 0 0; }
+    .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 3.5px 3.5px; border-radius: 0 0 0 7px; }
+    .corner.br { bottom: 14px; right: 14px; border-width: 0 3.5px 3.5px 0; border-radius: 0 0 7px 0; }
 
     .manual-link {
       display: block;
@@ -996,18 +1141,18 @@
     }
 
     .preview-card {
-      min-height: 176px;
-      border-radius: 18px;
+      min-height: 182px;
+      border-radius: 20px;
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       background-size: cover;
       background-position: center;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: background 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
     }
 
@@ -1015,7 +1160,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.58) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.6) 100%);
       pointer-events: none;
     }
 
@@ -1025,18 +1170,18 @@
     }
 
     .section-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 14px 0 6px 2px;
+      margin: 14px 0 6px 4px;
     }
 
     .grouped-box {
-      background: #1c1c1e;
+      background: #1c1d23;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
     }
 
@@ -1045,7 +1190,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 13px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -1080,38 +1225,39 @@
     }
 
     .field-select option {
-      background: #1c1c1e;
+      background: #1c1d23;
       color: #fff;
     }
 
     .field-input::placeholder,
     .field-textarea::placeholder {
-      color: #636366;
+      color: #63636c;
     }
 
     .swatch-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      background: #1c1c1e;
+      background: #1c1d23;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px;
     }
 
     .swatch {
       height: 44px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 2px solid transparent;
       cursor: pointer;
       padding: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
       transition: transform 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
     }
 
     .swatch.selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35);
-      transform: scale3d(1.03, 1.03, 1);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent);
+      transform: scale3d(1.04, 1.04, 1);
     }
 
     .photo-picker-btn {
@@ -1141,21 +1287,21 @@
 
     .mode-pill {
       padding: 8px 10px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 13px;
-      background: #121316;
+      background: #131419;
       color: var(--muted);
       border: 1px solid var(--line);
     }
 
     .mode-pill.active-spend {
-      background: rgba(255, 69, 58, 0.2);
+      background: rgba(255, 69, 58, 0.18);
       color: #ff6961;
       border-color: rgba(255, 69, 58, 0.45);
     }
 
     .mode-pill.active-topup {
-      background: rgba(48, 209, 88, 0.2);
+      background: rgba(48, 209, 88, 0.18);
       color: #69f08a;
       border-color: rgba(48, 209, 88, 0.45);
     }
@@ -1163,8 +1309,8 @@
     .pay-panel {
       margin-top: 14px;
       padding: 12px;
-      border-radius: 16px;
-      background: #1c1c1e;
+      border-radius: 18px;
+      background: #1c1d23;
       border: 1px solid var(--line);
       text-align: left;
     }
@@ -1193,17 +1339,21 @@
       padding: 10px 12px;
       border-radius: 11px;
       border: 1px solid var(--line);
-      background: #0c0d10;
+      background: #0d0e12;
       color: var(--text);
       font-size: 15px;
       outline: none;
     }
 
+    .pay-panel input:focus {
+      border-color: var(--accent);
+    }
+
     .bio-stage {
       position: relative;
-      width: 104px;
-      height: 104px;
-      margin: 18px auto 12px;
+      width: 108px;
+      height: 108px;
+      margin: 20px auto 12px;
       display: grid;
       place-items: center;
       user-select: none;
@@ -1214,8 +1364,8 @@
     .ring-svg {
       position: absolute;
       inset: 0;
-      width: 104px;
-      height: 104px;
+      width: 108px;
+      height: 108px;
       transform: rotate(-90deg);
       pointer-events: none;
     }
@@ -1247,11 +1397,12 @@
     }
 
     .bio-core {
-      width: 78px;
-      height: 78px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
-      background: #1c1c1e;
-      border: 1px solid var(--line);
+      background: #1c1d23;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       color: var(--text);
       display: flex;
       flex-direction: column;
@@ -1297,7 +1448,8 @@
     .btn-close {
       width: 100%;
       margin-top: 14px;
-      background: #1c1c1e;
+      background: #1e1f26;
+      border: 1px solid var(--line);
       color: var(--text);
     }
 
@@ -1306,9 +1458,9 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(18, 19, 22, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(15, 16, 20, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--line);
       padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
       z-index: 40;
@@ -1323,7 +1475,7 @@
     }
 
     .nav-btn {
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 10px 12px;
       background: transparent;
       color: var(--muted);
@@ -1333,8 +1485,9 @@
     }
 
     .nav-btn.active {
-      background: #2c2c2e;
+      background: #282932;
       color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     @keyframes fadeIn {
@@ -1405,7 +1558,7 @@
     </div>
 
     <div class="gesture-hint" id="itemGestureHint" style="display:none;">
-      Tocca per azione • Tieni premuto 2s per sovraimpressione • Trascina → elimina • ← per •••
+      Tocca per azione • Tieni 2s per note • Trascina → elimina • ← per •••
     </div>
 
     <div class="wallet-stack stacked-mode" id="cardStack"></div>
@@ -1424,10 +1577,10 @@
   <!-- VISTA 2: LE TUE SPESE + FILTRI + BACKUP -->
   <section class="view" id="viewExpenses">
     <div class="backup-bar">
-      <button class="btn-secondary-dark" style="padding:9px 10px; font-size:13px;" type="button" onclick="exportBackupJson()">
+      <button class="btn-secondary-dark" style="padding:10px; font-size:13px;" type="button" onclick="exportBackupJson()">
         Esporta JSON
       </button>
-      <label class="btn-secondary-dark" style="padding:9px 10px; font-size:13px; text-align:center; border-radius:14px; font-weight:600; cursor:pointer; user-select:none; -webkit-user-select:none;">
+      <label class="btn-secondary-dark" style="padding:10px; font-size:13px; text-align:center; border-radius:14px; font-weight:600; cursor:pointer; user-select:none; -webkit-user-select:none;">
         Importa JSON
         <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJson(event)" />
       </label>
@@ -1713,6 +1866,7 @@
         </div>
         <p class="scan-sub" id="step2Sub">Posiziona la carta all'interno della cornice.</p>
         <div class="scan-frame-wrap">
+          <span class="scan-line"></span>
           <span class="corner tl"></span>
           <span class="corner tr"></span>
           <span class="corner bl"></span>
@@ -1740,12 +1894,15 @@
               <span class="chip-tag" id="prevCurrency">EUR</span>
             </div>
             <div class="card-middle">
-              <div class="card-balance" id="prevBalance">0,00 €</div>
-              <div class="card-sub" id="prevHolder">Simulazione LARP</div>
+              <div>
+                <div class="card-balance" id="prevBalance">0,00 €</div>
+                <div class="card-sub" id="prevHolder">Simulazione LARP</div>
+              </div>
+              <div class="emv-chip" aria-hidden="true"></div>
             </div>
             <div class="card-bottom">
               <span id="prevNumber">0000 •••• •••• 0000</span>
-              <span>)))</span>
+              <span class="contactless-wave">)))</span>
             </div>
           </div>
         </div>
@@ -2093,6 +2250,17 @@
       lastTouchEnd = now;
     }, { passive: false });
 
+    /* Chiusura modali con tasto Escape */
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const openModals = [...document.querySelectorAll(".modal.open")];
+      const topModal = openModals[openModals.length - 1];
+      if (!topModal) return;
+      if (topModal.id === "itemOverlayModal") closeItemOverlay();
+      else if (topModal.id === "payModal") closePayModal();
+      else closeModalById(topModal.id);
+    });
+
     const STORAGE_CARDS_KEY = "larp_wallet_cards_v6";
     const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v4";
     const STORAGE_EXTRAS_KEY = "larp_wallet_extras_v2";
@@ -2175,6 +2343,10 @@
     }
 
     function clearAllItems() {
+      if (!cards.length && !flights.length && !extras.length) return;
+      if (!confirm("Vuoi davvero svuotare l'intero Wallet e cancellare tutte le carte e i pass?")) {
+        return;
+      }
       cards = [];
       flights = [];
       extras = [];
@@ -2290,12 +2462,15 @@
           <span class="chip-tag">${escapeHtml(c.currency || "EUR")}</span>
         </div>
         <div class="card-middle">
-          <div class="card-balance">${escapeHtml(formatCurrency(c.amount, c.currency))}</div>
-          <div class="card-sub">${escapeHtml(c.holder || "Simulazione LARP")}</div>
+          <div>
+            <div class="card-balance">${escapeHtml(formatCurrency(c.amount, c.currency))}</div>
+            <div class="card-sub">${escapeHtml(c.holder || "Simulazione LARP")}</div>
+          </div>
+          <div class="emv-chip" aria-hidden="true"></div>
         </div>
         <div class="card-bottom">
           <span>${escapeHtml(c.number + expiryText)}</span>
-          <span>)))</span>
+          <span class="contactless-wave">)))</span>
         </div>
       `;
     }
@@ -2653,7 +2828,7 @@
         extras.forEach((ex, idx) => {
           const box = document.createElement("div");
           box.className = "extra-pass";
-          box.style.background = "linear-gradient(135deg, #241736, #3c1e63)";
+          box.style.background = "linear-gradient(135deg, #27173d, #432070, #622b96)";
           box.innerHTML = `
             ${renderExtraInnerHtml(ex)}
             <div class="hold-meter"><div class="hold-meter-fill"></div></div>
@@ -2689,11 +2864,11 @@
         mount.innerHTML = `<div class="flight-pass" style="margin-bottom:0; cursor:default;" id="overlayVisual">${renderFlightInnerHtml(f)}</div>`;
         applyBackgroundToElement(document.getElementById("overlayVisual"), f.bgStyle, f.bgImage);
         notesEl.textContent = f.notes && f.notes.trim() ? f.notes.trim() : "Nessuna nota salvata per questo volo.";
-        primaryBtn.textContent = "Convalida imbarco";
+        primaryBtn.textContent = "Schermo imbarco";
       } else {
         const ex = extras[idx];
         if (!ex) return;
-        mount.innerHTML = `<div class="extra-pass" style="background:linear-gradient(135deg, #241736, #3c1e63); cursor:default;">${renderExtraInnerHtml(ex)}</div>`;
+        mount.innerHTML = `<div class="extra-pass" style="background:linear-gradient(135deg, #27173d, #432070, #622b96); cursor:default;">${renderExtraInnerHtml(ex)}</div>`;
         notesEl.textContent = ex.notes && ex.notes.trim() ? ex.notes.trim() : "Nessuna nota salvata per questo pass.";
         primaryBtn.textContent = "Verifica pass";
       }
@@ -2781,6 +2956,7 @@
       c.amount = parseFloat(document.getElementById("setCardAmount").value) || 0;
       c.notes = document.getElementById("setCardNotes").value;
       c.bgStyle = settingsTempSwatch;
+      c.bgImage = null;
 
       saveAllData();
       renderWallet();
