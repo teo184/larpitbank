@@ -19,9 +19,9 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: rgba(20, 21, 27, 0.92);
-      --surface-elevated: rgba(28, 30, 38, 0.96);
-      --surface-2: #181920;
+      --surface: rgba(18, 19, 24, 0.9);
+      --surface-elevated: rgba(26, 28, 36, 0.96);
+      --surface-2: #16171d;
       --text: #ffffff;
       --muted: #8e8e96;
       --accent: #0a84ff;
@@ -510,6 +510,19 @@
       transition: filter 0.25s var(--ease-smooth), opacity 0.25s var(--ease-smooth);
     }
 
+    .card.amex-original-art {
+      background-color: #000000;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .card.amex-original-art::before {
+      background:
+        radial-gradient(240px 150px at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 75%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.58) 100%);
+    }
+
     .card.status-locked,
     .card.status-lost {
       filter: grayscale(0.45) brightness(0.76);
@@ -530,7 +543,7 @@
       inset: 0;
       background:
         radial-gradient(240px 150px at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 75%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.12) 52%, rgba(0, 0, 0, 0.62) 100%);
+        linear-gradient(180deg, rgba(0, 0, 0, 0.26) 0%, rgba(0, 0, 0, 0.14) 52%, rgba(0, 0, 0, 0.62) 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -548,10 +561,10 @@
     }
 
     .bank-name {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.2px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.82);
     }
 
     .card-badges-right {
@@ -585,11 +598,11 @@
     .chip-tag {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.5);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(8px);
@@ -599,7 +612,7 @@
     .card-middle {
       margin-top: 8px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
     }
@@ -609,7 +622,7 @@
       font-weight: 700;
       letter-spacing: -0.5px;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88);
     }
 
     .card-balance.negative {
@@ -622,11 +635,13 @@
 
     .card-sub {
       font-size: 12px;
-      opacity: 0.92;
+      font-weight: 600;
+      opacity: 0.94;
       margin-top: 2px;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
+    /* Chip EMV solo sulle carte non-Amex per non sovrapporsi al chip originale di image_a399df.jpg */
     .emv-chip {
       width: 38px;
       height: 28px;
@@ -647,53 +662,51 @@
       border-radius: 3px;
     }
 
-    .card-pan-row {
-      margin-top: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 1.6px;
-      font-variant-numeric: tabular-nums;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .card-bottom {
-      margin-top: 8px;
+    .card-bottom-meta {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 10px;
-      font-size: 11px;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+      margin-top: 8px;
     }
 
-    .card-holder-text {
+    .card-number-row {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 170px;
+      letter-spacing: 1.5px;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.88);
     }
 
-    .card-expiry-contactless {
+    .card-holder-exp {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      opacity: 0.94;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.88);
+      margin-top: 2px;
+    }
+
+    .card-bottom-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.88);
     }
 
     .contactless-wave {
       font-family: -apple-system, sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: -1px;
       opacity: 0.9;
     }
@@ -703,7 +716,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 4px;
+      height: 5px;
       background: rgba(255, 255, 255, 0.16);
       z-index: 4;
       pointer-events: none;
@@ -712,6 +725,37 @@
     }
 
     .hold-meter.active {
+      opacity: 1;
+    }
+
+    .hold-meter-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #64b5ff 0%, #30d158 52%, #ffd073 100%);
+      will-change: transform;
+    }
+
+    .hold-phase-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 11px;
+      z-index: 5;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s var(--ease-smooth);
+    }
+
+    .hold-phase-badge.active {
       opacity: 1;
     }
 
@@ -1961,7 +2005,7 @@
       <span>Maschera numeri carta</span>
       <span class="toggle-badge" id="maskBadgeState">ON</span>
     </button>
-    <button type="button" class="dropdown-action-btn" id="menuConfirmSoundBtn">
+    <button type="button" class="dropdown-action-btn" id="menuSoundBtn">
       <span>Suono conferma</span>
       <span class="toggle-badge" id="soundBadgeState">ON</span>
     </button>
@@ -1970,17 +2014,29 @@
       <span class="toggle-badge" id="hapticBadgeState">ON</span>
     </button>
     <div class="dropdown-sep"></div>
+    <button type="button" class="dropdown-action-btn" id="menuToggleNotificationsBtn">
+      <span>Notifiche soglia</span>
+      <span class="toggle-badge" id="notifBadgeState">ON</span>
+    </button>
+    <button type="button" class="dropdown-action-btn" id="menuSetThresholdBtn">
+      <span>Imposta soglia avviso...</span>
+    </button>
+    <div class="dropdown-sep"></div>
     <button type="button" class="dropdown-action-btn" id="menuCopyJsonBtn">
       <span>Copia backup JSON</span>
     </button>
-    <button type="button" class="dropdown-action-btn" id="menuDownloadJsonBtn">
+    <button type="button" class="dropdown-action-btn" id="menuExportJsonBtn">
       <span>Scarica backup JSON</span>
+    </button>
+    <button type="button" class="dropdown-action-btn" id="menuImportJsonBtn">
+      <span>Importa dati (JSON)...</span>
     </button>
     <div class="dropdown-sep"></div>
     <button type="button" class="dropdown-action-btn danger" id="menuClearHistoryBtn">
       <span>Azzera storico movimenti</span>
     </button>
   </div>
+  <input type="file" id="importJsonFileInput" accept="application/json,.json" style="display:none" />
 
   <section id="view-cards" class="view active">
     <div class="wallet-overview-strip" id="walletOverviewStrip">
@@ -2005,7 +2061,7 @@
     </div>
 
     <div class="gesture-hint" id="gestureHint">
-      Scorri liberamente in verticale • Tocca: seleziona/azioni • Tieni 1s: paga/ricarica • Tieni 2s: info carta
+      Tieni premuto 1s: Pagamento / Ricarica • Tieni premuto 2s: Informazioni carta • Scorri →: Elimina • Scorri ←: Opzioni
     </div>
 
     <div class="wallet-stack" id="cardStack"></div>
@@ -2013,7 +2069,7 @@
     <div class="section-divider" id="flightsDivider" style="display:none;">Carte d'imbarco</div>
     <div class="flight-swipe-list" id="flightList"></div>
 
-    <div class="section-divider" id="extraPassesDivider" style="display:none;">Pass &amp; Abbonamenti</div>
+    <div class="section-divider" id="extraPassesDivider" style="display:none;">Biglietti &amp; Pass</div>
     <div class="extra-swipe-list" id="extraPassesList"></div>
   </section>
 
@@ -2065,28 +2121,131 @@
     <button type="button" class="nav-btn" id="tabExpensesBtn">Le tue spese</button>
   </nav>
 
-  <!-- Wizard a 3 step: Aggiungi Carta / Imbarco / Pass -->
+  <!-- Modal Aggiungi Carta / Imbarco / Pass -->
   <div class="modal" id="addModal" aria-hidden="true">
     <div class="modal-sheet">
-      <h2 class="modal-title" id="wizardModalTitle">Aggiungi a Wallet</h2>
-      <div class="wizard-stepper" id="wizardStepper">
-        <div class="wizard-step-pill active" id="stepPill1">1. Tipo</div>
-        <div class="wizard-step-pill" id="stepPill2">2. Modello</div>
-        <div class="wizard-step-pill" id="stepPill3">3. Dati &amp; Saldo</div>
+      <h2 class="modal-title">Aggiungi a Wallet</h2>
+      <div class="field">
+        <label for="itemKindSelect">Tipo di elemento</label>
+        <select id="itemKindSelect">
+          <option value="card">Carta di pagamento</option>
+          <option value="flight">Carta d'imbarco (con QR Code)</option>
+          <option value="pass">Biglietto / Pass / Abbonamento (con QR Code)</option>
+        </select>
       </div>
 
-      <!-- STEP 1: Tipo elemento -->
-      <div id="wizardStep1">
+      <div id="cardFields">
         <div class="field">
-          <label for="itemKindSelect">Che cosa vuoi aggiungere?</label>
-          <select id="itemKindSelect">
-            <option value="card">Carta di pagamento</option>
-            <option value="flight">Carta d'imbarco (con QR Code)</option>
-            <option value="pass">Pass o abbonamento (con QR Code)</option>
+          <label>Modelli di carte disponibili</label>
+          <div class="preset-grid" id="cardPresetGrid">
+            <button type="button" class="preset-tile active" data-preset="intesa_xme">
+              <span class="preset-swatch" style="background: linear-gradient(135deg, #003e82 0%, #0088d1 100%);"></span>
+              <span class="preset-meta">
+                <span class="preset-name">Intesa Sanpaolo</span>
+                <span class="preset-sub">XME Debit Card</span>
+              </span>
+            </button>
+            <button type="button" class="preset-tile" data-preset="amex_gold">
+              <span class="preset-swatch" style="background: linear-gradient(135deg, #edd282 0%, #c49a2c 100%);"></span>
+              <span class="preset-meta">
+                <span class="preset-name">American Express</span>
+                <span class="preset-sub">Gold Card (Originale)</span>
+              </span>
+            </button>
+            <button type="button" class="preset-tile" data-preset="swiss_life">
+              <span class="preset-swatch" style="background: linear-gradient(135deg, #e31825 0%, #9e0913 100%);"></span>
+              <span class="preset-meta">
+                <span class="preset-name">Swiss Bankers</span>
+                <span class="preset-sub">Life Rosso</span>
+              </span>
+            </button>
+            <button type="button" class="preset-tile" data-preset="swiss_value">
+              <span class="preset-swatch" style="background: linear-gradient(135deg, #eef1f3 0%, #c2c7cc 100%);"></span>
+              <span class="preset-meta">
+                <span class="preset-name">Swiss Bankers</span>
+                <span class="preset-sub">Value Argento</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bankSelect">Istituto bancario</label>
+          <select id="bankSelect">
+            <option value="Intesa Sanpaolo">Intesa Sanpaolo</option>
+            <option value="American Express">American Express</option>
+            <option value="Swiss Bankers">Swiss Bankers</option>
+            <option value="UniCredit">UniCredit</option>
+            <option value="Revolut">Revolut</option>
+            <option value="Fineco">Fineco</option>
+            <option value="N26">N26</option>
+            <option value="Banca Mediolanum">Banca Mediolanum</option>
+            <option value="Poste Italiane">Poste Italiane</option>
+            <option value="ING">ING</option>
+            <option value="Buddy">Buddy</option>
+            <option value="__custom__">Altro istituto...</option>
           </select>
         </div>
-        <div class="empty-state" style="padding: 18px 14px; font-size: 13px;">
-          <b>Step 1 di 3</b> — Scegli il tipo di elemento, poi passa al modello o alla grafica e infine inserisci i dati.
+
+        <div class="field" id="customBankNameWrap" style="display:none;">
+          <label for="customBankNameInput">Nome altro istituto</label>
+          <input type="text" id="customBankNameInput" placeholder="Es. Banco BPM, Hype, Satispay..." />
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="cardLabelInput">Nome o linea carta</label>
+            <input type="text" id="cardLabelInput" placeholder="Es. XME Debit Card, Gold" />
+          </div>
+          <div class="field">
+            <label for="cardHolderInput">Intestatario</label>
+            <input type="text" id="cardHolderInput" placeholder="MARIO ROSSI" style="text-transform:uppercase;" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cardNumberInput">Numero carta (16 cifre)</label>
+          <input type="text" id="cardNumberInput" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" />
+        </div>
+
+        <div class="field-row-3">
+          <div class="field">
+            <label for="cardExpiryInput">Scadenza</label>
+            <input type="text" id="cardExpiryInput" inputmode="numeric" maxlength="5" placeholder="MM/AA" />
+          </div>
+          <div class="field">
+            <label for="cardCvvInput">CVV / Retro</label>
+            <input type="text" id="cardCvvInput" inputmode="numeric" maxlength="4" placeholder="123" />
+          </div>
+          <div class="field">
+            <label for="balanceInput">Saldo (€)</label>
+            <input type="number" id="balanceInput" step="0.01" inputmode="decimal" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cardNetworkSelect">Circuito</label>
+          <select id="cardNetworkSelect">
+            <option value="Visa / Bancomat">Visa / Bancomat</option>
+            <option value="American Express">American Express</option>
+            <option value="Mastercard">Mastercard</option>
+            <option value="Visa">Visa</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cardImageFile">Immagine carta (PNG, JPG, WebP — ritaglio bordi &amp; nitidezza)</label>
+          <div class="file-upload-row">
+            <button type="button" class="file-upload-btn" id="pickCardImageBtn">Carica immagine</button>
+            <button type="button" class="file-upload-btn" id="clearCardImageBtn" style="display:none;">Rimuovi foto</button>
+            <span class="file-upload-status" id="cardImageStatus">Modello selezionato</span>
+          </div>
+          <input type="file" id="cardImageFile" accept="image/png,image/jpeg,image/webp" style="display:none;" />
+        </div>
+
+        <div class="field">
+          <label for="cardSecretNoteInput">Note private sul retro carta (opzionale)</label>
+          <input type="text" id="cardSecretNoteInput" placeholder="Es. IBAN o promemoria personale" />
         </div>
       </div>
 
@@ -2094,388 +2253,15 @@
       <div id="wizardStep2" style="display:none;">
         <div id="cardStep2Fields">
           <div class="field">
-            <label>Modelli di carte disponibili</label>
-            <div class="preset-grid" id="cardPresetGrid">
-              <button type="button" class="preset-tile active" data-preset="intesa_xme">
-                <span class="preset-swatch" style="background: linear-gradient(135deg, #003e82 0%, #0088d1 100%);"></span>
-                <span class="preset-meta">
-                  <span class="preset-name">Intesa Sanpaolo</span>
-                  <span class="preset-sub">XME Debit Card</span>
-                </span>
-              </button>
-              <button type="button" class="preset-tile" data-preset="amex_gold">
-                <span class="preset-swatch" style="background: linear-gradient(135deg, #edd282 0%, #c49a2c 100%);"></span>
-                <span class="preset-meta">
-                  <span class="preset-name">American Express</span>
-                  <span class="preset-sub">Gold Card</span>
-                </span>
-              </button>
-              <button type="button" class="preset-tile" data-preset="swiss_life">
-                <span class="preset-swatch" style="background: linear-gradient(135deg, #e31825 0%, #9e0913 100%);"></span>
-                <span class="preset-meta">
-                  <span class="preset-name">Swiss Bankers</span>
-                  <span class="preset-sub">Life</span>
-                </span>
-              </button>
-              <button type="button" class="preset-tile" data-preset="swiss_value">
-                <span class="preset-swatch" style="background: linear-gradient(135deg, #eef1f3 0%, #c2c7cc 100%);"></span>
-                <span class="preset-meta">
-                  <span class="preset-name">Swiss Bankers</span>
-                  <span class="preset-sub">Value</span>
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="bankSelect">Istituto bancario</label>
-            <select id="bankSelect">
-              <option value="Intesa Sanpaolo">Intesa Sanpaolo</option>
-              <option value="American Express">American Express</option>
-              <option value="Swiss Bankers">Swiss Bankers</option>
-              <option value="UniCredit">UniCredit</option>
-              <option value="Revolut">Revolut</option>
-              <option value="PostePay">PostePay</option>
-              <option value="Fineco">Fineco</option>
-              <option value="N26">N26</option>
-              <option value="__custom__">Altri istituti...</option>
-            </select>
-          </div>
-
-          <div class="field" id="customBankNameWrap" style="display:none;">
-            <label for="customBankNameInput">Nome altro istituto</label>
-            <input type="text" id="customBankNameInput" placeholder="Es. Banca Mediolanum, Hype, ING..." />
-          </div>
-
-          <div class="field">
-            <label for="cardImageFile">Immagine carta personalizzata (PNG, JPG, WebP)</label>
-            <div class="file-upload-row">
-              <button type="button" class="file-upload-btn" id="pickCardImageBtn">Carica immagine</button>
-              <button type="button" class="file-upload-btn" id="clearCardImageBtn" style="display:none;">Rimuovi foto</button>
-              <span class="file-upload-status" id="cardImageStatus">Usa modello selezionato</span>
-            </div>
-            <input type="file" id="cardImageFile" accept="image/png,image/jpeg,image/webp" style="display:none;" />
-          </div>
-        </div>
-
-        <div id="flightStep2Fields" style="display:none;">
-          <div class="field-row-2">
-            <div class="field">
-              <label for="airlineInput">Compagnia aerea</label>
-              <input type="text" id="airlineInput" placeholder="Es. ITA Airways" />
-            </div>
-            <div class="field">
-              <label for="flightCodeInput">Codice volo</label>
-              <input type="text" id="flightCodeInput" placeholder="Es. AZ 2042" />
-            </div>
-          </div>
-          <div class="field-row-2">
-            <div class="field">
-              <label for="fromAirportInput">Partenza (IATA)</label>
-              <input type="text" id="fromAirportInput" maxlength="3" placeholder="FCO" style="text-transform:uppercase;" />
-            </div>
-            <div class="field">
-              <label for="toAirportInput">Arrivo (IATA)</label>
-              <input type="text" id="toAirportInput" maxlength="3" placeholder="LIN" style="text-transform:uppercase;" />
-            </div>
-          </div>
-        </div>
-
-        <div id="passStep2Fields" style="display:none;">
-          <div class="field-row-2">
-            <div class="field">
-              <label for="extraTitleInput">Titolo pass / abbonamento</label>
-              <input type="text" id="extraTitleInput" placeholder="Es. Frecciarossa 9518" />
-            </div>
-            <div class="field">
-              <label for="extraCategoryInput">Categoria</label>
-              <input type="text" id="extraCategoryInput" placeholder="Es. Treno / Palestra" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="extraThemeSelect">Colore pass</label>
-            <select id="extraThemeSelect">
-              <option value="emerald">Verde smeraldo</option>
-              <option value="violet">Viola sera</option>
-              <option value="amber">Ambra caldo</option>
-              <option value="ocean">Oceano blu</option>
-            </select>
-          </div>
-        </div>
+        <label for="detailSecretNoteInput">Note private / CVV</label>
+        <input type="text" id="detailSecretNoteInput" placeholder="Note personali o CVV..." />
       </div>
 
-      <!-- STEP 3: Dati carta & Saldo / Dettagli -->
-      <div id="wizardStep3" style="display:none;">
-        <div id="cardStep3Fields">
-          <div class="field-row-2">
-            <div class="field">
-              <label for="balanceInput">Saldo disponibile (€)</label>
-              <input type="number" id="balanceInput" step="0.01" inputmode="decimal" placeholder="1500.00" />
-            </div>
-            <div class="field">
-              <label for="cardLabelInput">Etichetta / Linea carta</label>
-              <input type="text" id="cardLabelInput" placeholder="Es. XME Debit Card" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="cardNumberInput">Numero carta (blocchi da 4 cifre)</label>
-            <input type="text" id="cardNumberInput" maxlength="19" inputmode="numeric" placeholder="4539 1234 5678 1234" />
-          </div>
-
-          <div class="field-row-3">
-            <div class="field">
-              <label for="expiryInput">Scadenza (MM/AA)</label>
-              <input type="text" id="expiryInput" maxlength="5" inputmode="numeric" placeholder="09/29" />
-            </div>
-            <div class="field">
-              <label for="cvvInput">CVV / CVC</label>
-              <input type="password" id="cvvInput" maxlength="4" inputmode="numeric" placeholder="123" />
-            </div>
-            <div class="field">
-              <label for="thresholdInput">Soglia avviso (€)</label>
-              <input type="number" id="thresholdInput" step="1" inputmode="decimal" placeholder="100" />
-            </div>
-          </div>
-
-          <div class="field-row-2">
-            <div class="field">
-              <label for="cardHolderInput">Intestatario</label>
-              <input type="text" id="cardHolderInput" placeholder="MARIO ROSSI" style="text-transform:uppercase;" />
-            </div>
-            <div class="field">
-              <label for="cardNetworkSelect">Circuito</label>
-              <select id="cardNetworkSelect">
-                <option value="Visa">Visa</option>
-                <option value="Mastercard">Mastercard</option>
-                <option value="Amex">Amex</option>
-                <option value="PagoBANCOMAT">PagoBANCOMAT</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="cardSecretNoteInput">Note private / Informazioni retro (opzionale)</label>
-            <input type="text" id="cardSecretNoteInput" placeholder="Es. IBAN o promemoria personale" />
-          </div>
-        </div>
-
-        <div id="flightStep3Fields" style="display:none;">
-          <div class="field-row-2">
-            <div class="field">
-              <label for="fromCityInput">Città partenza</label>
-              <input type="text" id="fromCityInput" placeholder="Roma" />
-            </div>
-            <div class="field">
-              <label for="toCityInput">Città arrivo</label>
-              <input type="text" id="toCityInput" placeholder="Milano" />
-            </div>
-          </div>
-          <div class="field-row-2">
-            <div class="field">
-              <label for="depTimeInput">Partenza</label>
-              <input type="text" id="depTimeInput" placeholder="08:30" />
-            </div>
-            <div class="field">
-              <label for="arrTimeInput">Arrivo</label>
-              <input type="text" id="arrTimeInput" placeholder="09:40" />
-            </div>
-          </div>
-          <div class="field-row-3">
-            <div class="field">
-              <label for="gateInput">Gate</label>
-              <input type="text" id="gateInput" placeholder="B14" />
-            </div>
-            <div class="field">
-              <label for="seatInput">Posto</label>
-              <input type="text" id="seatInput" placeholder="07A" />
-            </div>
-            <div class="field">
-              <label for="groupInput">Gruppo</label>
-              <input type="text" id="groupInput" placeholder="2" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="passengerInput">Passeggero</label>
-            <input type="text" id="passengerInput" placeholder="MARIO ROSSI" />
-          </div>
-        </div>
-
-        <div id="passStep3Fields" style="display:none;">
-          <div class="field">
-            <label for="extraSubtitleInput">Dettaglio / Data / Ora</label>
-            <input type="text" id="extraSubtitleInput" placeholder="Es. 18:15 • Carrozza 4 • Posto 12B" />
-          </div>
-          <div class="field">
-            <label for="extraHolderInput">Intestatario</label>
-            <input type="text" id="extraHolderInput" placeholder="MARIO ROSSI" />
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" id="wizardNextBtn">Avanti</button>
-        <button type="button" class="btn-secondary" id="wizardPrevBtn" style="display:none;">Indietro</button>
-        <button type="button" class="btn-secondary" id="cancelAddModalBtn">Annulla</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Pagamento / Ricarica (pressione prolungata 1.0s) -->
-  <div class="modal" id="payModal" aria-hidden="true">
-    <div class="modal-sheet">
-      <h2 class="modal-title" id="payModalTitle">Pagamento / Ricarica</h2>
-      <div class="pay-preview-card" id="payCardPreview">
-        <div class="pay-preview-bank" id="payPreviewBank">Banca</div>
-        <div class="pay-preview-bal" id="payPreviewBal">0,00 €</div>
-        <div class="pay-preview-sub" id="payPreviewSub">•••• •••• •••• 0000</div>
-      </div>
-
-      <div class="type-switch">
-        <button type="button" class="type-pill active-expense" id="typeExpenseBtn">Pagamento (-)</button>
-        <button type="button" class="type-pill" id="typeIncomeBtn">Ricarica (+)</button>
-      </div>
-
-      <div class="insufficient-balance-alert" id="insufficientBalanceAlert">
-        Attenzione: saldo insufficiente per questo pagamento. Puoi comunque procedere o effettuare una ricarica.
-      </div>
-
-      <div class="threshold-alert" id="thresholdAlert">
-        Avviso soglia: dopo questo movimento il saldo scenderà sotto la soglia impostata.
-      </div>
-
-      <div class="field">
-        <label for="txAmountInput">Importo (€)</label>
-        <input type="number" id="txAmountInput" step="0.01" inputmode="decimal" placeholder="0.00" />
-      </div>
-
-      <div class="field-row-2">
-        <div class="field">
-          <label for="txDescInput">Esercente o causale</label>
-          <input type="text" id="txDescInput" placeholder="Es. Caffè, Supermercato..." />
-        </div>
-        <div class="field">
-          <label for="txCategoryInput">Categoria</label>
-          <select id="txCategoryInput">
-            <option value="Generale">Generale</option>
-            <option value="Alimentari">Alimentari</option>
-            <option value="Trasporti">Trasporti</option>
-            <option value="Ristorazione">Ristorazione</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Abbonamenti">Abbonamenti</option>
-            <option value="Ricarica">Ricarica</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="nfc-zone" id="nfcZone">
-        <div class="nfc-rings">
-          <span class="nfc-ring"></span>
-          <span class="nfc-ring"></span>
-          <div class="nfc-core" id="nfcCoreIcon">)))</div>
-        </div>
-        <div class="nfc-status-text" id="nfcStatusText">Pronta per operazione rapida</div>
-        <div class="nfc-sub-text" id="nfcSubText">Conferma per registrare pagamento o ricarica</div>
-      </div>
-
-      <div class="receipt-card" id="receiptCard">
-        <div class="receipt-head">
-          <span>Autorizzato • Ricevuta Wallet</span>
-          <span id="receiptCode">#WL-0000</span>
-        </div>
-        <div class="receipt-row"><span>Esercente / Causale</span><strong id="receiptMerchant">—</strong></div>
-        <div class="receipt-row"><span>Importo</span><strong id="receiptAmount">—</strong></div>
-        <div class="receipt-row"><span>Nuovo saldo</span><strong id="receiptNewBalance">—</strong></div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" id="confirmTxBtn">Conferma operazione</button>
-        <button type="button" class="btn-secondary" id="closePayModalBtn">Chiudi</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Action Sheet Azioni Rapide Carta (tap o swipe a sinistra) -->
-  <div class="modal" id="cardActionSheetModal" aria-hidden="true">
-    <div class="modal-sheet">
-      <div class="action-sheet-header">
-        <div class="action-sheet-title" id="actionSheetTitle">Opzioni carta</div>
-        <div class="action-sheet-sub" id="actionSheetSub">Seleziona un'azione</div>
-      </div>
-      <div class="action-sheet-list">
-        <button type="button" class="sheet-action-btn" id="sheetPayTopupBtn">
-          <span>Pagamento / Ricarica</span>
-          <span>›</span>
-        </button>
-        <button type="button" class="sheet-action-btn" id="sheetOpenDetailBtn">
-          <span>Informazioni carta e movimenti</span>
-          <span>›</span>
-        </button>
-        <button type="button" class="sheet-action-btn" id="sheetEditCardBtn">
-          <span>Modifica carta e dati</span>
-          <span>›</span>
-        </button>
-        <button type="button" class="sheet-action-btn" id="sheetToggleLockBtn">
-          <span id="sheetLockLabel">Blocca carta</span>
-          <span>›</span>
-        </button>
-        <button type="button" class="sheet-action-btn" id="sheetToggleLostBtn">
-          <span id="sheetLostLabel">Segna come smarrita</span>
-          <span>›</span>
-        </button>
-        <button type="button" class="sheet-action-btn danger" id="sheetDeleteCardBtn">
-          <span>Elimina carta</span>
-          <span>×</span>
-        </button>
-      </div>
-      <div class="modal-actions" style="margin-top:12px;">
-        <button type="button" class="btn-secondary" id="closeActionSheetBtn">Annulla</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Informazioni Carta (pressione prolungata 2.0s) -->
-  <div class="modal" id="cardDetailModal" aria-hidden="true">
-    <div class="modal-sheet">
-      <h2 class="modal-title" id="detailModalTitle">Informazioni carta</h2>
-      <div class="detail-hero-preview" id="detailCardPreview"></div>
-
-      <div class="detail-stats-grid">
-        <div class="detail-stat-box">
-          <div class="detail-stat-label">Saldo disponibile</div>
-          <div class="detail-stat-val" id="detailBalanceVal">0,00 €</div>
-        </div>
-        <div class="detail-stat-box">
-          <div class="detail-stat-label">Stato &amp; Circuito</div>
-          <div class="detail-stat-val" id="detailStatusVal">Attiva</div>
-        </div>
-        <div class="detail-stat-box">
-          <div class="detail-stat-label">Numero carta</div>
-          <div class="detail-stat-val" id="detailCardNumberVal">•••• 0000</div>
-        </div>
-        <div class="detail-stat-box">
-          <div class="detail-stat-label">Scadenza / CVV</div>
-          <div class="detail-stat-val" id="detailExpiryCvvVal">MM/AA • •••</div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="detailBalanceEditInput">Aggiorna saldo manualmente (€)</label>
-        <input type="number" id="detailBalanceEditInput" step="0.01" inputmode="decimal" />
-      </div>
-
-      <div class="field">
-        <label for="detailSecretNoteInput">Note private / Retro carta</label>
-        <input type="text" id="detailSecretNoteInput" placeholder="Note personali sulla carta..." />
-      </div>
-
-      <div class="detail-section-label">Movimenti della carta</div>
+      <div class="detail-section-label">Ultimi movimenti della carta</div>
       <div class="detail-tx-list" id="detailTxList"></div>
 
       <div class="modal-actions">
-        <button type="button" class="btn-primary" id="saveDetailChangesBtn">Salva informazioni</button>
-        <button type="button" class="btn-secondary" id="editFromDetailBtn">Modifica dati carta</button>
-        <button type="button" class="btn-danger-outline" id="deleteFromDetailBtn">Elimina carta</button>
+        <button type="button" class="btn-primary" id="saveDetailChangesBtn">Salva modifiche</button>
         <button type="button" class="btn-secondary" id="closeDetailModalBtn">Chiudi</button>
       </div>
     </div>
@@ -2493,10 +2279,13 @@
           <option value="Swiss Bankers">Swiss Bankers</option>
           <option value="UniCredit">UniCredit</option>
           <option value="Revolut">Revolut</option>
-          <option value="PostePay">PostePay</option>
           <option value="Fineco">Fineco</option>
           <option value="N26">N26</option>
-          <option value="__custom__">Altri istituti...</option>
+          <option value="Banca Mediolanum">Banca Mediolanum</option>
+          <option value="Poste Italiane">Poste Italiane</option>
+          <option value="ING">ING</option>
+          <option value="Buddy">Buddy</option>
+          <option value="__custom__">Altro istituto...</option>
         </select>
       </div>
       <div class="field" id="editCustomBankWrap" style="display:none;">
@@ -2505,47 +2294,43 @@
       </div>
       <div class="field-row-2">
         <div class="field">
-          <label for="editCardLabelInput">Etichetta / Linea</label>
+          <label for="editCardLabelInput">Nome / linea carta</label>
           <input type="text" id="editCardLabelInput" />
         </div>
         <div class="field">
-          <label for="editNetworkSelect">Circuito</label>
-          <select id="editNetworkSelect">
-            <option value="Visa">Visa</option>
-            <option value="Mastercard">Mastercard</option>
-            <option value="Amex">Amex</option>
-            <option value="PagoBANCOMAT">PagoBANCOMAT</option>
-          </select>
+          <label for="editCardHolderInput">Intestatario</label>
+          <input type="text" id="editCardHolderInput" style="text-transform:uppercase;" />
         </div>
       </div>
       <div class="field">
         <label for="editCardNumberInput">Numero carta</label>
-        <input type="text" id="editCardNumberInput" maxlength="19" inputmode="numeric" />
+        <input type="text" id="editCardNumberInput" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" />
       </div>
       <div class="field-row-3">
         <div class="field">
-          <label for="editExpiryInput">Scadenza</label>
-          <input type="text" id="editExpiryInput" maxlength="5" inputmode="numeric" />
+          <label for="editCardExpiryInput">Scadenza</label>
+          <input type="text" id="editCardExpiryInput" inputmode="numeric" maxlength="5" placeholder="MM/AA" />
         </div>
         <div class="field">
-          <label for="editCvvInput">CVV</label>
-          <input type="password" id="editCvvInput" maxlength="4" inputmode="numeric" />
+          <label for="editCardCvvInput">CVV</label>
+          <input type="text" id="editCardCvvInput" inputmode="numeric" maxlength="4" placeholder="123" />
         </div>
         <div class="field">
-          <label for="editThresholdInput">Soglia (€)</label>
-          <input type="number" id="editThresholdInput" step="1" inputmode="decimal" />
+          <label for="editNetworkSelect">Circuito</label>
+          <select id="editNetworkSelect">
+            <option value="Visa / Bancomat">Visa / Bancomat</option>
+            <option value="American Express">American Express</option>
+            <option value="Mastercard">Mastercard</option>
+            <option value="Visa">Visa</option>
+          </select>
         </div>
-      </div>
-      <div class="field">
-        <label for="editCardHolderInput">Intestatario</label>
-        <input type="text" id="editCardHolderInput" style="text-transform:uppercase;" />
       </div>
       <div class="field">
         <label for="editCardImageFile">Sostituisci immagine (PNG, JPG, WebP)</label>
         <div class="file-upload-row">
           <button type="button" class="file-upload-btn" id="pickEditCardImageBtn">Scegli file</button>
           <button type="button" class="file-upload-btn" id="removeEditCardImageBtn">Ripristina modello</button>
-          <span class="file-upload-status" id="editCardImageStatus">Modello attuale</span>
+          <span class="file-upload-status" id="editCardImageStatus">Predefinita</span>
         </div>
         <input type="file" id="editCardImageFile" accept="image/png,image/jpeg,image/webp" style="display:none;" />
       </div>
@@ -2583,11 +2368,256 @@
 
   <script>
     const STORAGE_KEYS = {
-      cards: "wallet_app_cards_v5",
-      flights: "wallet_app_flights_v5",
-      passes: "wallet_app_passes_v5",
-      tx: "wallet_app_tx_v5",
-      prefs: "wallet_app_prefs_v5"
+      cards: "wallet_pro_cards_v5",
+      flights: "wallet_pro_flights_v5",
+      passes: "wallet_pro_passes_v5",
+      tx: "wallet_pro_tx_v5",
+      prefs: "wallet_pro_prefs_v5"
+    };
+
+    const KNOWN_BANKS = [
+      "Intesa Sanpaolo",
+      "American Express",
+      "Swiss Bankers",
+      "UniCredit",
+      "Revolut",
+      "Fineco",
+      "N26",
+      "Banca Mediolanum",
+      "Poste Italiane",
+      "ING",
+      "Buddy"
+    ];
+
+    // Immagine originale dell'American Express fornita dall'utente
+    const AMEX_ORIGINAL_IMAGE_SRC = "image_a399df.jpg";
+
+    /**
+     * Genera grafica pulita per Intesa Sanpaolo, Swiss Bankers Life e Swiss Bankers Value
+     * senza chip stampato sullo sfondo (l'unico chip EMV è il componente .emv-chip dell'app)
+     * e senza bordi bianchi esterni.
+     */
+    function buildCardArtworkDataUrl(presetKey) {
+      const canvas = document.createElement("canvas");
+      const dpr = 2;
+      const width = 900;
+      const height = 567;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      if (presetKey === "swiss_life" || presetKey === "swiss_value") {
+        const isLife = presetKey === "swiss_life";
+        const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+        if (isLife) {
+          bgGrad.addColorStop(0, "#E51926");
+          bgGrad.addColorStop(0.58, "#C80F1B");
+          bgGrad.addColorStop(1, "#9B0812");
+        } else {
+          bgGrad.addColorStop(0, "#ECEEF0");
+          bgGrad.addColorStop(0.58, "#D7DCDE");
+          bgGrad.addColorStop(1, "#BEC4C9");
+        }
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        const peaks = [
+          [0, height, 150, 340, 310, 460],
+          [150, 340, 480, 295, 310, 460],
+          [480, 295, 750, 115, 630, 410],
+          [750, 115, width, 310, 630, 410],
+          [310, 460, 630, 410, 470, height],
+          [630, 410, width, 310, width, height]
+        ];
+        peaks.forEach((p, idx) => {
+          ctx.beginPath();
+          ctx.moveTo(p[0], p[1]);
+          ctx.lineTo(p[2], p[3]);
+          ctx.lineTo(p[4], p[5]);
+          ctx.closePath();
+          if (isLife) {
+            ctx.fillStyle = idx % 2 === 0 ? "rgba(95, 4, 10, 0.22)" : "rgba(255, 255, 255, 0.08)";
+            ctx.strokeStyle = "rgba(110, 6, 13, 0.48)";
+          } else {
+            ctx.fillStyle = idx % 2 === 0 ? "rgba(130, 138, 145, 0.16)" : "rgba(255, 255, 255, 0.36)";
+            ctx.strokeStyle = "rgba(115, 122, 128, 0.42)";
+          }
+          ctx.lineWidth = 2;
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        ctx.beginPath();
+        ctx.moveTo(750, 115);
+        ctx.lineTo(815, 245);
+        ctx.lineTo(725, 275);
+        ctx.closePath();
+        ctx.fillStyle = isLife ? "rgba(255, 255, 255, 0.34)" : "rgba(255, 255, 255, 0.72)";
+        ctx.fill();
+      } else {
+        const blueGrad = ctx.createLinearGradient(0, 0, width, height);
+        blueGrad.addColorStop(0, "#003B7E");
+        blueGrad.addColorStop(0.52, "#0064B5");
+        blueGrad.addColorStop(1, "#008AD4");
+        ctx.fillStyle = blueGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.save();
+        for (let i = -18; i < 36; i++) {
+          const x0 = i * 38;
+          ctx.beginPath();
+          ctx.moveTo(x0, 0);
+          ctx.quadraticCurveTo(x0 + 170, height * 0.52, x0 + 420, height);
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(255, 255, 255, 0.11)" : "rgba(0, 25, 58, 0.22)";
+          ctx.lineWidth = 10;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function getPresetArtwork(presetKey) {
+      if (presetKey === "amex_gold") {
+        return AMEX_ORIGINAL_IMAGE_SRC;
+      }
+      return buildCardArtworkDataUrl(presetKey);
+    }
+
+    /**
+     * Ritaglia bordi esterni bianchi/neri e ottimizza nitidezza/risoluzione tramite canvas
+     * per immagini PNG, JPG o WebP caricate dall'utente.
+     */
+    function processUploadedCardImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Lettura file fallita"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Immagine non valida"));
+          img.onload = () => {
+            const srcW = img.naturalWidth || img.width;
+            const srcH = img.naturalHeight || img.height;
+
+            const cropX = Math.round(srcW * 0.05);
+            const cropY = Math.round(srcH * 0.05);
+            const cropW = Math.max(10, srcW - cropX * 2);
+            const cropH = Math.max(10, srcH - cropY * 2);
+
+            const targetW = 900;
+            const targetH = 567;
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+
+            const srcRatio = cropW / cropH;
+            const dstRatio = targetW / targetH;
+            let sx = cropX;
+            let sy = cropY;
+            let sw = cropW;
+            let sh = cropH;
+
+            if (srcRatio > dstRatio) {
+              sw = Math.round(cropH * dstRatio);
+              sx = cropX + Math.round((cropW - sw) / 2);
+            } else if (srcRatio < dstRatio) {
+              sh = Math.round(cropW / dstRatio);
+              sy = cropY + Math.round((cropH - sh) / 2);
+            }
+
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+            resolve(canvas.toDataURL("image/png"));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatCardNumberGrouped(rawDigits) {
+      const digits = String(rawDigits || "").replace(/\D/g, "").slice(0, 19);
+      return digits.replace(/(.{4})/g, "$1 ").trim();
+    }
+
+    function formatExpiryInputValue(rawValue) {
+      const digits = String(rawValue || "").replace(/\D/g, "").slice(0, 4);
+      if (digits.length <= 2) return digits;
+      return digits.slice(0, 2) + "/" + digits.slice(2);
+    }
+
+    function displayCardNumber(rawDigits, masked) {
+      const digits = String(rawDigits || "").replace(/\D/g, "");
+      if (!digits) return masked ? "•••• •••• •••• 0000" : "0000 0000 0000 0000";
+      const last4 = digits.slice(-4).padStart(4, "0");
+      if (masked) {
+        return `•••• •••• •••• ${last4}`;
+      }
+      return formatCardNumberGrouped(digits);
+    }
+
+    const CARD_PRESETS = {
+      intesa_xme: {
+        preset: "intesa_xme",
+        bank: "Intesa Sanpaolo",
+        label: "XME Debit Card",
+        last4: "1234",
+        cardNumber: "4532 8910 3402 1234",
+        expiry: "08/29",
+        cvv: "418",
+        network: "Visa / Bancomat",
+        textColor: "#ffffff",
+        accent: "#0072ce"
+      },
+      amex_gold: {
+        preset: "amex_gold",
+        bank: "American Express",
+        label: "Gold Card",
+        last4: "8094",
+        cardNumber: "3782 822463 18094",
+        expiry: "11/28",
+        cvv: "8094",
+        network: "American Express",
+        textColor: "#ffffff",
+        accent: "#d4af37"
+      },
+      swiss_life: {
+        preset: "swiss_life",
+        bank: "Swiss Bankers",
+        label: "Life",
+        last4: "5519",
+        cardNumber: "5412 7509 8821 5519",
+        expiry: "04/29",
+        cvv: "692",
+        network: "Mastercard",
+        textColor: "#ffffff",
+        accent: "#e31825"
+      },
+      swiss_value: {
+        preset: "swiss_value",
+        bank: "Swiss Bankers",
+        label: "Value",
+        last4: "3702",
+        cardNumber: "5168 2904 7741 3702",
+        expiry: "09/28",
+        cvv: "531",
+        network: "Mastercard",
+        textColor: "#14151a",
+        accent: "#8e969e"
+      }
+    };
+
+    const defaultPrefs = {
+      notificationsEnabled: true,
+      lowBalanceThreshold: 100,
+      stackMode: false,
+      maskNumbers: true,
+      soundEnabled: true,
+      hapticEnabled: true
     };
 
     const KNOWN_BANKS = [
@@ -2880,18 +2910,19 @@
     cards = cards.map((c) => {
       const hasCustom = Boolean(c.hasCustomImage && c.bgImage);
       const presetKey = c.preset && CARD_PRESETS[c.preset] ? c.preset : "intesa_xme";
+      const isAmexOriginal = presetKey === "amex_gold" && !hasCustom;
       return {
         ...c,
+        holder: c.holder || "INTESTATARIO",
+        cardNumber: c.cardNumber || CARD_PRESETS[presetKey].cardNumber,
+        expiry: c.expiry || CARD_PRESETS[presetKey].expiry,
+        cvv: c.cvv || CARD_PRESETS[presetKey].cvv,
+        last4: (String(c.cardNumber || c.last4 || "").replace(/\D/g, "").slice(-4) || c.last4 || "0000").padStart(4, "0"),
         status: c.status || "active",
         secretNote: c.secretNote || "",
-        holder: c.holder || "INTESTATARIO",
-        expiry: c.expiry || "12/29",
-        cvv: c.cvv || "000",
-        cardNumber: formatCardNumberGroups(c.cardNumber || c.last4 || "0000"),
-        threshold: typeof c.threshold === "number" ? c.threshold : 100,
         network: c.network || CARD_PRESETS[presetKey].network,
-        textColor: c.textColor || (hasCustom ? "#ffffff" : CARD_PRESETS[presetKey].textColor),
-        bgImage: hasCustom ? c.bgImage : buildCardArtworkDataUrl(presetKey)
+        textColor: isAmexOriginal ? "#ffffff" : (c.textColor || (hasCustom ? "#ffffff" : CARD_PRESETS[presetKey].textColor)),
+        bgImage: hasCustom ? c.bgImage : getPresetArtwork(presetKey)
       };
     });
 
@@ -2913,21 +2944,41 @@
     let detailTargetCardId = null;
     let editTargetCardId = null;
     let activeFlightId = null;
-    let activeExtraPassId = null;
     let nfcTimer = null;
     let undoTimer = null;
     let lastUndoAction = null;
 
-    let wizardStep = 1;
     let draftCardPreset = "intesa_xme";
     let draftCardCustomImage = null;
     let editCardCustomImage = null;
     let editCardRemoveImage = false;
 
-    function formatCardNumberGroups(raw) {
-      const digits = String(raw || "").replace(/\D/g, "").slice(0, 16);
-      if (!digits) return "•••• •••• •••• 0000";
-      return digits.match(/.{1,4}/g).join(" ");
+    let audioCtx = null;
+    function playConfirmFeedback(kind = "pay") {
+      if (prefs.hapticEnabled && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate(kind === "detail" ? [14, 30, 18] : 18);
+        } catch {}
+      }
+      if (!prefs.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        const baseFreq = kind === "detail" ? 660 : 587.33;
+        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, audioCtx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.11);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.12);
+      } catch {}
     }
 
     function formatExpiryInput(raw) {
@@ -3209,17 +3260,29 @@
     // Menu in alto a sinistra
     const moreDotsBtn = document.getElementById("moreDotsBtn");
     const topMoreDropdown = document.getElementById("topMoreDropdown");
+    const menuMaskNumbersBtn = document.getElementById("menuMaskNumbersBtn");
+    const menuSoundBtn = document.getElementById("menuSoundBtn");
+    const menuHapticBtn = document.getElementById("menuHapticBtn");
+    const menuToggleNotificationsBtn = document.getElementById("menuToggleNotificationsBtn");
+    const menuSetThresholdBtn = document.getElementById("menuSetThresholdBtn");
+    const menuCopyJsonBtn = document.getElementById("menuCopyJsonBtn");
+    const menuExportJsonBtn = document.getElementById("menuExportJsonBtn");
+    const menuImportJsonBtn = document.getElementById("menuImportJsonBtn");
+    const menuClearHistoryBtn = document.getElementById("menuClearHistoryBtn");
+    const importJsonFileInput = document.getElementById("importJsonFileInput");
 
-    function updateBadge(el, isOn) {
-      if (!el) return;
-      el.textContent = isOn ? "ON" : "OFF";
-      el.classList.toggle("off", !isOn);
+    function setBadgeState(id, isOn) {
+      const badge = document.getElementById(id);
+      if (!badge) return;
+      badge.textContent = isOn ? "ON" : "OFF";
+      badge.classList.toggle("off", !isOn);
     }
 
     function syncMoreMenuUI() {
-      updateBadge(document.getElementById("maskBadgeState"), Boolean(prefs.maskNumbers));
-      updateBadge(document.getElementById("soundBadgeState"), Boolean(prefs.confirmSound));
-      updateBadge(document.getElementById("hapticBadgeState"), Boolean(prefs.hapticFeedback));
+      setBadgeState("maskBadgeState", Boolean(prefs.maskNumbers));
+      setBadgeState("soundBadgeState", Boolean(prefs.soundEnabled));
+      setBadgeState("hapticBadgeState", Boolean(prefs.hapticEnabled));
+      setBadgeState("notifBadgeState", Boolean(prefs.notificationsEnabled));
     }
 
     function openTopMoreMenu() {
@@ -3245,7 +3308,7 @@
       }
     });
 
-    document.getElementById("menuMaskNumbersBtn").addEventListener("click", () => {
+    menuMaskNumbersBtn.addEventListener("click", () => {
       prefs.maskNumbers = !prefs.maskNumbers;
       persistAll();
       syncMoreMenuUI();
@@ -3254,25 +3317,60 @@
       closeTopMoreMenu();
     });
 
-    document.getElementById("menuConfirmSoundBtn").addEventListener("click", () => {
-      prefs.confirmSound = !prefs.confirmSound;
+    menuSoundBtn.addEventListener("click", () => {
+      prefs.soundEnabled = !prefs.soundEnabled;
       persistAll();
       syncMoreMenuUI();
-      if (prefs.confirmSound) playConfirmSound();
-      showUndoToast(prefs.confirmSound ? "Suono conferma attivo" : "Suono conferma disattivato", null);
+      if (prefs.soundEnabled) playConfirmFeedback("pay");
+      showUndoToast(prefs.soundEnabled ? "Suono conferma attivo" : "Suono conferma disattivato", null);
       closeTopMoreMenu();
     });
 
-    document.getElementById("menuHapticBtn").addEventListener("click", () => {
-      prefs.hapticFeedback = !prefs.hapticFeedback;
+    menuHapticBtn.addEventListener("click", () => {
+      prefs.hapticEnabled = !prefs.hapticEnabled;
       persistAll();
       syncMoreMenuUI();
-      if (prefs.hapticFeedback) triggerHaptic(20);
-      showUndoToast(prefs.hapticFeedback ? "Vibrazione aptica attiva" : "Vibrazione aptica disattivata", null);
+      if (prefs.hapticEnabled) playConfirmFeedback("pay");
+      showUndoToast(prefs.hapticEnabled ? "Vibrazione aptica attiva" : "Vibrazione aptica disattivata", null);
       closeTopMoreMenu();
     });
 
-    function buildBackupJsonString() {
+    menuToggleNotificationsBtn.addEventListener("click", () => {
+      prefs.notificationsEnabled = !prefs.notificationsEnabled;
+      persistAll();
+      syncMoreMenuUI();
+      renderCards();
+      if (activePayCardId) refreshPayModalPreview(activePayCardId);
+      showUndoToast(
+        prefs.notificationsEnabled
+          ? `Avvisi soglia attivi (${formatEuro(prefs.lowBalanceThreshold)})`
+          : "Avvisi soglia disattivati",
+        null
+      );
+      closeTopMoreMenu();
+    });
+
+    menuSetThresholdBtn.addEventListener("click", () => {
+      closeTopMoreMenu();
+      const input = prompt(
+        "Inserisci la soglia di avviso saldo basso (€):",
+        String(prefs.lowBalanceThreshold ?? 100)
+      );
+      if (input === null) return;
+      const parsed = parseFloat(String(input).replace(",", "."));
+      if (Number.isNaN(parsed) || parsed < 0) {
+        showUndoToast("Valore soglia non valido", null);
+        return;
+      }
+      prefs.lowBalanceThreshold = parsed;
+      prefs.notificationsEnabled = true;
+      persistAll();
+      renderCards();
+      if (activePayCardId) refreshPayModalPreview(activePayCardId);
+      showUndoToast(`Soglia impostata a ${formatEuro(parsed)}`, null);
+    });
+
+    function buildBackupPayloadString() {
       return JSON.stringify({
         exportedAt: new Date().toISOString(),
         cards,
@@ -3283,31 +3381,28 @@
       }, null, 2);
     }
 
-    document.getElementById("menuCopyJsonBtn").addEventListener("click", () => {
+    menuCopyJsonBtn.addEventListener("click", () => {
       closeTopMoreMenu();
-      const jsonText = buildBackupJsonString();
-      let copied = false;
+      const jsonText = buildBackupPayloadString();
       try {
         const ta = document.createElement("textarea");
         ta.value = jsonText;
+        ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        copied = document.execCommand("copy");
+        document.execCommand("copy");
         ta.remove();
+        showUndoToast("Backup JSON copiato negli appunti", null);
       } catch {
-        copied = false;
+        showUndoToast("Impossibile copiare il JSON", null);
       }
-      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(jsonText).catch(() => {});
-      }
-      showUndoToast("Backup JSON copiato negli appunti", null);
     });
 
-    document.getElementById("menuDownloadJsonBtn").addEventListener("click", () => {
+    menuExportJsonBtn.addEventListener("click", () => {
       closeTopMoreMenu();
-      const blob = new Blob([buildBackupJsonString()], { type: "application/json" });
+      const blob = new Blob([buildBackupPayloadString()], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -3319,10 +3414,49 @@
       showUndoToast("Backup JSON scaricato", null);
     });
 
-    document.getElementById("menuClearHistoryBtn").addEventListener("click", () => {
+    menuImportJsonBtn.addEventListener("click", () => {
+      closeTopMoreMenu();
+      importJsonFileInput.value = "";
+      importJsonFileInput.click();
+    });
+
+    importJsonFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || "{}"));
+          if (!data || !Array.isArray(data.cards)) {
+            showUndoToast("File JSON non valido", null);
+            return;
+          }
+          cards = data.cards;
+          flights = Array.isArray(data.flights) ? data.flights : [];
+          extraPasses = Array.isArray(data.extraPasses) ? data.extraPasses : [];
+          transactions = Array.isArray(data.transactions) ? data.transactions : [];
+          if (data.prefs && typeof data.prefs === "object") {
+            prefs = { ...defaultPrefs, ...data.prefs };
+          }
+          activeCardId = cards[0]?.id || null;
+          persistAll();
+          syncMoreMenuUI();
+          renderCards();
+          renderFlights();
+          renderExtraPasses();
+          renderTransactions();
+          showUndoToast("Dati importati con successo", null);
+        } catch {
+          showUndoToast("Errore nella lettura del JSON", null);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    menuClearHistoryBtn.addEventListener("click", () => {
       closeTopMoreMenu();
       if (!transactions.length) {
-        showUndoToast("Storico già vuoto", null);
+        showUndoToast("Storico movimenti già vuoto", null);
         return;
       }
       const backupTx = transactions.map((t) => ({ ...t }));
@@ -3420,12 +3554,11 @@
     }
 
     /**
-     * Gestione gesto calibrata per evitare trigger accidentali durante lo scroll verticale:
-     * - Movimento verticale > 12px annulla il long-press e lascia scorrere la pagina.
-     * - Pressione 1.0s (1000ms) apre Pagamento / Ricarica.
-     * - Pressione 2.0s (2000ms) apre Informazioni carta.
-     * - Tap breve seleziona la carta / apre scelte rapide.
-     * - Swipe orizzontale > 84px con dx > dy * 1.4 rivela azioni rapide / elimina.
+     * Gestione gesti con scroll verticale sempre prioritario:
+     * - Pressione prolungata di 1000ms (1s) -> apre Pagamento / Ricarica
+     * - Pressione prolungata di 2000ms (2s) -> apre Informazioni carta
+     * - Spostamento verticale > 12px prima del trigger -> cancella long-press e lascia scorrere la pagina
+     * - Spostamento orizzontale chiaro (> 82px con dx > dy * 1.45) -> elimina (destra) o opzioni (sinistra)
      */
     function attachSwipeAndPress(options) {
       const {
@@ -3434,10 +3567,9 @@
         underlayOptionsEl,
         holdMeterEl,
         holdMeterFillEl,
-        holdStageLabelEl,
-        onTap,
-        onHold1s,
-        onHold2s,
+        holdPhaseBadgeEl,
+        onHold1SecPay,
+        onHold2SecInfo,
         onSwipeRightDelete,
         onSwipeLeftOptions,
         enableLongPress = true,
@@ -3449,27 +3581,26 @@
       let currentX = 0;
       let isTracking = false;
       let isHorizontalSwipe = false;
-      let holdCancelledByMove = false;
-      let triggered1s = false;
-      let triggered2s = false;
-      let timer1s = null;
-      let timer2s = null;
+      let hasScrolledVertically = false;
+      let hold1Triggered = false;
+      let hold2Triggered = false;
+      let hold1Timer = null;
+      let hold2Timer = null;
       let holdRafId = null;
       let holdStartTime = 0;
 
-      const HOLD_1S_MS = 1000;
-      const HOLD_2S_MS = 2000;
-      const MOVE_CANCEL_PX = 12;
-      const SWIPE_THRESHOLD = 84;
+      const HOLD_1S = 1000;
+      const HOLD_2S = 2000;
+      const SWIPE_THRESHOLD = 82;
 
-      function stopHoldTracking() {
-        if (timer1s) {
-          clearTimeout(timer1s);
-          timer1s = null;
+      function stopHoldMeter() {
+        if (hold1Timer) {
+          clearTimeout(hold1Timer);
+          hold1Timer = null;
         }
-        if (timer2s) {
-          clearTimeout(timer2s);
-          timer2s = null;
+        if (hold2Timer) {
+          clearTimeout(hold2Timer);
+          hold2Timer = null;
         }
         if (holdRafId) {
           cancelAnimationFrame(holdRafId);
@@ -3477,58 +3608,59 @@
         }
         if (holdMeterEl) holdMeterEl.classList.remove("active");
         if (holdMeterFillEl) holdMeterFillEl.style.transform = "scaleX(0)";
-        if (holdStageLabelEl) {
-          holdStageLabelEl.classList.remove("active");
-          holdStageLabelEl.textContent = "";
-        }
+        if (holdPhaseBadgeEl) holdPhaseBadgeEl.classList.remove("active");
       }
 
-      function startHoldTracking() {
+      function startHoldMeter() {
         if (!enableLongPress) return;
-        stopHoldTracking();
+        stopHoldMeter();
         holdStartTime = performance.now();
         if (holdMeterEl) holdMeterEl.classList.add("active");
-        if (holdStageLabelEl) {
-          holdStageLabelEl.textContent = "1s: Paga";
-          holdStageLabelEl.classList.add("active");
+        if (holdPhaseBadgeEl) {
+          holdPhaseBadgeEl.textContent = "1s Pagamento • 2s Info";
+          holdPhaseBadgeEl.classList.add("active");
         }
 
-        function tick(now) {
-          if (!isTracking || isHorizontalSwipe || holdCancelledByMove) {
-            stopHoldTracking();
+        function step(now) {
+          if (!isTracking || isHorizontalSwipe || hasScrolledVertically || hold2Triggered) {
+            stopHoldMeter();
             return;
           }
           const elapsed = now - holdStartTime;
-          const progress = Math.min(1, elapsed / HOLD_2S_MS);
+          const progress = Math.min(1, elapsed / HOLD_2S);
           if (holdMeterFillEl) {
             holdMeterFillEl.style.transform = `scaleX(${progress.toFixed(3)})`;
           }
-          if (holdStageLabelEl) {
-            holdStageLabelEl.textContent = elapsed >= HOLD_1S_MS ? "2s: Info carta" : "1s: Paga/Ricarica";
+          if (holdPhaseBadgeEl) {
+            if (elapsed >= HOLD_1S) {
+              holdPhaseBadgeEl.textContent = "Rilascia per Pagare o attendi 2s Info";
+            } else {
+              holdPhaseBadgeEl.textContent = "Tieni premuto: 1s Paga • 2s Info";
+            }
           }
           if (progress < 1) {
-            holdRafId = requestAnimationFrame(tick);
+            holdRafId = requestAnimationFrame(step);
           }
         }
-        holdRafId = requestAnimationFrame(tick);
+        holdRafId = requestAnimationFrame(step);
 
-        timer1s = setTimeout(() => {
-          if (isTracking && !isHorizontalSwipe && !holdCancelledByMove) {
-            triggered1s = true;
-            triggerHaptic(18);
+        hold1Timer = setTimeout(() => {
+          if (isTracking && !isHorizontalSwipe && !hasScrolledVertically) {
+            hold1Triggered = true;
+            playConfirmFeedback("pay");
           }
-        }, HOLD_1S_MS);
+        }, HOLD_1S);
 
-        timer2s = setTimeout(() => {
-          if (isTracking && !isHorizontalSwipe && !holdCancelledByMove) {
-            triggered2s = true;
-            triggerHaptic([15, 30, 15]);
-            stopHoldTracking();
+        hold2Timer = setTimeout(() => {
+          if (isTracking && !isHorizontalSwipe && !hasScrolledVertically) {
+            hold2Triggered = true;
+            stopHoldMeter();
             resetSurface();
             isTracking = false;
-            if (typeof onHold2s === "function") onHold2s();
+            playConfirmFeedback("detail");
+            if (typeof onHold2SecInfo === "function") onHold2SecInfo();
           }
-        }, HOLD_2S_MS);
+        }, HOLD_2S);
       }
 
       function resetSurface() {
@@ -3558,11 +3690,11 @@
         currentX = 0;
         isTracking = true;
         isHorizontalSwipe = false;
-        holdCancelledByMove = false;
-        triggered1s = false;
-        triggered2s = false;
+        hasScrolledVertically = false;
+        hold1Triggered = false;
+        hold2Triggered = false;
         surfaceEl.classList.add("dragging");
-        startHoldTracking();
+        startHoldMeter();
       });
 
       surfaceEl.addEventListener("pointermove", (e) => {
@@ -3570,17 +3702,16 @@
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
 
-        if (!isHorizontalSwipe) {
-          if (Math.abs(dy) > MOVE_CANCEL_PX && Math.abs(dy) >= Math.abs(dx)) {
-            holdCancelledByMove = true;
-            stopHoldTracking();
+        if (!isHorizontalSwipe && !hasScrolledVertically) {
+          if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx) * 1.1) {
+            hasScrolledVertically = true;
+            stopHoldMeter();
             surfaceEl.classList.remove("dragging");
             return;
           }
           if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.45) {
             isHorizontalSwipe = true;
-            holdCancelledByMove = true;
-            stopHoldTracking();
+            stopHoldMeter();
             try { surfaceEl.setPointerCapture(e.pointerId); } catch {}
           }
         }
@@ -3599,7 +3730,8 @@
 
       function finishPointer(e) {
         if (!isTracking) return;
-        stopHoldTracking();
+        const reached1s = hold1Triggered && !hold2Triggered && !isHorizontalSwipe && !hasScrolledVertically;
+        stopHoldMeter();
         isTracking = false;
 
         if (surfaceEl.hasPointerCapture && e && e.pointerId !== undefined) {
@@ -3611,16 +3743,13 @@
         }
 
         const dx = currentX;
-        const dy = e && typeof e.clientY === "number" ? Math.abs(e.clientY - startY) : 0;
         const wasSwipe = isHorizontalSwipe;
-        const didTrigger2s = triggered2s;
-        const didTrigger1s = triggered1s && !holdCancelledByMove;
-
         isHorizontalSwipe = false;
+        hasScrolledVertically = false;
         currentX = 0;
         resetSurface();
 
-        if (didTrigger2s) return;
+        if (hold2Triggered) return;
 
         if (wasSwipe) {
           if (dx > SWIPE_THRESHOLD && typeof onSwipeRightDelete === "function") {
@@ -3631,13 +3760,8 @@
           return;
         }
 
-        if (didTrigger1s && typeof onHold1s === "function") {
-          onHold1s();
-          return;
-        }
-
-        if (!holdCancelledByMove && dy <= MOVE_CANCEL_PX && typeof onTap === "function") {
-          onTap();
+        if (reached1s && typeof onHold1SecPay === "function") {
+          onHold1SecPay();
         }
       }
 
@@ -3727,9 +3851,10 @@
       const surface = document.createElement("div");
       surface.className = "swipe-surface";
 
+      const isAmexArt = card.preset === "amex_gold" && !card.hasCustomImage;
       const el = document.createElement("div");
       const statusClass = card.status === "locked" ? " status-locked" : card.status === "lost" ? " status-lost" : "";
-      el.className = "card" + statusClass + (isHighlighted ? " highlighted-card" : "");
+      el.className = "card" + (isAmexArt ? " amex-original-art" : "") + statusClass + (isHighlighted ? " highlighted-card" : "");
       el.style.color = card.textColor || "#ffffff";
       if (card.bgImage) {
         el.style.backgroundImage = `url("${card.bgImage}")`;
@@ -3737,7 +3862,7 @@
         el.style.background = "linear-gradient(135deg, #2b2d38 0%, #15161c 100%)";
       }
 
-      const alertState = getBalanceAlertState(card.balance, card.threshold);
+      const alertState = getBalanceAlertState(card.balance);
       const balClass =
         alertState === "negative"
           ? "card-balance negative"
@@ -3745,22 +3870,26 @@
           ? "card-balance low-threshold"
           : "card-balance";
 
-      const displayPan = getDisplayCardNumber(card, showSecretBack);
-      const displayHolder = card.holder || "INTESTATARIO";
-      const displayExpiry = card.expiry || "MM/AA";
-      const secretHtml = showSecretBack && card.secretNote
+      const secretHtml = showSecretBack && (card.secretNote || card.cvv)
         ? `<div class="secret-back-panel">
-             <div class="secret-back-title">Note private</div>
-             <div class="secret-back-body">${escapeHtml(card.secretNote)}</div>
+             <div class="secret-back-title">Dettagli retro &amp; sicurezza</div>
+             <div class="secret-back-body">${escapeHtml(
+               [card.cvv ? `CVV: ${card.cvv}` : "", card.secretNote ? card.secretNote : ""].filter(Boolean).join(" • ")
+             )}</div>
            </div>`
         : "";
+
+      const emvHtml = isAmexArt ? "" : `<div class="emv-chip" aria-hidden="true"></div>`;
+      const numberFormatted = displayCardNumber(card.cardNumber || card.last4, Boolean(prefs.maskNumbers));
+      const expiryFormatted = escapeHtml(card.expiry || "••/••");
+      const holderFormatted = escapeHtml(card.holder || "INTESTATARIO");
 
       el.innerHTML = `
         <div class="card-top">
           <span class="bank-name">${escapeHtml(card.bank)}</span>
           <div class="card-badges-right">
             ${getStatusBadgeHtml(card.status)}
-            <span class="chip-tag">${escapeHtml(card.network || "Visa")}</span>
+            <span class="chip-tag">${escapeHtml(card.network || "Card")}</span>
           </div>
         </div>
         <div class="card-middle">
@@ -3768,18 +3897,22 @@
             <div class="${balClass}">${formatEuro(card.balance)}</div>
             <div class="card-sub">${escapeHtml(card.label || "Carta")}</div>
           </div>
-          <div class="emv-chip" aria-hidden="true"></div>
+          ${emvHtml}
         </div>
-        <div class="card-pan-row">${escapeHtml(displayPan)}</div>
-        <div class="card-bottom">
-          <span class="card-holder-text">${escapeHtml(displayHolder)}</span>
-          <div class="card-expiry-contactless">
-            <span>${escapeHtml(displayExpiry)}</span>
+        <div class="card-bottom-meta">
+          <div>
+            <div class="card-number-row">${escapeHtml(numberFormatted)}</div>
+            <div class="card-holder-exp">
+              <span>${holderFormatted}</span>
+              <span>SCAD. ${expiryFormatted}</span>
+            </div>
+          </div>
+          <div class="card-bottom-right">
             <span class="contactless-wave">)))</span>
           </div>
         </div>
         ${secretHtml}
-        <div class="hold-stage-label">1s: Paga</div>
+        <div class="hold-phase-badge"></div>
         <div class="hold-meter"><div class="hold-meter-fill"></div></div>
       `;
 
@@ -3791,7 +3924,7 @@
 
       const holdMeterEl = el.querySelector(".hold-meter");
       const holdMeterFillEl = el.querySelector(".hold-meter-fill");
-      const holdStageLabelEl = el.querySelector(".hold-stage-label");
+      const holdPhaseBadgeEl = el.querySelector(".hold-phase-badge");
 
       attachSwipeAndPress({
         surfaceEl: surface,
@@ -3799,20 +3932,13 @@
         underlayOptionsEl: underlayOpts,
         holdMeterEl,
         holdMeterFillEl,
-        holdStageLabelEl,
-        onTap: () => {
+        holdPhaseBadgeEl,
+        onHold1SecPay: () => {
           activeCardId = card.id;
-          renderCards();
-          openCardActionSheet(card.id);
-        },
-        onHold1s: () => {
-          activeCardId = card.id;
-          renderCards();
           openPayModal(card.id);
         },
-        onHold2s: () => {
+        onHold2SecInfo: () => {
           activeCardId = card.id;
-          renderCards();
           openCardDetailModal(card.id);
         },
         onSwipeRightDelete: () => {
@@ -3820,7 +3946,6 @@
         },
         onSwipeLeftOptions: () => {
           activeCardId = card.id;
-          renderCards();
           openCardActionSheet(card.id);
         }
       });
@@ -4223,27 +4348,26 @@
     const editCustomBankWrap = document.getElementById("editCustomBankWrap");
     const editCustomBankInput = document.getElementById("editCustomBankInput");
     const editCardLabelInput = document.getElementById("editCardLabelInput");
-    const editNetworkSelect = document.getElementById("editNetworkSelect");
-    const editCardNumberInput = document.getElementById("editCardNumberInput");
-    const editExpiryInput = document.getElementById("editExpiryInput");
-    const editCvvInput = document.getElementById("editCvvInput");
-    const editThresholdInput = document.getElementById("editThresholdInput");
     const editCardHolderInput = document.getElementById("editCardHolderInput");
+    const editCardNumberInput = document.getElementById("editCardNumberInput");
+    const editCardExpiryInput = document.getElementById("editCardExpiryInput");
+    const editCardCvvInput = document.getElementById("editCardCvvInput");
+    const editNetworkSelect = document.getElementById("editNetworkSelect");
     const pickEditCardImageBtn = document.getElementById("pickEditCardImageBtn");
     const removeEditCardImageBtn = document.getElementById("removeEditCardImageBtn");
     const editCardImageFile = document.getElementById("editCardImageFile");
     const editCardImageStatus = document.getElementById("editCardImageStatus");
 
+    editCardNumberInput.addEventListener("input", () => {
+      editCardNumberInput.value = formatCardNumberGrouped(editCardNumberInput.value);
+    });
+
+    editCardExpiryInput.addEventListener("input", () => {
+      editCardExpiryInput.value = formatExpiryInputValue(editCardExpiryInput.value);
+    });
+
     editBankSelect.addEventListener("change", () => {
       editCustomBankWrap.style.display = editBankSelect.value === "__custom__" ? "block" : "none";
-    });
-
-    editCardNumberInput.addEventListener("input", () => {
-      editCardNumberInput.value = formatCardNumberGroups(editCardNumberInput.value);
-    });
-
-    editExpiryInput.addEventListener("input", () => {
-      editExpiryInput.value = formatExpiryInput(editExpiryInput.value);
     });
 
     function openEditCardModal(cardId) {
@@ -4264,13 +4388,14 @@
       }
 
       editCardLabelInput.value = card.label || "";
-      editNetworkSelect.value = card.network || "Visa";
-      editCardNumberInput.value = formatCardNumberGroups(card.cardNumber || card.last4 || "0000");
-      editExpiryInput.value = card.expiry || "12/29";
-      editCvvInput.value = card.cvv || "";
-      editThresholdInput.value = typeof card.threshold === "number" ? card.threshold : 100;
       editCardHolderInput.value = card.holder || "";
-      editCardImageStatus.textContent = card.hasCustomImage ? "Foto personalizzata" : "Modello attuale";
+      editCardNumberInput.value = formatCardNumberGrouped(card.cardNumber || card.last4 || "");
+      editCardExpiryInput.value = card.expiry || "";
+      editCardCvvInput.value = card.cvv || "";
+      editNetworkSelect.value = card.network || "Visa / Bancomat";
+      editCardImageStatus.textContent = card.hasCustomImage
+        ? "Foto personalizzata attiva"
+        : (card.preset === "amex_gold" ? "Immagine originale Amex" : "Grafica modello");
       openModal(editCardModal);
     }
 
@@ -4285,7 +4410,7 @@
       try {
         editCardCustomImage = await processUploadedCardImage(file);
         editCardRemoveImage = false;
-        editCardImageStatus.textContent = `Pronta: ${file.name}`;
+        editCardImageStatus.textContent = `Ritagliata: ${file.name}`;
       } catch {
         showUndoToast("Impossibile elaborare l'immagine", null);
       }
@@ -4295,7 +4420,7 @@
       editCardCustomImage = null;
       editCardRemoveImage = true;
       editCardImageFile.value = "";
-      editCardImageStatus.textContent = "Ripristinerà modello";
+      editCardImageStatus.textContent = "Ripristinerà grafica modello";
     });
 
     document.getElementById("saveEditedCardBtn").addEventListener("click", () => {
@@ -4306,22 +4431,21 @@
         ? (editCustomBankInput.value.trim() || "Altro istituto")
         : editBankSelect.value;
 
-      const formattedPan = formatCardNumberGroups(editCardNumberInput.value || card.cardNumber || "0000");
-      const digitsOnly = formattedPan.replace(/\D/g, "");
-      const last4 = digitsOnly.slice(-4).padStart(4, "0");
-      const threshVal = parseFloat(String(editThresholdInput.value).replace(",", "."));
-
+      const cleanDigits = editCardNumberInput.value.replace(/\D/g, "");
       card.bank = selectedBank;
       card.label = editCardLabelInput.value.trim() || card.label || "Carta";
-      card.network = editNetworkSelect.value;
-      card.cardNumber = formattedPan;
-      card.last4 = last4;
-      card.expiry = formatExpiryInput(editExpiryInput.value) || card.expiry || "12/29";
-      if (editCvvInput.value.trim()) {
-        card.cvv = editCvvInput.value.replace(/\D/g, "").slice(0, 4);
-      }
-      card.threshold = !Number.isNaN(threshVal) && threshVal >= 0 ? threshVal : 100;
       card.holder = (editCardHolderInput.value.trim() || card.holder || "INTESTATARIO").toUpperCase();
+      if (cleanDigits) {
+        card.cardNumber = formatCardNumberGrouped(cleanDigits);
+        card.last4 = cleanDigits.slice(-4).padStart(4, "0");
+      }
+      if (editCardExpiryInput.value.trim()) {
+        card.expiry = formatExpiryInputValue(editCardExpiryInput.value);
+      }
+      if (editCardCvvInput.value.trim()) {
+        card.cvv = editCardCvvInput.value.replace(/\D/g, "").slice(0, 4);
+      }
+      card.network = editNetworkSelect.value;
 
       if (editCardCustomImage) {
         card.bgImage = editCardCustomImage;
@@ -4329,7 +4453,7 @@
         card.textColor = "#ffffff";
       } else if (editCardRemoveImage) {
         const presetKey = card.preset && CARD_PRESETS[card.preset] ? card.preset : "intesa_xme";
-        card.bgImage = buildCardArtworkDataUrl(presetKey);
+        card.bgImage = getPresetArtwork(presetKey);
         card.hasCustomImage = false;
         card.textColor = CARD_PRESETS[presetKey].textColor;
       }
@@ -4342,23 +4466,23 @@
 
     document.getElementById("closeEditCardModalBtn").addEventListener("click", () => closeModal(editCardModal));
 
-    // Wizard a 3 step per aggiungere elementi
     const addModal = document.getElementById("addModal");
     const openAddModalBtn = document.getElementById("openAddModalBtn");
     const cancelAddModalBtn = document.getElementById("cancelAddModalBtn");
-    const wizardNextBtn = document.getElementById("wizardNextBtn");
-    const wizardPrevBtn = document.getElementById("wizardPrevBtn");
+    const saveItemBtn = document.getElementById("saveItemBtn");
     const itemKindSelect = document.getElementById("itemKindSelect");
+    const cardFields = document.getElementById("cardFields");
+    const flightFields = document.getElementById("flightFields");
+    const extraPassFields = document.getElementById("extraPassFields");
 
     const bankSelect = document.getElementById("bankSelect");
     const customBankNameWrap = document.getElementById("customBankNameWrap");
     const customBankNameInput = document.getElementById("customBankNameInput");
     const cardLabelInput = document.getElementById("cardLabelInput");
-    const cardNumberInput = document.getElementById("cardNumberInput");
-    const expiryInput = document.getElementById("expiryInput");
-    const cvvInput = document.getElementById("cvvInput");
-    const thresholdInput = document.getElementById("thresholdInput");
     const cardHolderInput = document.getElementById("cardHolderInput");
+    const cardNumberInput = document.getElementById("cardNumberInput");
+    const cardExpiryInput = document.getElementById("cardExpiryInput");
+    const cardCvvInput = document.getElementById("cardCvvInput");
     const balanceInput = document.getElementById("balanceInput");
     const cardNetworkSelect = document.getElementById("cardNetworkSelect");
     const pickCardImageBtn = document.getElementById("pickCardImageBtn");
@@ -4367,41 +4491,17 @@
     const cardImageStatus = document.getElementById("cardImageStatus");
     const cardSecretNoteInput = document.getElementById("cardSecretNoteInput");
 
+    cardNumberInput.addEventListener("input", () => {
+      cardNumberInput.value = formatCardNumberGrouped(cardNumberInput.value);
+    });
+
+    cardExpiryInput.addEventListener("input", () => {
+      cardExpiryInput.value = formatExpiryInputValue(cardExpiryInput.value);
+    });
+
     bankSelect.addEventListener("change", () => {
       customBankNameWrap.style.display = bankSelect.value === "__custom__" ? "block" : "none";
     });
-
-    cardNumberInput.addEventListener("input", () => {
-      cardNumberInput.value = formatCardNumberGroups(cardNumberInput.value);
-    });
-
-    expiryInput.addEventListener("input", () => {
-      expiryInput.value = formatExpiryInput(expiryInput.value);
-    });
-
-    function syncWizardStepUI() {
-      const kind = itemKindSelect.value;
-      document.getElementById("wizardStep1").style.display = wizardStep === 1 ? "block" : "none";
-      document.getElementById("wizardStep2").style.display = wizardStep === 2 ? "block" : "none";
-      document.getElementById("wizardStep3").style.display = wizardStep === 3 ? "block" : "none";
-
-      document.getElementById("cardStep2Fields").style.display = kind === "card" ? "block" : "none";
-      document.getElementById("flightStep2Fields").style.display = kind === "flight" ? "block" : "none";
-      document.getElementById("passStep2Fields").style.display = kind === "pass" ? "block" : "none";
-
-      document.getElementById("cardStep3Fields").style.display = kind === "card" ? "block" : "none";
-      document.getElementById("flightStep3Fields").style.display = kind === "flight" ? "block" : "none";
-      document.getElementById("passStep3Fields").style.display = kind === "pass" ? "block" : "none";
-
-      [1, 2, 3].forEach((s) => {
-        const pill = document.getElementById("stepPill" + s);
-        pill.classList.toggle("active", s === wizardStep);
-        pill.classList.toggle("done", s < wizardStep);
-      });
-
-      wizardPrevBtn.style.display = wizardStep > 1 ? "block" : "none";
-      wizardNextBtn.textContent = wizardStep < 3 ? "Avanti" : "Salva in Wallet";
-    }
 
     function selectCardPreset(presetKey) {
       const p = CARD_PRESETS[presetKey];
@@ -4422,6 +4522,17 @@
       if (!cardNumberInput.value.trim()) {
         cardNumberInput.value = p.cardNumber;
       }
+      if (!cardExpiryInput.value.trim()) {
+        cardExpiryInput.value = p.expiry;
+      }
+      if (!cardCvvInput.value.trim()) {
+        cardCvvInput.value = p.cvv;
+      }
+      if (!draftCardCustomImage) {
+        cardImageStatus.textContent = presetKey === "amex_gold"
+          ? "Immagine originale Amex selezionata"
+          : `Modello ${p.bank} ${p.label}`;
+      }
     }
 
     document.querySelectorAll(".preset-tile").forEach((tile) => {
@@ -4440,7 +4551,7 @@
       if (!file) return;
       try {
         draftCardCustomImage = await processUploadedCardImage(file);
-        cardImageStatus.textContent = `Ritagliata HD: ${file.name}`;
+        cardImageStatus.textContent = `Ritagliata: ${file.name}`;
         clearCardImageBtn.style.display = "inline-block";
       } catch {
         showUndoToast("Immagine non valida", null);
@@ -4450,83 +4561,67 @@
     clearCardImageBtn.addEventListener("click", () => {
       draftCardCustomImage = null;
       cardImageFile.value = "";
-      cardImageStatus.textContent = "Usa modello selezionato";
       clearCardImageBtn.style.display = "none";
+      selectCardPreset(draftCardPreset);
     });
 
-    itemKindSelect.addEventListener("change", syncWizardStepUI);
+    function syncAddKindFields() {
+      const kind = itemKindSelect.value;
+      cardFields.style.display = kind === "card" ? "block" : "none";
+      flightFields.style.display = kind === "flight" ? "block" : "none";
+      extraPassFields.style.display = kind === "pass" ? "block" : "none";
+    }
 
-    function openAddWizard() {
-      wizardStep = 1;
+    itemKindSelect.addEventListener("change", syncAddKindFields);
+
+    openAddModalBtn.addEventListener("click", () => {
       itemKindSelect.value = "card";
+      syncAddKindFields();
       draftCardCustomImage = null;
       cardImageFile.value = "";
-      cardImageStatus.textContent = "Usa modello selezionato";
       clearCardImageBtn.style.display = "none";
-      cardNumberInput.value = "";
-      expiryInput.value = "09/29";
-      cvvInput.value = "";
-      thresholdInput.value = String(prefs.lowBalanceThreshold ?? 100);
       cardHolderInput.value = "";
+      cardNumberInput.value = "";
+      cardExpiryInput.value = "";
+      cardCvvInput.value = "";
       balanceInput.value = "";
       cardSecretNoteInput.value = "";
       selectCardPreset("intesa_xme");
-      syncWizardStepUI();
       openModal(addModal);
-    }
-
-    openAddModalBtn.addEventListener("click", openAddWizard);
-    cancelAddModalBtn.addEventListener("click", () => closeModal(addModal));
-
-    wizardPrevBtn.addEventListener("click", () => {
-      if (wizardStep > 1) {
-        wizardStep -= 1;
-        syncWizardStepUI();
-      }
     });
 
-    wizardNextBtn.addEventListener("click", () => {
-      if (wizardStep < 3) {
-        wizardStep += 1;
-        syncWizardStepUI();
-        return;
-      }
+    cancelAddModalBtn.addEventListener("click", () => closeModal(addModal));
 
+    saveItemBtn.addEventListener("click", () => {
       const kind = itemKindSelect.value;
 
       if (kind === "card") {
         const bank = bankSelect.value === "__custom__"
-          ? (customBankNameInput.value.trim() || "Altri istituti")
+          ? (customBankNameInput.value.trim() || "Altro istituto")
           : bankSelect.value;
         const label = cardLabelInput.value.trim() || "Carta";
-        const formattedPan = formatCardNumberGroups(
-          cardNumberInput.value || String(Math.floor(4000000000001000 + Math.random() * 8999))
-        );
-        const digitsOnly = formattedPan.replace(/\D/g, "");
-        const last4 = digitsOnly.slice(-4).padStart(4, "0");
-        const balance = parseFloat(String(balanceInput.value).replace(",", ".")) || 0;
-        const network = cardNetworkSelect.value || "Visa";
-        const expiry = formatExpiryInput(expiryInput.value) || "12/29";
-        const cvv = (cvvInput.value.replace(/\D/g, "") || "000").slice(0, 4);
         const holder = (cardHolderInput.value.trim() || "INTESTATARIO").toUpperCase();
-        const threshParsed = parseFloat(String(thresholdInput.value).replace(",", "."));
-        const threshold = !Number.isNaN(threshParsed) && threshParsed >= 0 ? threshParsed : 100;
-
+        const digits = cardNumberInput.value.replace(/\D/g, "");
+        const last4 = (digits.slice(-4) || String(Math.floor(1000 + Math.random() * 9000))).padStart(4, "0");
+        const fullNumber = formatCardNumberGrouped(digits || `400000000000${last4}`);
+        const expiry = formatExpiryInputValue(cardExpiryInput.value || "12/29");
+        const cvv = cardCvvInput.value.replace(/\D/g, "").slice(0, 4);
+        const balance = parseFloat(String(balanceInput.value).replace(",", ".")) || 0;
+        const network = cardNetworkSelect.value || "Visa / Bancomat";
         const presetCfg = CARD_PRESETS[draftCardPreset] || CARD_PRESETS.intesa_xme;
         const hasCustom = Boolean(draftCardCustomImage);
-        const bgImage = hasCustom ? draftCardCustomImage : buildCardArtworkDataUrl(draftCardPreset);
+        const bgImage = hasCustom ? draftCardCustomImage : getPresetArtwork(draftCardPreset);
 
         const newCard = {
           id: "card-" + Date.now(),
           preset: draftCardPreset,
           bank,
           label,
-          cardNumber: formattedPan,
-          last4,
+          holder,
+          cardNumber: fullNumber,
           expiry,
           cvv,
-          holder,
-          threshold,
+          last4,
           network,
           balance,
           bgImage,
