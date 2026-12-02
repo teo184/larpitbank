@@ -67,7 +67,7 @@
 
     body {
       position: relative;
-      padding: calc(18px + env(safe-area-inset-top)) 16px 112px;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 118px;
       max-width: 440px;
       margin-inline: auto;
     }
@@ -116,12 +116,13 @@
       position: fixed;
       top: calc(58px + env(safe-area-inset-top));
       left: 16px;
-      min-width: 210px;
+      min-width: 238px;
+      max-width: calc(100vw - 32px);
       background: #17181f;
       border: 1px solid var(--line-strong);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 6px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.88);
       z-index: 70;
       display: none;
       flex-direction: column;
@@ -133,6 +134,12 @@
       animation: fadeIn 0.16s var(--ease-smooth) both;
     }
 
+    .dropdown-sep {
+      height: 1px;
+      background: var(--line);
+      margin: 4px 8px;
+    }
+
     .dropdown-action-btn {
       width: 100%;
       text-align: left;
@@ -142,6 +149,10 @@
       padding: 10px 12px;
       font-size: 13px;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .dropdown-action-btn:hover,
@@ -151,6 +162,22 @@
 
     .dropdown-action-btn.danger {
       color: #ff6961;
+    }
+
+    .toggle-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(48, 209, 88, 0.18);
+      color: #69f08a;
+      border: 1px solid rgba(48, 209, 88, 0.35);
+    }
+
+    .toggle-badge.off {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+      border-color: var(--line);
     }
 
     .brand-app-icon {
@@ -553,6 +580,10 @@
       letter-spacing: -0.5px;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .card-balance.negative {
+      color: #ff6961;
     }
 
     .card-sub {
@@ -1117,6 +1148,72 @@
       font-weight: 700;
     }
 
+    /* Avviso saldo insufficiente (visivo, non bloccante) */
+    .insufficient-balance-alert {
+      display: none;
+      margin-bottom: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: rgba(255, 69, 58, 0.16);
+      border: 1px solid rgba(255, 69, 58, 0.52);
+      color: #ff6961;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .insufficient-balance-alert.visible {
+      display: block;
+      animation: fadeIn 0.16s var(--ease-smooth) both;
+    }
+
+    /* Toast Undo in basso */
+    .undo-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      transform: translate3d(-50%, 16px, 0);
+      width: calc(100% - 32px);
+      max-width: 408px;
+      background: #1c1d24;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85);
+      z-index: 55;
+      opacity: 0;
+      transition: transform 0.24s var(--ease-decel), opacity 0.2s var(--ease-smooth);
+    }
+
+    .undo-toast.visible {
+      display: flex;
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .undo-toast-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .undo-toast-btn {
+      background: rgba(10, 132, 255, 0.22);
+      color: #6ab7ff;
+      border: 1px solid rgba(10, 132, 255, 0.45);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     /* Modali */
     .modal {
       position: fixed;
@@ -1187,7 +1284,6 @@
       opacity: 1;
     }
 
-    /* Modalità Schermo Intero ad Alto Contrasto per Pass e QR */
     .overlay-card-box.qr-fullscreen-mode {
       max-width: 100%;
       width: 100%;
@@ -1899,13 +1995,36 @@
 
   <div class="top-more-dropdown" id="topMoreDropdown" role="menu">
     <button class="dropdown-action-btn" type="button" onclick="switchTab('cards'); closeTopMoreMenu();">
-      Vai alle tue carte
+      <span>Vai alle tue carte</span>
     </button>
     <button class="dropdown-action-btn" type="button" onclick="openAddWizard(); closeTopMoreMenu();">
-      + Aggiungi carta o pass
+      <span>+ Aggiungi carta o pass</span>
     </button>
+
+    <div class="dropdown-sep"></div>
+
+    <button class="dropdown-action-btn" type="button" onclick="toggleSoundPref()">
+      <span>Suono conferma</span>
+      <span class="toggle-badge" id="soundBadge">ON</span>
+    </button>
+    <button class="dropdown-action-btn" type="button" onclick="toggleVibrationPref()">
+      <span>Vibrazione aptica</span>
+      <span class="toggle-badge" id="vibrationBadge">ON</span>
+    </button>
+
+    <div class="dropdown-sep"></div>
+
+    <button class="dropdown-action-btn" type="button" onclick="copyBackupJson(); closeTopMoreMenu();">
+      <span>Copia backup JSON</span>
+    </button>
+    <button class="dropdown-action-btn" type="button" onclick="downloadBackupJson(); closeTopMoreMenu();">
+      <span>Scarica backup JSON</span>
+    </button>
+
+    <div class="dropdown-sep"></div>
+
     <button class="dropdown-action-btn danger" type="button" onclick="clearAllTransactionsOnly(); closeTopMoreMenu();">
-      Azzera storico movimenti
+      <span>Azzera storico movimenti</span>
     </button>
   </div>
 
@@ -2004,6 +2123,12 @@
 
     <div class="tx-history" id="allExpensesList"></div>
   </section>
+
+  <!-- TOAST UNDO -->
+  <div class="undo-toast" id="undoToast" role="status" aria-live="polite">
+    <span class="undo-toast-text" id="undoToastText">Elemento eliminato</span>
+    <button class="undo-toast-btn" type="button" onclick="triggerUndo()">Annulla</button>
+  </div>
 
   <!-- SOVRAIMPRESSIONE UNIVERSALE (2s PRESSIONE PROLUNGATA + SCHERMO INTERO QR + NOTE) -->
   <div class="modal center-modal" id="itemOverlayModal" onclick="handleItemOverlayBackdrop(event)">
@@ -2605,7 +2730,10 @@
         </div>
         <div class="pay-amount-row">
           <span class="sign-prefix" id="txSignPrefix">−</span>
-          <input id="payAmount" type="number" step="0.01" min="0" placeholder="Importo (es. 15)" />
+          <input id="payAmount" type="number" step="0.01" min="0" placeholder="Importo (es. 15)" oninput="updateInsufficientBalanceWarning()" />
+        </div>
+        <div class="insufficient-balance-alert" id="insufficientBalanceAlert">
+          Saldo in rosso: la spesa supera il saldo attuale della carta. Puoi comunque registrarla.
         </div>
         <select id="payCategory" aria-label="Categoria movimento">
           <option value="Cibo/Taverna">Cibo/Taverna</option>
@@ -2654,7 +2782,6 @@
   </nav>
 
   <script>
-    /* Icona app personalizzata: disegnata su canvas ad alta risoluzione e applicata a UI, favicon, apple-touch-icon e manifest */
     function initCustomAppIcon() {
       const canvas = document.createElement("canvas");
       const size = 512;
@@ -2817,6 +2944,7 @@
     const STORAGE_CARDS_KEY = "larp_wallet_cards_v6";
     const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v4";
     const STORAGE_EXTRAS_KEY = "larp_wallet_extras_v2";
+    const STORAGE_PREFS_KEY = "larp_wallet_prefs_v1";
     const EXPENSE_CATEGORIES = ["Cibo/Taverna", "Equipaggiamento", "Trasporti", "Altro"];
 
     const SWATCHES = [
@@ -2829,6 +2957,9 @@
       "linear-gradient(135deg, #7f1d1d, #b91c1c, #ef4444)",
       "linear-gradient(135deg, #1e3a8a, #1d4ed8, #38bdf8)"
     ];
+
+    let prefs = loadPrefs();
+    syncPrefsBadges();
 
     let cards = loadArray(STORAGE_CARDS_KEY).map((c) => ({
       ...c,
@@ -2869,9 +3000,136 @@
     let verifyTimer = null;
     let isVerified = false;
 
-    // Scanner QR / codici a barre reale
     let cameraStream = null;
     let scanLoopId = null;
+
+    // Stato Undo per eliminazioni accidentali
+    let undoStackItem = null;
+    let undoTimerId = null;
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PREFS_KEY);
+        if (!raw) return { sound: true, vibration: true };
+        const parsed = JSON.parse(raw);
+        return {
+          sound: parsed.sound !== false,
+          vibration: parsed.vibration !== false
+        };
+      } catch {
+        return { sound: true, vibration: true };
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(prefs));
+      } catch {}
+    }
+
+    function syncPrefsBadges() {
+      const sBadge = document.getElementById("soundBadge");
+      const vBadge = document.getElementById("vibrationBadge");
+      if (sBadge) {
+        sBadge.textContent = prefs.sound ? "ON" : "OFF";
+        sBadge.classList.toggle("off", !prefs.sound);
+      }
+      if (vBadge) {
+        vBadge.textContent = prefs.vibration ? "ON" : "OFF";
+        vBadge.classList.toggle("off", !prefs.vibration);
+      }
+    }
+
+    function toggleSoundPref() {
+      prefs.sound = !prefs.sound;
+      savePrefs();
+      syncPrefsBadges();
+      if (prefs.sound) playWalletConfirmSound();
+    }
+
+    function toggleVibrationPref() {
+      prefs.vibration = !prefs.vibration;
+      savePrefs();
+      syncPrefsBadges();
+      if (prefs.vibration && navigator.vibrate) navigator.vibrate(40);
+    }
+
+    function showUndoToast(label, restoreFn) {
+      undoStackItem = { label, restoreFn };
+      if (undoTimerId !== null) {
+        clearTimeout(undoTimerId);
+        undoTimerId = null;
+      }
+      const toast = document.getElementById("undoToast");
+      const textEl = document.getElementById("undoToastText");
+      if (!toast || !textEl) return;
+      textEl.textContent = `Eliminato: ${label}`;
+      toast.style.display = "flex";
+      requestAnimationFrame(() => toast.classList.add("visible"));
+
+      undoTimerId = setTimeout(() => {
+        hideUndoToast();
+      }, 4500);
+    }
+
+    function hideUndoToast() {
+      if (undoTimerId !== null) {
+        clearTimeout(undoTimerId);
+        undoTimerId = null;
+      }
+      undoStackItem = null;
+      const toast = document.getElementById("undoToast");
+      if (!toast) return;
+      toast.classList.remove("visible");
+      setTimeout(() => {
+        if (!toast.classList.contains("visible")) toast.style.display = "none";
+      }, 220);
+    }
+
+    function triggerUndo() {
+      if (!undoStackItem || typeof undoStackItem.restoreFn !== "function") return;
+      const fn = undoStackItem.restoreFn;
+      hideUndoToast();
+      fn();
+    }
+
+    function buildBackupPayload() {
+      return JSON.stringify(
+        {
+          exportedAt: new Date().toISOString(),
+          cards,
+          flights,
+          extras
+        },
+        null,
+        2
+      );
+    }
+
+    function copyBackupJson() {
+      const jsonStr = buildBackupPayload();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(
+          () => alert("Backup JSON copiato negli appunti."),
+          () => alert("Impossibile copiare automaticamente su questo browser.")
+        );
+      } else {
+        alert("Appunti non supportati su questo browser.");
+      }
+    }
+
+    function downloadBackupJson() {
+      const jsonStr = buildBackupPayload();
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `wallet-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
     function toggleTopMoreMenu(e) {
       if (e) e.stopPropagation();
@@ -3127,6 +3385,7 @@
 
     function renderCardInnerHtml(c) {
       const expiryText = c.expiry ? ` • SCAD ${c.expiry}` : "";
+      const negClass = Number(c.amount || 0) < 0 ? " negative" : "";
       return `
         <div class="card-top">
           <span class="bank-name">${escapeHtml(c.title)}</span>
@@ -3134,7 +3393,7 @@
         </div>
         <div class="card-middle">
           <div>
-            <div class="card-balance">${escapeHtml(formatCurrency(c.amount, c.currency))}</div>
+            <div class="card-balance${negClass}">${escapeHtml(formatCurrency(c.amount, c.currency))}</div>
             <div class="card-sub">${escapeHtml(c.holder || "Simulazione LARP")}</div>
           </div>
           <div class="emv-chip" aria-hidden="true"></div>
@@ -3389,18 +3648,49 @@
 
     function deleteItem(kind, idx) {
       if (kind === "card") {
+        const removed = cards[idx];
+        if (!removed) return;
+        const snapshot = JSON.parse(JSON.stringify(removed));
+        const prevActive = activeCardIndex;
         cards.splice(idx, 1);
         if (activeCardIndex >= cards.length) {
           activeCardIndex = Math.max(0, cards.length - 1);
         }
+        saveAllData();
+        renderWallet();
+        renderAllExpenses();
+        showUndoToast(snapshot.title || "Carta", () => {
+          cards.splice(Math.min(idx, cards.length), 0, snapshot);
+          activeCardIndex = Math.min(prevActive, cards.length - 1);
+          saveAllData();
+          renderWallet();
+          renderAllExpenses();
+        });
       } else if (kind === "flight") {
+        const removed = flights[idx];
+        if (!removed) return;
+        const snapshot = JSON.parse(JSON.stringify(removed));
         flights.splice(idx, 1);
+        saveAllData();
+        renderWallet();
+        showUndoToast(`${snapshot.airline} ${snapshot.flightCode}`, () => {
+          flights.splice(Math.min(idx, flights.length), 0, snapshot);
+          saveAllData();
+          renderWallet();
+        });
       } else if (kind === "extra") {
+        const removed = extras[idx];
+        if (!removed) return;
+        const snapshot = JSON.parse(JSON.stringify(removed));
         extras.splice(idx, 1);
+        saveAllData();
+        renderWallet();
+        showUndoToast(snapshot.title || "Pass", () => {
+          extras.splice(Math.min(idx, extras.length), 0, snapshot);
+          saveAllData();
+          renderWallet();
+        });
       }
-      saveAllData();
-      renderWallet();
-      renderAllExpenses();
     }
 
     function openItemSettings(kind, idx) {
@@ -3838,7 +4128,9 @@
       const card = cards[cardIdx];
       if (!card || !Array.isArray(card.transactions) || !card.transactions[txIdx]) return;
       const tx = card.transactions[txIdx];
+      const snapshotTx = JSON.parse(JSON.stringify(tx));
       const amt = Number(tx.amount) || 0;
+
       if (tx.kind === "topup") {
         card.amount = Number((Number(card.amount || 0) - amt).toFixed(2));
       } else {
@@ -3848,6 +4140,21 @@
       saveAllData();
       renderWallet();
       renderAllExpenses();
+
+      showUndoToast(snapshotTx.desc || "Movimento", () => {
+        const targetCard = cards[cardIdx];
+        if (!targetCard) return;
+        targetCard.transactions = targetCard.transactions || [];
+        targetCard.transactions.splice(Math.min(txIdx, targetCard.transactions.length), 0, snapshotTx);
+        if (snapshotTx.kind === "topup") {
+          targetCard.amount = Number((Number(targetCard.amount || 0) + amt).toFixed(2));
+        } else {
+          targetCard.amount = Number((Number(targetCard.amount || 0) - amt).toFixed(2));
+        }
+        saveAllData();
+        renderWallet();
+        renderAllExpenses();
+      });
     }
 
     function renderCategoryBreakdown(spendByCategory, totalSpend) {
@@ -4176,9 +4483,7 @@
                 goToStep3();
                 return;
               }
-            } catch {
-              // Continua scansione
-            }
+            } catch {}
           }
           scanLoopId = requestAnimationFrame(scanTick);
         };
@@ -4261,7 +4566,9 @@
 
       document.getElementById("prevBank").textContent = bank || "Istituto";
       document.getElementById("prevCurrency").textContent = currency;
-      document.getElementById("prevBalance").textContent = formatCurrency(amount, currency);
+      const prevBal = document.getElementById("prevBalance");
+      prevBal.textContent = formatCurrency(amount, currency);
+      prevBal.classList.toggle("negative", amount < 0);
       document.getElementById("prevHolder").textContent = holder || "Simulazione LARP";
       document.getElementById("prevNumber").textContent =
         (number || "0000 •••• •••• 0000") + (expiry ? ` • ${expiry}` : "");
@@ -4442,6 +4749,24 @@
       closeAddWizard();
     }
 
+    function updateInsufficientBalanceWarning() {
+      const alertEl = document.getElementById("insufficientBalanceAlert");
+      if (!alertEl) return;
+      if (!activeTarget || activeTarget.kind !== "card" || txMode !== "spend") {
+        alertEl.classList.remove("visible");
+        return;
+      }
+      const card = cards[activeTarget.index];
+      const val = parseFloat(document.getElementById("payAmount").value);
+      if (card && !Number.isNaN(val) && val > 0 && val > Number(card.amount || 0)) {
+        const afterBal = Number((Number(card.amount || 0) - val).toFixed(2));
+        alertEl.textContent = `Saldo in rosso: la spesa supera il saldo disponibile (${formatCurrency(card.amount, card.currency)}). Saldo finale: ${formatCurrency(afterBal, card.currency)}.`;
+        alertEl.classList.add("visible");
+      } else {
+        alertEl.classList.remove("visible");
+      }
+    }
+
     function setTxMode(mode) {
       txMode = mode;
       const pillSpend = document.getElementById("pillSpend");
@@ -4458,6 +4783,7 @@
         prefix.textContent = "−";
         prefix.classList.remove("plus");
       }
+      updateInsufficientBalanceWarning();
     }
 
     function openPayModal(kind, index) {
@@ -4466,6 +4792,7 @@
       document.getElementById("payAmount").value = "";
       document.getElementById("payCategory").value = "Cibo/Taverna";
       document.getElementById("payDesc").value = "";
+      updateInsufficientBalanceWarning();
       resetPayUI();
 
       if (kind === "card") {
@@ -4563,6 +4890,7 @@
             renderWallet();
             renderAllExpenses();
             updatePayHeader();
+            updateInsufficientBalanceWarning();
             const signText = isTopup ? "+ " : "− ";
             document.getElementById("payStatus").textContent =
               `${signText}${formatCurrency(val, card.currency)} • ${category} • ${desc || (isTopup ? "Ricarica" : "Spesa")}`;
@@ -4583,8 +4911,8 @@
           document.getElementById("payStatus").textContent = "Pass verificato";
         }
 
-        playWalletConfirmSound();
-        if (navigator.vibrate) navigator.vibrate([35, 25, 65]);
+        if (prefs.sound) playWalletConfirmSound();
+        if (prefs.vibration && navigator.vibrate) navigator.vibrate([35, 25, 65]);
       }, 1000);
     }
 
@@ -4601,7 +4929,6 @@
       }
     }
 
-    /* Suono conferma acquisto/wallet: doppio impulso armonico + chime brillante */
     function playWalletConfirmSound() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
