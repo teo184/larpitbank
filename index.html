@@ -20,14 +20,13 @@
     :root {
       --bg: #000000;
       --surface: rgba(24, 25, 31, 0.88);
-      --surface-elevated: rgba(32, 33, 42, 0.96);
+      --surface-elevated: rgba(32, 33, 42, 0.97);
       --text: #ffffff;
       --muted: #8e8e96;
       --accent: #0a84ff;
       --ok: #30d158;
       --danger: #ff453a;
       --warn: #ff9f0a;
-      --gray-action: #3a3a3e;
       --line: rgba(255, 255, 255, 0.11);
       --line-strong: rgba(255, 255, 255, 0.22);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -125,7 +124,7 @@
       position: fixed;
       top: calc(58px + env(safe-area-inset-top));
       left: 16px;
-      min-width: 244px;
+      min-width: 248px;
       max-width: calc(100vw - 32px);
       background: #17181f;
       border: 1px solid var(--line-strong);
@@ -190,7 +189,7 @@
     }
 
     .header h1 {
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 700;
       letter-spacing: -0.7px;
       line-height: 1.08;
@@ -205,7 +204,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .icon-plus-btn {
@@ -391,7 +390,7 @@
       display: flex;
       flex-direction: column;
       padding-top: 2px;
-      gap: 12px;
+      gap: 14px;
       transition: gap 0.36s var(--ease-decel);
     }
 
@@ -414,7 +413,7 @@
     .swipe-row {
       position: relative;
       border-radius: 20px;
-      overflow: visible;
+      overflow: hidden;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
@@ -422,16 +421,17 @@
       transition: margin-top 0.38s var(--ease-decel), transform 0.38s var(--ease-decel), opacity 0.32s var(--ease-smooth);
     }
 
-    .swipe-row.menu-open {
-      z-index: 45;
-    }
-
     .wallet-stack.stacked-mode .swipe-row + .swipe-row {
-      margin-top: -62px;
+      margin-top: -66px;
     }
 
-    .wallet-stack.stacked-mode .swipe-row:not(.is-active-card):not(.menu-open) {
-      opacity: 0.95;
+    .wallet-stack.stacked-mode .swipe-row:not(.is-active-card) {
+      opacity: 0.94;
+      transform: scale3d(0.985, 0.985, 1);
+    }
+
+    .wallet-stack.stacked-mode .swipe-row.is-active-card {
+      transform: translate3d(0, -4px, 0) scale3d(1, 1, 1);
     }
 
     .flight-swipe-list .swipe-row,
@@ -523,7 +523,6 @@
     }
 
     .card.highlighted-card {
-      z-index: 30 !important;
       border-color: rgba(255, 255, 255, 0.48);
       box-shadow:
         0 0 0 1.5px rgba(255, 255, 255, 0.55),
@@ -564,7 +563,7 @@
     .card-badges-right {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -600,6 +599,27 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+    }
+
+    .card-quick-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      padding: 0;
+      background: rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .card-quick-action-btn:active {
+      transform: scale3d(0.9, 0.9, 1);
+      border-color: var(--accent);
     }
 
     .card-middle {
@@ -706,72 +726,6 @@
       opacity: 0.88;
     }
 
-    /* Menu a tendina contestuale sulla carta */
-    .card-context-menu {
-      position: absolute;
-      top: 54px;
-      right: 12px;
-      width: 228px;
-      background: rgba(20, 21, 28, 0.98);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--line-strong);
-      border-radius: 16px;
-      padding: 6px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.92);
-      z-index: 60;
-      display: none;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .card-context-menu.open {
-      display: flex;
-      animation: itemEnter 0.18s var(--ease-decel) both;
-    }
-
-    .card-menu-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .card-menu-item:hover,
-    .card-menu-item:active {
-      background: rgba(255, 255, 255, 0.09);
-    }
-
-    .card-menu-item.accent {
-      color: #6ab7ff;
-    }
-
-    .card-menu-item.ok {
-      color: #69f08a;
-    }
-
-    .card-menu-item.warn {
-      color: #ffd073;
-    }
-
-    .card-menu-item.danger {
-      color: #ff6961;
-    }
-
-    .card-menu-sep {
-      height: 1px;
-      background: var(--line);
-      margin: 3px 6px;
-    }
-
     .hold-meter {
       position: absolute;
       left: 0;
@@ -796,30 +750,6 @@
       transform: scaleX(0);
       background: linear-gradient(90deg, #64b5ff 0%, #ffffff 100%);
       will-change: transform;
-    }
-
-    .secret-back-panel {
-      margin-top: 12px;
-      padding: 13px 14px;
-      border-radius: 16px;
-      background: rgba(28, 29, 35, 0.95);
-      border: 1px solid var(--line);
-    }
-
-    .secret-back-title {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .secret-back-body {
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--text);
-      white-space: pre-wrap;
     }
 
     .section-divider {
@@ -1454,14 +1384,14 @@
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
       opacity: 0;
       transition: opacity 0.22s var(--ease-smooth);
     }
@@ -1779,17 +1709,53 @@
       border: 1px solid var(--line-strong);
     }
 
+    .choice-quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .choice-tile-btn {
+      padding: 13px 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .choice-tile-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .choice-tile-btn.pay {
+      background: rgba(255, 69, 58, 0.18);
+      color: #ff7b74;
+      border: 1px solid rgba(255, 69, 58, 0.4);
+    }
+
+    .choice-tile-btn.topup {
+      background: rgba(48, 209, 88, 0.18);
+      color: #69f08a;
+      border: 1px solid rgba(48, 209, 88, 0.4);
+    }
+
     .choice-stack {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 4px;
     }
 
     .choice-btn {
       width: 100%;
       text-align: left;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 14px;
       background: #26272e;
       color: var(--text);
@@ -1797,18 +1763,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .choice-btn.pay {
-      background: rgba(255, 69, 58, 0.16);
-      color: #ff6961;
-      border: 1px solid rgba(255, 69, 58, 0.35);
-    }
-
-    .choice-btn.topup {
-      background: rgba(48, 209, 88, 0.16);
-      color: #69f08a;
-      border: 1px solid rgba(48, 209, 88, 0.35);
     }
 
     .choice-btn.info {
@@ -1826,6 +1780,11 @@
     .choice-btn.danger {
       background: rgba(255, 69, 58, 0.14);
       color: #ff6961;
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.42;
+      pointer-events: none;
     }
 
     .info-box {
@@ -2017,6 +1976,10 @@
     <button type="button" class="dropdown-action-btn" id="downloadBackupJsonBtn">
       <span>Scarica backup JSON</span>
     </button>
+    <button type="button" class="dropdown-action-btn" id="importBackupJsonBtn">
+      <span>Importa backup JSON</span>
+    </button>
+    <input type="file" id="importBackupFileInput" accept="application/json,.json" style="display:none;" />
     <div class="dropdown-sep"></div>
     <button type="button" class="dropdown-action-btn danger" id="clearHistoryOnlyBtn">
       <span>Azzera storico movimenti</span>
@@ -2043,7 +2006,7 @@
     </div>
 
     <div class="gesture-hint" id="gestureHint" style="display:none;">
-      Tocca una carta per il menu azioni • Scorri verticale per muoverti • Tieni premuto 1s (Paga/Ricarica) o 2s (Info) • Scorri orizzontale per opzioni/elimina
+      Tocca una carta per selezionarla o aprirla • Tieni premuto 1s (Paga) o 2s (Info) • Scorri orizzontale per opzioni/elimina
     </div>
 
     <div id="cardsStack" class="wallet-stack stacked-mode"></div>
@@ -2190,7 +2153,7 @@
       </div>
 
       <div class="wizard-pane" id="wizardStep3">
-        <form id="wizardDetailsForm">
+        <form id="wizardDetailsForm" novalidate>
           <div id="step3CardFields">
             <div class="field">
               <label for="bankName">Istituto bancario</label>
@@ -2233,7 +2196,7 @@
             <div class="field-row-2">
               <div class="field">
                 <label for="cardBalance">Saldo iniziale (€)</label>
-                <input type="number" id="cardBalance" step="0.01" placeholder="Es. 1250.00" required />
+                <input type="number" id="cardBalance" step="0.01" placeholder="Es. 1250.00" />
               </div>
               <div class="field">
                 <label for="cardLowThreshold">Soglia avviso (€)</label>
@@ -2367,19 +2330,24 @@
     </div>
   </div>
 
+  <!-- Scheda operativa carta (chiara e accessibile) -->
   <div class="modal" id="cardActionChoiceModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-title" id="choiceCardTitle">Carta</div>
       <div class="modal-sub" id="choiceCardSub">Scegli un'operazione</div>
+
+      <div class="choice-quick-grid">
+        <button type="button" class="choice-tile-btn pay" id="choicePayBtn">
+          <span>Pagamento</span>
+          <small>Registra uscita − €</small>
+        </button>
+        <button type="button" class="choice-tile-btn topup" id="choiceTopupBtn">
+          <span>Ricarica</span>
+          <small>Aggiungi saldo + €</small>
+        </button>
+      </div>
+
       <div class="choice-stack">
-        <button type="button" class="choice-btn pay" id="choicePayBtn">
-          <span>Pagamento (uscita)</span>
-          <span>− €</span>
-        </button>
-        <button type="button" class="choice-btn topup" id="choiceTopupBtn">
-          <span>Ricarica (entrata)</span>
-          <span>+ €</span>
-        </button>
         <button type="button" class="choice-btn info" id="choiceInfoBtn">
           <span>Informazioni carta</span>
           <span>i</span>
@@ -2446,9 +2414,9 @@
 
         <div class="auth-passcode-box" id="authPasscodeBox">
           <label for="txPasscodeInput" style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">
-            Codice di sicurezza / conferma (es. 1234)
+            Codice di sicurezza / PIN (predefinito: 1234)
           </label>
-          <input type="password" id="txPasscodeInput" inputmode="numeric" maxlength="8" placeholder="Inserisci codice (es. 1234)" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#1a1b20;color:var(--text);font-size:14px;" />
+          <input type="password" id="txPasscodeInput" inputmode="numeric" maxlength="8" placeholder="Inserisci PIN (1234)" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#1a1b20;color:var(--text);font-size:14px;" />
           <div class="auth-status-text" id="authStatusText">Pronto per l'autorizzazione</div>
         </div>
 
@@ -2717,7 +2685,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "apple_wallet_sim_v6";
+    const STORAGE_KEY = "apple_wallet_sim_v7";
     const KNOWN_BANKS = [
       "Intesa Sanpaolo",
       "American Express",
@@ -3082,7 +3050,6 @@
     let activeCardIndex = 0;
     let isStackedMode = true;
     let activeTab = "cards";
-    let openMenuCardId = null;
     let lastDeletedRecord = null;
     let undoTimer = null;
 
@@ -3302,36 +3269,6 @@
       }
     }
 
-    function closeAllCardMenus(exceptCardId = null) {
-      openMenuCardId = exceptCardId;
-      document.querySelectorAll(".card-context-menu.open").forEach((menu) => {
-        if (!exceptCardId || menu.dataset.cardId !== exceptCardId) {
-          menu.classList.remove("open");
-        }
-      });
-      document.querySelectorAll(".swipe-row.menu-open").forEach((row) => {
-        if (!exceptCardId || row.dataset.menuCardId !== exceptCardId) {
-          row.classList.remove("menu-open");
-        }
-      });
-    }
-
-    function toggleCardContextMenu(cardId) {
-      const menu = document.querySelector(`.card-context-menu[data-card-id="${cardId}"]`);
-      if (!menu) return;
-      const isAlreadyOpen = menu.classList.contains("open");
-      closeAllCardMenus(null);
-      if (!isAlreadyOpen) {
-        menu.classList.add("open");
-        const row = menu.closest(".swipe-row");
-        if (row) {
-          row.dataset.menuCardId = cardId;
-          row.classList.add("menu-open");
-        }
-        openMenuCardId = cardId;
-      }
-    }
-
     function syncMenuBadges() {
       const maskBadge = document.getElementById("maskBadge");
       const soundBadge = document.getElementById("soundBadge");
@@ -3395,7 +3332,6 @@
 
     function attachSwipeAndPressGestures(row, surface, cardEl, options) {
       const {
-        cardId,
         onSingleTap,
         onHold1s,
         onHold2s,
@@ -3406,7 +3342,7 @@
       let startX = 0;
       let startY = 0;
       let currentX = 0;
-      let gestureMode = null; // "scroll" | "horizontal" | null
+      let gestureMode = null;
       let isPointerDown = false;
       let holdTimer1s = null;
       let holdTimer2s = null;
@@ -3451,7 +3387,7 @@
 
       surface.addEventListener("pointerdown", (e) => {
         if (e.button !== undefined && e.button !== 0) return;
-        if (e.target.closest(".card-context-menu")) return;
+        if (e.target.closest("[data-card-action-btn]")) return;
 
         isPointerDown = true;
         startX = e.clientX;
@@ -3522,9 +3458,7 @@
           }
         }
 
-        if (gestureMode === "scroll") {
-          return;
-        }
+        if (gestureMode === "scroll") return;
 
         if (absX > 10 || absY > 10) {
           movedBeyondTap = true;
@@ -3597,10 +3531,13 @@
       state.cards.forEach((card, idx) => {
         const row = document.createElement("div");
         row.className = "swipe-row";
-        if (isStackedMode && totalCards > 1 && idx === activeCardIndex) {
+        const isActiveInStack = isStackedMode && totalCards > 1 && idx === activeCardIndex;
+        if (isActiveInStack) {
           row.classList.add("is-active-card");
+          row.style.zIndex = String(totalCards + 5);
+        } else {
+          row.style.zIndex = String(idx + 1);
         }
-        row.style.zIndex = String(idx + 1);
 
         const isLocked = card.status === "locked";
         const isLost = card.status === "lost";
@@ -3618,7 +3555,6 @@
         const formattedNum = formatCardNumberDisplay(card.cardNumber, state.prefs.maskNumbers);
         const expiryStr = card.expiry ? `SCAD ${escapeHtml(card.expiry)}` : "";
         const holderStr = card.holder ? escapeHtml(card.holder) : "";
-
         const showEmvChip = !card.imageData;
 
         row.innerHTML = `
@@ -3631,6 +3567,7 @@
                 <div class="card-badges-right">
                   ${statusBadges.join("")}
                   <span class="chip-tag">${escapeHtml(card.network || card.type)}</span>
+                  <button type="button" class="card-quick-action-btn" data-card-action-btn="${escapeHtml(card.id)}" aria-label="Azioni carta">•••</button>
                 </div>
               </div>
               <div class="card-middle">
@@ -3652,32 +3589,6 @@
               </div>
               <div class="hold-meter"><div class="hold-meter-fill"></div></div>
             </div>
-
-            <div class="card-context-menu" data-card-id="${escapeHtml(card.id)}">
-              <button type="button" class="card-menu-item accent" data-menu-action="pay" data-card-id="${escapeHtml(card.id)}">
-                <span>Pagamento</span><span>− €</span>
-              </button>
-              <button type="button" class="card-menu-item ok" data-menu-action="topup" data-card-id="${escapeHtml(card.id)}">
-                <span>Ricarica</span><span>+ €</span>
-              </button>
-              <button type="button" class="card-menu-item" data-menu-action="info" data-card-id="${escapeHtml(card.id)}">
-                <span>Informazioni carta</span><span>i</span>
-              </button>
-              <div class="card-menu-sep"></div>
-              <button type="button" class="card-menu-item warn" data-menu-action="toggleLock" data-card-id="${escapeHtml(card.id)}">
-                <span>${isLocked ? "Sblocca carta" : "Blocca carta"}</span><span>${isLocked ? "🔓" : "🔒"}</span>
-              </button>
-              <button type="button" class="card-menu-item warn" data-menu-action="toggleLost" data-card-id="${escapeHtml(card.id)}">
-                <span>${isLost ? "Ripristina carta" : "Segna smarrita"}</span><span>!</span>
-              </button>
-              <button type="button" class="card-menu-item" data-menu-action="edit" data-card-id="${escapeHtml(card.id)}">
-                <span>Modifica carta</span><span>✎</span>
-              </button>
-              <div class="card-menu-sep"></div>
-              <button type="button" class="card-menu-item danger" data-menu-action="delete" data-card-id="${escapeHtml(card.id)}">
-                <span>Elimina carta</span><span>🗑</span>
-              </button>
-            </div>
           </div>
         `;
 
@@ -3686,14 +3597,19 @@
         applyCardSurfaceStyle(cardEl, card);
 
         attachSwipeAndPressGestures(row, surface, cardEl, {
-          cardId: card.id,
           onSingleTap: () => {
+            if (isStackedMode && totalCards > 1 && idx !== activeCardIndex) {
+              activeCardIndex = idx;
+              triggerHaptic("light");
+              renderOverviewAndSwitcher();
+              renderCardsStack();
+              return;
+            }
             activeCardIndex = idx;
-            renderOverviewAndSwitcher();
-            toggleCardContextMenu(card.id);
+            openChoiceModal(card.id);
           },
           onHold1s: () => {
-            closeAllCardMenus(null);
+            activeCardIndex = idx;
             if (isLost) {
               openCardInfoModal(card.id);
             } else {
@@ -3701,15 +3617,14 @@
             }
           },
           onHold2s: () => {
-            closeAllCardMenus(null);
+            activeCardIndex = idx;
             openCardInfoModal(card.id);
           },
           onSwipeLeftOpen: () => {
-            closeAllCardMenus(null);
+            activeCardIndex = idx;
             openChoiceModal(card.id);
           },
           onSwipeRightDelete: () => {
-            closeAllCardMenus(null);
             deleteCardWithUndo(card.id);
           }
         });
@@ -3961,7 +3876,6 @@
 
     function switchTab(tab) {
       activeTab = tab;
-      closeAllCardMenus(null);
       document.getElementById("topMoreDropdown").classList.remove("open");
 
       const cardsView = document.getElementById("cardsView");
@@ -4058,13 +3972,77 @@
       });
     }
 
+    function syncWizardStyleUI() {
+      const handleSelectTemplate = (tpl) => {
+        wizardSelectedTemplateId = tpl.id;
+        wizardSelectedThemeId = tpl.themeId;
+        wizardUploadedImageData = null;
+        document.getElementById("uploadPreviewWrap").classList.remove("visible");
+
+        const bankSel = document.getElementById("bankName");
+        if (KNOWN_BANKS.includes(tpl.bank)) {
+          bankSel.value = tpl.bank;
+          syncCustomBankField(bankSel, document.getElementById("customBankField"));
+        } else {
+          bankSel.value = "Altro istituto";
+          syncCustomBankField(bankSel, document.getElementById("customBankField"));
+          document.getElementById("customBankName").value = tpl.bank;
+        }
+        document.getElementById("cardType").value = tpl.type;
+        document.getElementById("cardNetwork").value = tpl.network;
+        syncWizardStyleUI();
+      };
+
+      const handleSelectCardSwatch = (tid) => {
+        wizardSelectedThemeId = tid;
+        wizardSelectedTemplateId = null;
+        wizardUploadedImageData = null;
+        document.getElementById("uploadPreviewWrap").classList.remove("visible");
+        syncWizardStyleUI();
+      };
+
+      const handleSelectPassSwatch = (tid) => {
+        wizardSelectedThemeId = tid;
+        syncWizardStyleUI();
+      };
+
+      renderCardTemplates("cardTemplateGrid", wizardSelectedTemplateId, handleSelectTemplate);
+      renderSwatches("cardSwatches", wizardSelectedThemeId, handleSelectCardSwatch);
+      renderSwatches("passSwatches", wizardSelectedThemeId, handleSelectPassSwatch);
+    }
+
+    function syncEditStyleUI() {
+      const previewWrap = document.getElementById("editUploadPreviewWrap");
+      const previewThumb = document.getElementById("editUploadPreviewThumb");
+      const previewMeta = document.getElementById("editUploadPreviewMeta");
+
+      renderCardTemplates("editTemplateGrid", editSelectedTemplateId, (tpl) => {
+        editSelectedTemplateId = tpl.id;
+        editSelectedThemeId = tpl.themeId;
+        editUploadedImageData = null;
+        editClearImageRequested = false;
+        previewThumb.src = tpl.imageData;
+        previewMeta.textContent = `Modello ${tpl.title}`;
+        previewWrap.classList.add("visible");
+        syncEditStyleUI();
+      });
+
+      renderSwatches("editCardSwatches", editSelectedThemeId, (tid) => {
+        editSelectedThemeId = tid;
+        editSelectedTemplateId = null;
+        editUploadedImageData = null;
+        editClearImageRequested = true;
+        previewWrap.classList.remove("visible");
+        syncEditStyleUI();
+      });
+    }
+
     function syncCustomBankField(selectEl, fieldEl) {
       if (!selectEl || !fieldEl) return;
       fieldEl.style.display = selectEl.value === "Altro istituto" ? "block" : "none";
     }
 
     function openAddWizard() {
-      closeAllCardMenus(null);
       document.getElementById("topMoreDropdown").classList.remove("open");
 
       wizardItemType = "card";
@@ -4083,46 +4061,7 @@
       document.getElementById("uploadPreviewWrap").classList.remove("visible");
       document.getElementById("passUploadPreviewWrap").classList.remove("visible");
 
-      renderCardTemplates("cardTemplateGrid", wizardSelectedTemplateId, (tpl) => {
-        wizardSelectedTemplateId = tpl.id;
-        wizardSelectedThemeId = tpl.themeId;
-        wizardUploadedImageData = null;
-        document.getElementById("uploadPreviewWrap").classList.remove("visible");
-
-        const bankSel = document.getElementById("bankName");
-        if (KNOWN_BANKS.includes(tpl.bank)) {
-          bankSel.value = tpl.bank;
-          syncCustomBankField(bankSel, document.getElementById("customBankField"));
-        } else {
-          bankSel.value = "Altro istituto";
-          syncCustomBankField(bankSel, document.getElementById("customBankField"));
-          document.getElementById("customBankName").value = tpl.bank;
-        }
-        document.getElementById("cardType").value = tpl.type;
-        document.getElementById("cardNetwork").value = tpl.network;
-
-        renderCardTemplates("cardTemplateGrid", wizardSelectedTemplateId, arguments.callee);
-        renderSwatches("cardSwatches", wizardSelectedThemeId, (tid) => {
-          wizardSelectedThemeId = tid;
-          wizardSelectedTemplateId = null;
-          renderSwatches("cardSwatches", wizardSelectedThemeId, () => {});
-          renderCardTemplates("cardTemplateGrid", null, () => {});
-        });
-      });
-
-      renderSwatches("cardSwatches", wizardSelectedThemeId, (tid) => {
-        wizardSelectedThemeId = tid;
-        wizardSelectedTemplateId = null;
-        renderSwatches("cardSwatches", wizardSelectedThemeId, (id2) => {
-          wizardSelectedThemeId = id2;
-        });
-      });
-
-      renderSwatches("passSwatches", wizardSelectedThemeId, (tid) => {
-        wizardSelectedThemeId = tid;
-        renderSwatches("passSwatches", wizardSelectedThemeId, () => {});
-      });
-
+      syncWizardStyleUI();
       setWizardStep(1);
       document.getElementById("addWizardModal").classList.add("open");
     }
@@ -4136,11 +4075,12 @@
       if (!card) return;
       currentChoiceCardId = cardId;
 
-      document.getElementById("choiceCardTitle").textContent = `${card.bank} • ${card.type}`;
-      document.getElementById("choiceCardSub").textContent = `Saldo: ${formatEur(card.balance)}`;
-
       const isLocked = card.status === "locked";
       const isLost = card.status === "lost";
+      const statusText = isLost ? " • Smarrita" : (isLocked ? " • Bloccata" : "");
+
+      document.getElementById("choiceCardTitle").textContent = `${card.bank} • ${card.type}`;
+      document.getElementById("choiceCardSub").textContent = `Saldo attuale: ${formatEur(card.balance)}${statusText}`;
 
       const payBtn = document.getElementById("choicePayBtn");
       const topupBtn = document.getElementById("choiceTopupBtn");
@@ -4148,9 +4088,7 @@
       const lostBtn = document.getElementById("choiceLostBtn");
 
       payBtn.disabled = isLost;
-      payBtn.style.opacity = isLost ? "0.45" : "1";
       topupBtn.disabled = isLost;
-      topupBtn.style.opacity = isLost ? "0.45" : "1";
 
       lockBtn.innerHTML = `<span>${isLocked ? "Sblocca carta" : "Blocca carta"}</span><span>${isLocked ? "🔓" : "🔒"}</span>`;
       lostBtn.innerHTML = `<span>${isLost ? "Ripristina carta" : "Segna come smarrita"}</span><span>!</span>`;
@@ -4189,7 +4127,7 @@
       document.getElementById("txPasscodeInput").value = "";
       document.getElementById("authStatusText").textContent = card.status === "locked"
         ? "Attenzione: carta attualmente bloccata"
-        : "Pronto per l'autorizzazione";
+        : "Inserisci il PIN (1234) per autorizzare";
       document.getElementById("authStatusText").className = card.status === "locked"
         ? "auth-status-text err"
         : "auth-status-text";
@@ -4309,24 +4247,7 @@
         previewWrap.classList.remove("visible");
       }
 
-      renderCardTemplates("editTemplateGrid", editSelectedTemplateId, (tpl) => {
-        editSelectedTemplateId = tpl.id;
-        editSelectedThemeId = tpl.themeId;
-        editUploadedImageData = null;
-        editClearImageRequested = false;
-        previewThumb.src = tpl.imageData;
-        previewMeta.textContent = `Modello ${tpl.title}`;
-        previewWrap.classList.add("visible");
-        renderCardTemplates("editTemplateGrid", editSelectedTemplateId, arguments.callee);
-      });
-
-      renderSwatches("editCardSwatches", editSelectedThemeId, (tid) => {
-        editSelectedThemeId = tid;
-        editSelectedTemplateId = null;
-        renderSwatches("editCardSwatches", editSelectedThemeId, () => {});
-        renderCardTemplates("editTemplateGrid", null, () => {});
-      });
-
+      syncEditStyleUI();
       document.getElementById("editCardModal").classList.add("open");
     }
 
@@ -4534,7 +4455,6 @@
       const topDropdown = document.getElementById("topMoreDropdown");
       moreDotsBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        closeAllCardMenus(null);
         topDropdown.classList.toggle("open");
       });
 
@@ -4542,27 +4462,16 @@
         if (!e.target.closest("#topMoreDropdown") && !e.target.closest("#moreDotsBtn")) {
           topDropdown.classList.remove("open");
         }
-        if (!e.target.closest(".card-context-menu") && !e.target.closest(".card")) {
-          closeAllCardMenus(null);
-        }
       });
 
       document.getElementById("cardsStack").addEventListener("click", (e) => {
-        const menuBtn = e.target.closest("[data-menu-action]");
-        if (!menuBtn) return;
+        const actionBtn = e.target.closest("[data-card-action-btn]");
+        if (!actionBtn) return;
         e.stopPropagation();
-        const action = menuBtn.dataset.menuAction;
-        const cardId = menuBtn.dataset.cardId;
-        closeAllCardMenus(null);
-        if (!cardId) return;
-
-        if (action === "pay") openTxModal(cardId, "pay");
-        else if (action === "topup") openTxModal(cardId, "topup");
-        else if (action === "info") openCardInfoModal(cardId);
-        else if (action === "toggleLock") toggleCardLock(cardId);
-        else if (action === "toggleLost") toggleCardLost(cardId);
-        else if (action === "edit") openEditCardModal(cardId);
-        else if (action === "delete") deleteCardWithUndo(cardId);
+        const cardId = actionBtn.dataset.cardActionBtn;
+        const idx = state.cards.findIndex((c) => c.id === cardId);
+        if (idx !== -1) activeCardIndex = idx;
+        openChoiceModal(cardId);
       });
 
       document.getElementById("toggleMaskNumbersBtn").addEventListener("click", () => {
@@ -4601,6 +4510,39 @@
         a.download = `wallet-backup-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      document.getElementById("importBackupJsonBtn").addEventListener("click", () => {
+        topDropdown.classList.remove("open");
+        document.getElementById("importBackupFileInput").click();
+      });
+
+      document.getElementById("importBackupFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(String(ev.target.result));
+            if (!imported || typeof imported !== "object") throw new Error("Formato non valido");
+            state = {
+              cards: Array.isArray(imported.cards) ? imported.cards : [],
+              flights: Array.isArray(imported.flights) ? imported.flights : [],
+              extras: Array.isArray(imported.extras) ? imported.extras : [],
+              transactions: Array.isArray(imported.transactions) ? imported.transactions : [],
+              prefs: { ...DEFAULT_PREFS, ...(imported.prefs || {}) }
+            };
+            activeCardIndex = 0;
+            saveState();
+            renderAll();
+            triggerHaptic("success");
+            playConfirmSound("ok");
+          } catch (_) {
+            alert("File JSON non valido.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
       });
 
       document.getElementById("clearHistoryOnlyBtn").addEventListener("click", () => {
@@ -4721,6 +4663,7 @@
         document.getElementById("uploadPreviewThumb").src = dataUrl;
         document.getElementById("uploadPreviewMeta").textContent = `${file.name} • ritagliata`;
         document.getElementById("uploadPreviewWrap").classList.add("visible");
+        syncWizardStyleUI();
       });
 
       document.getElementById("clearUploadedImgBtn").addEventListener("click", () => {
@@ -4755,6 +4698,7 @@
         document.getElementById("editUploadPreviewThumb").src = dataUrl;
         document.getElementById("editUploadPreviewMeta").textContent = `${file.name} • ritagliata`;
         document.getElementById("editUploadPreviewWrap").classList.add("visible");
+        syncEditStyleUI();
       });
 
       document.getElementById("editClearImgBtn").addEventListener("click", () => {
@@ -4776,7 +4720,12 @@
 
           const type = document.getElementById("cardType").value;
           const network = document.getElementById("cardNetwork").value;
-          const balance = parseFloat(document.getElementById("cardBalance").value) || 0;
+          const balanceInput = document.getElementById("cardBalance");
+          const balance = parseFloat(balanceInput.value);
+          if (isNaN(balance)) {
+            balanceInput.focus();
+            return;
+          }
           const lowThresholdRaw = parseFloat(document.getElementById("cardLowThreshold").value);
           const lowThreshold = !isNaN(lowThresholdRaw) && lowThresholdRaw > 0 ? lowThresholdRaw : null;
           const cardNumber = document.getElementById("cardNumber").value.replace(/\s+/g, "");
@@ -4906,6 +4855,20 @@
         e.preventDefault();
         const card = state.cards.find((c) => c.id === currentTxCardId);
         if (!card || card.status === "lost") return;
+
+        const pinInput = document.getElementById("txPasscodeInput");
+        const statusEl = document.getElementById("authStatusText");
+        const enteredPin = (pinInput.value || "").trim();
+        const expectedPin = String(state.prefs.passcode || "1234");
+
+        if (enteredPin !== expectedPin) {
+          statusEl.textContent = `PIN non valido (inserisci ${expectedPin})`;
+          statusEl.className = "auth-status-text err";
+          triggerHaptic("warning");
+          playConfirmSound("warn");
+          pinInput.focus();
+          return;
+        }
 
         const amount = parseFloat(document.getElementById("txAmount").value);
         if (!amount || amount <= 0) return;
