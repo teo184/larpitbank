@@ -77,7 +77,7 @@
     }
 
     .header {
-      z-index: 2;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,7 +88,69 @@
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
+    }
+
+    .more-dots-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(28, 29, 35, 0.92);
+      color: #ffffff;
+      border: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .more-dots-btn:active {
+      transform: scale3d(0.92, 0.92, 1);
+      border-color: var(--accent);
+    }
+
+    .top-more-dropdown {
+      position: fixed;
+      top: calc(58px + env(safe-area-inset-top));
+      left: 16px;
+      min-width: 210px;
+      background: #17181f;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .top-more-dropdown.open {
+      display: flex;
+      animation: fadeIn 0.16s var(--ease-smooth) both;
+    }
+
+    .dropdown-action-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dropdown-action-btn:hover,
+    .dropdown-action-btn:active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .dropdown-action-btn.danger {
+      color: #ff6961;
     }
 
     .brand-app-icon {
@@ -105,7 +167,7 @@
     }
 
     .header h1 {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       letter-spacing: -0.7px;
       line-height: 1.08;
@@ -178,7 +240,7 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-      transition: transform 0.2s var(--ease-smooth), opacity 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+      transition: transform 0.22s var(--ease-smooth), opacity 0.22s var(--ease-smooth), background-color 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth);
     }
 
     button:active {
@@ -192,10 +254,9 @@
 
     .view.active {
       display: block;
-      animation: viewReveal 0.28s var(--ease-decel) both;
+      animation: viewReveal 0.3s var(--ease-decel) both;
     }
 
-    /* Barra sintesi superiore della vista Wallet */
     .wallet-overview-strip {
       display: flex;
       align-items: center;
@@ -238,7 +299,6 @@
       font-weight: 700;
     }
 
-    /* Barra navigazione e riordino carte */
     .cards-switcher-bar {
       display: none;
       flex-direction: column;
@@ -310,6 +370,7 @@
       flex-direction: column;
       padding-top: 2px;
       gap: 12px;
+      transition: gap 0.36s var(--ease-decel);
     }
 
     .wallet-stack.stacked-mode {
@@ -328,7 +389,6 @@
       animation: fadeIn 0.25s var(--ease-smooth) both;
     }
 
-    /* Contenitore swipe universale */
     .swipe-row {
       position: relative;
       border-radius: 20px;
@@ -337,11 +397,15 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-      transition: margin-top 0.34s var(--ease-decel);
+      transition: margin-top 0.38s var(--ease-decel), transform 0.38s var(--ease-decel), opacity 0.32s var(--ease-smooth);
     }
 
     .wallet-stack.stacked-mode .swipe-row + .swipe-row {
-      margin-top: -58px;
+      margin-top: -62px;
+    }
+
+    .wallet-stack.stacked-mode .swipe-row:not(.is-active-card) {
+      opacity: 0.94;
     }
 
     .flight-swipe-list .swipe-row,
@@ -388,7 +452,8 @@
       -webkit-user-select: none;
       -webkit-touch-callout: none;
       transform: translate3d(0, 0, 0);
-      transition: transform 0.34s var(--ease-decel), box-shadow 0.28s var(--ease-smooth);
+      transition: transform 0.36s var(--ease-decel), box-shadow 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
+      will-change: transform;
     }
 
     .swipe-surface *,
@@ -401,7 +466,6 @@
 
     .swipe-surface.dragging {
       transition: none;
-      will-change: transform;
     }
 
     .card {
@@ -425,11 +489,11 @@
 
     .card.highlighted-card {
       z-index: 30 !important;
-      border-color: rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.48);
       box-shadow:
-        0 0 0 1.5px rgba(255, 255, 255, 0.5),
-        0 22px 42px rgba(0, 0, 0, 0.9),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        0 0 0 1.5px rgba(255, 255, 255, 0.55),
+        0 22px 44px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
 
     .card::before {
@@ -841,7 +905,6 @@
       z-index: 1;
     }
 
-    /* Riepilogo spese + filtri + backup */
     .expenses-summary-card {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -880,11 +943,53 @@
       color: var(--ok);
     }
 
-    .backup-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .category-breakdown-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
       margin-bottom: 10px;
+    }
+
+    .category-breakdown-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .cat-stat-row {
+      margin-bottom: 9px;
+    }
+
+    .cat-stat-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-stat-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .cat-stat-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0a84ff 0%, #64d2ff 100%);
+      transition: width 0.32s var(--ease-decel);
     }
 
     .filter-box {
@@ -966,6 +1071,17 @@
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .tx-cat-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #c8c8d4;
+      font-size: 10px;
+      font-weight: 700;
     }
 
     .tx-right {
@@ -1069,6 +1185,77 @@
     .modal.open .overlay-card-box {
       transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
       opacity: 1;
+    }
+
+    /* Modalità Schermo Intero ad Alto Contrasto per Pass e QR */
+    .overlay-card-box.qr-fullscreen-mode {
+      max-width: 100%;
+      width: 100%;
+      max-height: 96vh;
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .overlay-card-box.qr-fullscreen-mode .secret-back-panel,
+    .overlay-card-box.qr-fullscreen-mode .overlay-actions-row,
+    .overlay-card-box.qr-fullscreen-mode .qr-fullscreen-hide {
+      display: none !important;
+    }
+
+    .qr-kiosk-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .overlay-card-box.qr-fullscreen-mode .qr-kiosk-stage {
+      display: flex;
+    }
+
+    .qr-kiosk-frame {
+      width: 248px;
+      height: 248px;
+      padding: 14px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 3px solid #000000;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .qr-kiosk-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .qr-kiosk-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .qr-kiosk-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333333;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .overlay-card-box.qr-fullscreen-mode .btn-close {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+      max-width: 260px;
     }
 
     .overlay-card-box .qr-box {
@@ -1210,20 +1397,33 @@
       text-align: center;
       font-size: 13px;
       color: var(--muted);
-      margin: 4px 0 22px;
+      margin: 4px 0 14px;
     }
 
     .scan-frame-wrap {
       position: relative;
       width: 100%;
-      height: 205px;
+      height: 215px;
       border-radius: 18px;
       background: radial-gradient(circle at center, rgba(10, 132, 255, 0.08) 0%, #06070a 75%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 14px;
       display: grid;
       place-items: center;
       overflow: hidden;
+    }
+
+    .scan-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .scan-video.active {
+      display: block;
     }
 
     .scan-line {
@@ -1231,9 +1431,11 @@
       left: 18px;
       right: 18px;
       height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(100, 181, 255, 0.75), transparent);
-      box-shadow: 0 0 12px rgba(10, 132, 255, 0.7);
+      background: linear-gradient(90deg, transparent, rgba(100, 181, 255, 0.85), transparent);
+      box-shadow: 0 0 12px rgba(10, 132, 255, 0.8);
       animation: scanSweep 2.6s var(--ease-smooth) infinite;
+      z-index: 2;
+      pointer-events: none;
     }
 
     @keyframes scanSweep {
@@ -1247,12 +1449,33 @@
       height: 30px;
       border-color: rgba(255, 255, 255, 0.92);
       border-style: solid;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .corner.tl { top: 14px; left: 14px; border-width: 3.5px 0 0 3.5px; border-radius: 7px 0 0 0; }
     .corner.tr { top: 14px; right: 14px; border-width: 3.5px 3.5px 0 0; border-radius: 0 7px 0 0; }
     .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 3.5px 3.5px; border-radius: 0 0 0 7px; }
     .corner.br { bottom: 14px; right: 14px; border-width: 0 3.5px 3.5px 0; border-radius: 0 0 7px 0; }
+
+    .scan-controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .scan-result-banner {
+      font-size: 12px;
+      color: #69f08a;
+      background: rgba(48, 209, 88, 0.12);
+      border: 1px solid rgba(48, 209, 88, 0.35);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: none;
+      word-break: break-word;
+    }
 
     .manual-link {
       display: block;
@@ -1463,7 +1686,8 @@
       color: var(--ok);
     }
 
-    .pay-panel input {
+    .pay-panel input,
+    .pay-panel select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 11px;
@@ -1472,9 +1696,16 @@
       color: var(--text);
       font-size: 15px;
       outline: none;
+      margin-bottom: 8px;
     }
 
-    .pay-panel input:focus {
+    .pay-panel input:last-child,
+    .pay-panel select:last-child {
+      margin-bottom: 0;
+    }
+
+    .pay-panel input:focus,
+    .pay-panel select:focus {
       border-color: var(--accent);
     }
 
@@ -1656,6 +1887,7 @@
 <body>
   <div class="header">
     <div class="brand-lockup">
+      <button class="more-dots-btn" id="topMoreDotsBtn" type="button" aria-label="Altre opzioni" onclick="toggleTopMoreMenu(event)">•••</button>
       <img class="brand-app-icon" id="headerAppIcon" alt="Icona Wallet" />
       <h1 id="pageTitle">Wallet</h1>
     </div>
@@ -1663,6 +1895,18 @@
       <button class="clear-link-btn" type="button" onclick="clearAllItems()">Svuota</button>
       <button class="icon-plus-btn" type="button" aria-label="Aggiungi a Wallet" onclick="openAddWizard()">+</button>
     </div>
+  </div>
+
+  <div class="top-more-dropdown" id="topMoreDropdown" role="menu">
+    <button class="dropdown-action-btn" type="button" onclick="switchTab('cards'); closeTopMoreMenu();">
+      Vai alle tue carte
+    </button>
+    <button class="dropdown-action-btn" type="button" onclick="openAddWizard(); closeTopMoreMenu();">
+      + Aggiungi carta o pass
+    </button>
+    <button class="dropdown-action-btn danger" type="button" onclick="clearAllTransactionsOnly(); closeTopMoreMenu();">
+      Azzera storico movimenti
+    </button>
   </div>
 
   <!-- VISTA 1: WALLET -->
@@ -1711,7 +1955,7 @@
     </div>
   </section>
 
-  <!-- VISTA 2: LE TUE SPESE + FILTRI + BACKUP -->
+  <!-- VISTA 2: LE TUE SPESE + CATEGORIE + RIEPILOGO -->
   <section class="view" id="viewExpenses">
     <div class="expenses-summary-card">
       <div class="summary-tile">
@@ -1724,14 +1968,9 @@
       </div>
     </div>
 
-    <div class="backup-bar">
-      <button class="btn-secondary-dark" style="padding:10px; font-size:13px;" type="button" onclick="exportBackupJson()">
-        Esporta JSON
-      </button>
-      <label class="btn-secondary-dark" style="padding:10px; font-size:13px; text-align:center; border-radius:14px; font-weight:600; cursor:pointer; user-select:none; -webkit-user-select:none;">
-        Importa JSON
-        <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJson(event)" />
-      </label>
+    <div class="category-breakdown-card" id="categoryBreakdownCard">
+      <div class="category-breakdown-title">Ripartizione spese per categoria</div>
+      <div id="categoryBreakdownRows"></div>
     </div>
 
     <div class="filter-box">
@@ -1748,7 +1987,16 @@
           <option value="spend">Solo spese (−)</option>
           <option value="topup">Solo ricariche (+)</option>
         </select>
-        <select class="filter-select" id="txCardFilter" onchange="renderAllExpenses()">
+        <select class="filter-select" id="txCategoryFilter" onchange="renderAllExpenses()">
+          <option value="all">Tutte le categorie</option>
+          <option value="Cibo/Taverna">Cibo/Taverna</option>
+          <option value="Equipaggiamento">Equipaggiamento</option>
+          <option value="Trasporti">Trasporti</option>
+          <option value="Altro">Altro</option>
+        </select>
+      </div>
+      <div class="filter-row-selects">
+        <select class="filter-select" id="txCardFilter" style="grid-column: 1 / -1;" onchange="renderAllExpenses()">
           <option value="all">Tutte le carte</option>
         </select>
       </div>
@@ -1757,21 +2005,31 @@
     <div class="tx-history" id="allExpensesList"></div>
   </section>
 
-  <!-- SOVRAIMPRESSIONE UNIVERSALE (2s PRESSIONE PROLUNGATA + NOTE SUL RETRO) -->
+  <!-- SOVRAIMPRESSIONE UNIVERSALE (2s PRESSIONE PROLUNGATA + SCHERMO INTERO QR + NOTE) -->
   <div class="modal center-modal" id="itemOverlayModal" onclick="handleItemOverlayBackdrop(event)">
-    <div class="overlay-card-box">
-      <div id="overlayItemMount"></div>
+    <div class="overlay-card-box" id="overlayCardBox">
+      <div class="qr-fullscreen-hide" id="overlayItemMount"></div>
+
+      <div class="qr-kiosk-stage" id="qrKioskStage">
+        <div class="qr-kiosk-frame" id="qrKioskFrame"></div>
+        <div class="qr-kiosk-title" id="qrKioskTitle">Pass / QR</div>
+        <div class="qr-kiosk-sub" id="qrKioskSub">WALLET-PASS</div>
+      </div>
+
       <div class="secret-back-panel">
         <div class="secret-back-title">Retro • Note segrete / regole</div>
         <div class="secret-back-body" id="overlayItemNotes">Nessuna nota salvata.</div>
       </div>
       <div class="overlay-actions-row">
-        <button class="btn-secondary-dark" id="overlayPrimaryActionBtn" type="button" onclick="overlayPrimaryAction()">
-          Apri / Usa
+        <button class="btn-secondary-dark" id="overlayFullscreenQrBtn" type="button" onclick="toggleOverlayQrFullscreen()">
+          Schermo intero QR
         </button>
         <button class="btn-secondary-dark" type="button" onclick="overlayOpenSettings()">••• Impostazioni</button>
       </div>
-      <button class="btn-close" type="button" onclick="closeItemOverlay()">Chiudi</button>
+      <button class="btn-secondary-dark" style="width:100%; margin-top:8px;" id="overlayPrimaryActionBtn" type="button" onclick="overlayPrimaryAction()">
+        Apri / Usa
+      </button>
+      <button class="btn-close" id="overlayCloseBtn" type="button" onclick="closeItemOverlay()">Chiudi</button>
     </div>
   </div>
 
@@ -2005,22 +2263,35 @@
         </button>
       </div>
 
-      <!-- STEP 2 -->
+      <!-- STEP 2: SCANSIONE REALE QR / CODICI A BARRE -->
       <div id="step2" style="display:none;">
         <div class="sheet-nav">
-          <button class="nav-link" type="button" onclick="goToStep1()">‹ Indietro</button>
+          <button class="nav-link" type="button" onclick="stopBarcodeScanner(); goToStep1()">‹ Indietro</button>
           <p class="sheet-heading" id="step2Title">Aggiungi carta</p>
-          <button class="nav-link right" type="button" onclick="closeAddWizard()">Annulla</button>
+          <button class="nav-link right" type="button" onclick="stopBarcodeScanner(); closeAddWizard()">Annulla</button>
         </div>
-        <p class="scan-sub" id="step2Sub">Posiziona la carta all'interno della cornice.</p>
+        <p class="scan-sub" id="step2Sub">Inquadra un QR o codice a barre con la fotocamera.</p>
         <div class="scan-frame-wrap">
+          <video class="scan-video" id="scanVideo" playsinline muted autoplay></video>
           <span class="scan-line"></span>
           <span class="corner tl"></span>
           <span class="corner tr"></span>
           <span class="corner bl"></span>
           <span class="corner br"></span>
         </div>
-        <button class="manual-link" type="button" id="manualLinkBtn" onclick="goToStep3()">
+
+        <div class="scan-controls-row">
+          <button class="switcher-btn accent-soft" id="toggleCameraBtn" type="button" onclick="toggleBarcodeScanner()">
+            Avvia fotocamera
+          </button>
+          <button class="switcher-btn" type="button" onclick="simulateScannedCode()">
+            Acquisisci test QR
+          </button>
+        </div>
+
+        <div class="scan-result-banner" id="scanResultBanner"></div>
+
+        <button class="manual-link" type="button" id="manualLinkBtn" onclick="stopBarcodeScanner(); goToStep3()">
           Inserisci i dati manualmente
         </button>
       </div>
@@ -2336,6 +2607,12 @@
           <span class="sign-prefix" id="txSignPrefix">−</span>
           <input id="payAmount" type="number" step="0.01" min="0" placeholder="Importo (es. 15)" />
         </div>
+        <select id="payCategory" aria-label="Categoria movimento">
+          <option value="Cibo/Taverna">Cibo/Taverna</option>
+          <option value="Equipaggiamento">Equipaggiamento</option>
+          <option value="Trasporti">Trasporti</option>
+          <option value="Altro">Altro</option>
+        </select>
         <input id="payDesc" type="text" placeholder="Descrizione (es. Pozione, Ricompensa)" />
       </div>
 
@@ -2376,14 +2653,6 @@
     </div>
   </nav>
 
-  <!-- ICONA APP INCORPORATA (SORGENTE BASE64 GENERATA DALL'IMMAGINE ALLEGATA) -->
-  <script id="embeddedAppIconSource" type="application/json">
-    {
-      "mimeType": "image/png",
-      "dataUrl": ""
-    }
-  </script>
-
   <script>
     /* Icona app personalizzata: disegnata su canvas ad alta risoluzione e applicata a UI, favicon, apple-touch-icon e manifest */
     function initCustomAppIcon() {
@@ -2393,7 +2662,6 @@
       canvas.height = size;
       const ctx = canvas.getContext("2d");
 
-      // Sfondo scuro con leggero bagliore
       const bgGrad = ctx.createRadialGradient(size * 0.5, size * 0.42, 40, size * 0.5, size * 0.5, size * 0.68);
       bgGrad.addColorStop(0, "#242529");
       bgGrad.addColorStop(0.6, "#16171a");
@@ -2411,7 +2679,6 @@
         ctx.closePath();
       }
 
-      // Cornice superiore del portafoglio
       ctx.save();
       ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
       ctx.shadowBlur = 24;
@@ -2424,7 +2691,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Tre carte colorate (azzurra, gialla, corallo)
       const cardSpecs = [
         { y: 132, c1: "#4aa3ff", c2: "#2979e6" },
         { y: 168, c1: "#ffd84d", c2: "#ebb21c" },
@@ -2444,7 +2710,6 @@
         ctx.restore();
       });
 
-      // Tasca frontale con intaglio curvo
       ctx.save();
       ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
       ctx.shadowBlur = 20;
@@ -2504,7 +2769,6 @@
 
     initCustomAppIcon();
 
-    /* Blocca pinch-to-zoom, double-tap zoom e selezione testo accidentale */
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
@@ -2528,19 +2792,32 @@
       lastTouchEnd = now;
     }, { passive: false });
 
+    document.addEventListener("click", (e) => {
+      const dd = document.getElementById("topMoreDropdown");
+      const btn = document.getElementById("topMoreDotsBtn");
+      if (dd && dd.classList.contains("open") && !dd.contains(e.target) && e.target !== btn) {
+        closeTopMoreMenu();
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
+      closeTopMoreMenu();
       const openModals = [...document.querySelectorAll(".modal.open")];
       const topModal = openModals[openModals.length - 1];
       if (!topModal) return;
       if (topModal.id === "itemOverlayModal") closeItemOverlay();
       else if (topModal.id === "payModal") closePayModal();
-      else closeModalById(topModal.id);
+      else if (topModal.id === "addModal") {
+        stopBarcodeScanner();
+        closeAddWizard();
+      } else closeModalById(topModal.id);
     });
 
     const STORAGE_CARDS_KEY = "larp_wallet_cards_v6";
     const STORAGE_FLIGHTS_KEY = "larp_wallet_flights_v4";
     const STORAGE_EXTRAS_KEY = "larp_wallet_extras_v2";
+    const EXPENSE_CATEGORIES = ["Cibo/Taverna", "Equipaggiamento", "Trasporti", "Altro"];
 
     const SWATCHES = [
       "linear-gradient(135deg, #0f2027, #203a43, #2c5364)",
@@ -2556,7 +2833,12 @@
     let cards = loadArray(STORAGE_CARDS_KEY).map((c) => ({
       ...c,
       notes: c.notes || "",
-      transactions: Array.isArray(c.transactions) ? c.transactions : []
+      transactions: Array.isArray(c.transactions)
+        ? c.transactions.map((t) => ({
+            ...t,
+            category: EXPENSE_CATEGORIES.includes(t.category) ? t.category : "Altro"
+          }))
+        : []
     }));
     let flights = loadArray(STORAGE_FLIGHTS_KEY).map((f) => ({
       ...f,
@@ -2570,6 +2852,7 @@
     let activeCardIndex = 0;
     let isCardsExpanded = false;
     let overlayTarget = null;
+    let overlayQrFullscreen = false;
     let settingsTargetIndex = null;
     let settingsTempSwatch = SWATCHES[0];
 
@@ -2585,6 +2868,32 @@
 
     let verifyTimer = null;
     let isVerified = false;
+
+    // Scanner QR / codici a barre reale
+    let cameraStream = null;
+    let scanLoopId = null;
+
+    function toggleTopMoreMenu(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById("topMoreDropdown");
+      dd.classList.toggle("open");
+    }
+
+    function closeTopMoreMenu() {
+      const dd = document.getElementById("topMoreDropdown");
+      if (dd) dd.classList.remove("open");
+    }
+
+    function clearAllTransactionsOnly() {
+      const hasTx = cards.some((c) => Array.isArray(c.transactions) && c.transactions.length > 0);
+      if (!hasTx) return;
+      if (!confirm("Vuoi cancellare tutti i movimenti dallo storico spese?")) return;
+      cards.forEach((c) => {
+        c.transactions = [];
+      });
+      saveAllData();
+      renderAllExpenses();
+    }
 
     function formatCurrency(amount, currency) {
       const num = Number(amount) || 0;
@@ -2634,6 +2943,7 @@
     }
 
     function switchTab(tab) {
+      closeTopMoreMenu();
       const isCards = tab === "cards";
       document.getElementById("viewCards").classList.toggle("active", isCards);
       document.getElementById("viewExpenses").classList.toggle("active", !isCards);
@@ -2800,13 +3110,14 @@
 
     function stepActiveCard(delta) {
       if (cards.length <= 1) return;
-      isCardsExpanded = true;
       activeCardIndex = (activeCardIndex + delta + cards.length) % cards.length;
       renderWallet();
-      const targetRow = document.querySelector(`[data-card-row="${activeCardIndex}"]`);
-      if (targetRow) {
-        targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      requestAnimationFrame(() => {
+        const targetRow = document.querySelector(`[data-card-row="${activeCardIndex}"]`);
+        if (targetRow) {
+          targetRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
     }
 
     function toggleExpandedCards() {
@@ -3175,14 +3486,15 @@
       stack.classList.toggle("stacked-mode", !isCardsExpanded && cards.length > 1);
 
       cards.forEach((c, idx) => {
+        const isCurrent = idx === activeCardIndex && cards.length > 1;
         const el = document.createElement("div");
-        el.className = "card" + (idx === activeCardIndex && cards.length > 1 ? " highlighted-card" : "");
+        el.className = "card" + (isCurrent ? " highlighted-card" : "");
         applyBackgroundToElement(el, c.bgStyle, c.bgImage);
         el.innerHTML = `
           ${renderCardInnerHtml(c)}
           <div class="hold-meter"><div class="hold-meter-fill"></div></div>
         `;
-        const row = wrapWithSwipeRow(el, "card", idx);
+        const row = wrapWithSwipeRow(el, "card", idx, isCurrent ? "is-active-card" : "");
         row.setAttribute("data-card-row", String(idx));
         row.style.zIndex = String(idx === activeCardIndex ? 15 : idx + 1);
         stack.appendChild(row);
@@ -3221,15 +3533,34 @@
       }
     }
 
+    function setOverlayQrFullscreen(enable) {
+      overlayQrFullscreen = Boolean(enable);
+      const box = document.getElementById("overlayCardBox");
+      const btn = document.getElementById("overlayFullscreenQrBtn");
+      if (!box) return;
+      box.classList.toggle("qr-fullscreen-mode", overlayQrFullscreen);
+      if (btn) {
+        btn.textContent = overlayQrFullscreen ? "Esci da QR intero" : "Schermo intero QR";
+      }
+    }
+
+    function toggleOverlayQrFullscreen() {
+      setOverlayQrFullscreen(!overlayQrFullscreen);
+    }
+
     function openItemOverlay(kind, idx) {
       if (window.getSelection) {
         const sel = window.getSelection();
         if (sel && sel.removeAllRanges) sel.removeAllRanges();
       }
+      setOverlayQrFullscreen(false);
       overlayTarget = { kind, index: idx };
       const mount = document.getElementById("overlayItemMount");
       const notesEl = document.getElementById("overlayItemNotes");
       const primaryBtn = document.getElementById("overlayPrimaryActionBtn");
+      const kioskFrame = document.getElementById("qrKioskFrame");
+      const kioskTitle = document.getElementById("qrKioskTitle");
+      const kioskSub = document.getElementById("qrKioskSub");
 
       if (kind === "card") {
         const c = cards[idx];
@@ -3238,6 +3569,10 @@
         applyBackgroundToElement(document.getElementById("overlayVisual"), c.bgStyle, c.bgImage);
         notesEl.textContent = c.notes && c.notes.trim() ? c.notes.trim() : "Nessuna nota salvata per questa carta.";
         primaryBtn.textContent = "Spesa / Ricarica";
+        const payload = `CARD|${c.title}|${c.number}|${c.currency || "EUR"}`;
+        kioskFrame.innerHTML = buildQrSvgHtml(payload);
+        kioskTitle.textContent = c.title;
+        kioskSub.textContent = c.number;
       } else if (kind === "flight") {
         const f = flights[idx];
         if (!f) return;
@@ -3245,12 +3580,20 @@
         applyBackgroundToElement(document.getElementById("overlayVisual"), f.bgStyle, f.bgImage);
         notesEl.textContent = f.notes && f.notes.trim() ? f.notes.trim() : "Nessuna nota salvata per questo volo.";
         primaryBtn.textContent = "Schermo imbarco";
+        const payload = `${f.airline}|${f.flightCode}|${f.fromIata}-${f.toIata}|${f.passenger}|${f.seat || "OPEN"}`;
+        kioskFrame.innerHTML = buildQrSvgHtml(payload);
+        kioskTitle.textContent = `${f.airline} • ${f.flightCode}`;
+        kioskSub.textContent = `${f.fromIata} → ${f.toIata} • Posto ${f.seat || "—"}`;
       } else {
         const ex = extras[idx];
         if (!ex) return;
         mount.innerHTML = `<div class="extra-pass" style="background:linear-gradient(135deg, #27173d, #432070, #622b96); cursor:default;">${renderExtraInnerHtml(ex)}</div>`;
         notesEl.textContent = ex.notes && ex.notes.trim() ? ex.notes.trim() : "Nessuna nota salvata per questo pass.";
         primaryBtn.textContent = "Verifica pass";
+        const payload = `${ex.type}|${ex.title}|${ex.code || "PASS-LARP"}`;
+        kioskFrame.innerHTML = buildQrSvgHtml(payload);
+        kioskTitle.textContent = ex.title;
+        kioskSub.textContent = ex.code || "PASS-LARP";
       }
 
       const modal = document.getElementById("itemOverlayModal");
@@ -3259,6 +3602,7 @@
     }
 
     function closeItemOverlay() {
+      setOverlayQrFullscreen(false);
       const modal = document.getElementById("itemOverlayModal");
       modal.classList.remove("open");
       setTimeout(() => {
@@ -3467,7 +3811,10 @@
     }
 
     function handleModalBackdrop(e, id) {
-      if (e.target.id === id) closeModalById(id);
+      if (e.target.id === id) {
+        if (id === "addModal") stopBarcodeScanner();
+        closeModalById(id);
+      }
     }
 
     function syncCardFilterOptions() {
@@ -3503,33 +3850,67 @@
       renderAllExpenses();
     }
 
+    function renderCategoryBreakdown(spendByCategory, totalSpend) {
+      const rowsEl = document.getElementById("categoryBreakdownRows");
+      if (!rowsEl) return;
+
+      rowsEl.innerHTML = EXPENSE_CATEGORIES.map((cat) => {
+        const val = spendByCategory[cat] || 0;
+        const pct = totalSpend > 0 ? Math.min(100, Math.round((val / totalSpend) * 100)) : 0;
+        return `
+          <div class="cat-stat-row">
+            <div class="cat-stat-head">
+              <span>${escapeHtml(cat)}</span>
+              <span>${escapeHtml(formatCurrency(val, "EUR"))} (${pct}%)</span>
+            </div>
+            <div class="cat-stat-track">
+              <div class="cat-stat-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderAllExpenses() {
       syncCardFilterOptions();
       const list = document.getElementById("allExpensesList");
       const query = (document.getElementById("txSearchInput").value || "").trim().toLowerCase();
       const kindFilter = document.getElementById("txKindFilter").value;
+      const catFilter = document.getElementById("txCategoryFilter").value;
       const cardFilter = document.getElementById("txCardFilter").value;
 
       const all = [];
       let sumSpend = 0;
       let sumTopup = 0;
+      const spendByCategory = {
+        "Cibo/Taverna": 0,
+        "Equipaggiamento": 0,
+        "Trasporti": 0,
+        "Altro": 0
+      };
 
       cards.forEach((c, cIdx) => {
         if (cardFilter !== "all" && String(cIdx) !== cardFilter) return;
         (c.transactions || []).forEach((tx, tIdx) => {
           const txKind = tx.kind === "topup" ? "topup" : "spend";
+          const txCat = EXPENSE_CATEGORIES.includes(tx.category) ? tx.category : "Altro";
           if (kindFilter !== "all" && txKind !== kindFilter) return;
+          if (catFilter !== "all" && txCat !== catFilter) return;
 
-          const hay = `${tx.desc || ""} ${c.title || ""} ${tx.time || ""}`.toLowerCase();
+          const hay = `${tx.desc || ""} ${c.title || ""} ${tx.time || ""} ${txCat}`.toLowerCase();
           if (query && !hay.includes(query)) return;
 
           const numAmt = Number(tx.amount) || 0;
           if (txKind === "topup") sumTopup += numAmt;
-          else sumSpend += numAmt;
+          else {
+            sumSpend += numAmt;
+            spendByCategory[txCat] = (spendByCategory[txCat] || 0) + numAmt;
+          }
 
           all.push({
             ...tx,
             kind: txKind,
+            category: txCat,
             cIdx,
             tIdx,
             cardTitle: c.title,
@@ -3542,6 +3923,7 @@
       const topupEl = document.getElementById("summaryTotalTopup");
       if (spendEl) spendEl.textContent = `− ${formatCurrency(sumSpend, "EUR")}`;
       if (topupEl) topupEl.textContent = `+ ${formatCurrency(sumTopup, "EUR")}`;
+      renderCategoryBreakdown(spendByCategory, sumSpend);
 
       if (!all.length) {
         list.innerHTML = `
@@ -3561,7 +3943,10 @@
           return `
             <div class="tx-item">
               <div>
-                <div class="tx-desc">${escapeHtml(tx.desc || (isTopup ? "Ricarica" : "Spesa LARP"))}</div>
+                <div class="tx-desc">
+                  ${escapeHtml(tx.desc || (isTopup ? "Ricarica" : "Spesa LARP"))}
+                  <span class="tx-cat-pill">${escapeHtml(tx.category)}</span>
+                </div>
                 <div class="tx-meta">${escapeHtml(tx.cardTitle)} • ${escapeHtml(tx.time || "")}</div>
               </div>
               <div class="tx-right">
@@ -3572,55 +3957,6 @@
           `;
         })
         .join("");
-    }
-
-    function exportBackupJson() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        cards,
-        flights,
-        extras
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "wallet-larp-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importBackupJson(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(String(e.target.result || "{}"));
-          if (Array.isArray(parsed.cards)) {
-            cards = parsed.cards.map((c) => ({
-              ...c,
-              notes: c.notes || "",
-              transactions: Array.isArray(c.transactions) ? c.transactions : []
-            }));
-          }
-          if (Array.isArray(parsed.flights)) {
-            flights = parsed.flights.map((f) => ({ ...f, notes: f.notes || "" }));
-          }
-          if (Array.isArray(parsed.extras)) {
-            extras = parsed.extras.map((ex) => ({ ...ex, notes: ex.notes || "" }));
-          }
-          activeCardIndex = 0;
-          saveAllData();
-          renderWallet();
-          renderAllExpenses();
-          alert("Backup importato con successo.");
-        } catch {
-          alert("File JSON non valido.");
-        }
-        event.target.value = "";
-      };
-      reader.readAsText(file);
     }
 
     function renderSwatchGrid(gridId, activeSwatch, hasPhoto, onPick) {
@@ -3638,6 +3974,13 @@
     }
 
     function resetWizardForms() {
+      stopBarcodeScanner();
+      const banner = document.getElementById("scanResultBanner");
+      if (banner) {
+        banner.style.display = "none";
+        banner.textContent = "";
+      }
+
       selectedCardSwatch = SWATCHES[0];
       uploadedCardPhoto = null;
       document.getElementById("inpBank").value = "";
@@ -3710,6 +4053,7 @@
     }
 
     function closeAddWizard() {
+      stopBarcodeScanner();
       closeModalById("addModal");
     }
 
@@ -3717,18 +4061,152 @@
       wizardItemType = type;
       if (type === "flight") {
         document.getElementById("step2Title").textContent = "Aggiungi biglietto";
-        document.getElementById("step2Sub").textContent = "Inquadra il codice QR del boarding pass all'interno della cornice.";
+        document.getElementById("step2Sub").textContent = "Inquadra il codice QR o barcode del volo con la fotocamera.";
         document.getElementById("manualLinkBtn").textContent = "Inserisci i dati del volo manualmente";
       } else if (type === "extra") {
         document.getElementById("step2Title").textContent = "Aggiungi pass / tessera";
-        document.getElementById("step2Sub").textContent = "Inquadra il codice QR del pass all'interno della cornice.";
+        document.getElementById("step2Sub").textContent = "Inquadra il codice QR o barcode del pass con la fotocamera.";
         document.getElementById("manualLinkBtn").textContent = "Inserisci i dati del pass manualmente";
       } else {
         document.getElementById("step2Title").textContent = "Aggiungi carta";
-        document.getElementById("step2Sub").textContent = "Posiziona la carta all'interno della cornice.";
+        document.getElementById("step2Sub").textContent = "Inquadra il codice QR o barcode sulla carta con la fotocamera.";
         document.getElementById("manualLinkBtn").textContent = "Inserisci i dati della carta manualmente";
       }
       goToStep2();
+    }
+
+    function applyScannedPayload(rawValue) {
+      const clean = String(rawValue || "").trim();
+      if (!clean) return;
+      const banner = document.getElementById("scanResultBanner");
+      banner.style.display = "block";
+      banner.textContent = `Codice rilevato: ${clean}`;
+
+      if (wizardItemType === "extra") {
+        const parts = clean.split("|");
+        document.getElementById("inpExtraTitle").value = parts[1] || parts[0] || "Pass Scansionato";
+        document.getElementById("inpExtraCode").value = (parts[2] || clean).slice(0, 24).toUpperCase();
+        validateExtraForm();
+      } else if (wizardItemType === "flight") {
+        const parts = clean.split("|");
+        if (parts.length >= 3) {
+          if (parts[0]) {
+            const sel = document.getElementById("inpAirlineSelect");
+            const hasOpt = [...sel.options].some((o) => o.value === parts[0]);
+            if (hasOpt) {
+              sel.value = parts[0];
+              document.getElementById("customAirlineRow").style.display = "none";
+            } else {
+              sel.value = "CUSTOM";
+              document.getElementById("customAirlineRow").style.display = "flex";
+              document.getElementById("inpAirlineCustom").value = parts[0];
+            }
+          }
+          if (parts[1]) document.getElementById("inpFlightCode").value = parts[1];
+          const route = (parts[2] || "").split("-");
+          if (route[0]) document.getElementById("inpFromIata").value = route[0].slice(0, 4);
+          if (route[1]) document.getElementById("inpToIata").value = route[1].slice(0, 4);
+          if (parts[3]) document.getElementById("inpPassenger").value = parts[3];
+          if (parts[4]) document.getElementById("inpSeat").value = parts[4];
+        } else {
+          document.getElementById("inpFlightCode").value = clean.slice(0, 12).toUpperCase();
+        }
+        updateLiveFlightPreview();
+      } else {
+        document.getElementById("inpNumber").value = clean.slice(0, 24);
+        updateLiveCardPreview();
+      }
+    }
+
+    function simulateScannedCode() {
+      const sample =
+        wizardItemType === "flight"
+          ? "ITA Airways|AZ 610|FCO-JFK|MARCO ROSSI|14A"
+          : wizardItemType === "extra"
+          ? "Tessera Gilda / Fazione|Ordine dell'Alba|LARP-709"
+          : `4539 •••• •••• ${Math.floor(1000 + Math.random() * 9000)}`;
+      applyScannedPayload(sample);
+    }
+
+    async function toggleBarcodeScanner() {
+      if (cameraStream) {
+        stopBarcodeScanner();
+        return;
+      }
+
+      const video = document.getElementById("scanVideo");
+      const btn = document.getElementById("toggleCameraBtn");
+      const banner = document.getElementById("scanResultBanner");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        banner.style.display = "block";
+        banner.textContent = "Fotocamera non disponibile su questo browser/contesto. Usa 'Acquisisci test QR' o inserimento manuale.";
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+        video.classList.add("active");
+        btn.textContent = "Ferma camera";
+
+        const DetectorClass = window.BarcodeDetector || null;
+        const detector = DetectorClass
+          ? new DetectorClass({ formats: ["qr_code", "code_128", "ean_13", "pdf417", "aztec", "data_matrix"] })
+          : null;
+
+        if (!detector) {
+          banner.style.display = "block";
+          banner.textContent = "Fotocamera attiva. BarcodeDetector nativo non presente: usa 'Acquisisci test QR' oppure procedi ai dettagli.";
+          return;
+        }
+
+        const scanTick = async () => {
+          if (!cameraStream) return;
+          if (video.readyState >= 2) {
+            try {
+              const codes = await detector.detect(video);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                const found = codes[0].rawValue;
+                stopBarcodeScanner();
+                applyScannedPayload(found);
+                goToStep3();
+                return;
+              }
+            } catch {
+              // Continua scansione
+            }
+          }
+          scanLoopId = requestAnimationFrame(scanTick);
+        };
+        scanLoopId = requestAnimationFrame(scanTick);
+      } catch {
+        banner.style.display = "block";
+        banner.textContent = "Permesso fotocamera negato o non disponibile. Puoi usare 'Acquisisci test QR' o compilare manualmente.";
+      }
+    }
+
+    function stopBarcodeScanner() {
+      if (scanLoopId !== null) {
+        cancelAnimationFrame(scanLoopId);
+        scanLoopId = null;
+      }
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById("scanVideo");
+      const btn = document.getElementById("toggleCameraBtn");
+      if (video) {
+        video.classList.remove("active");
+        video.srcObject = null;
+      }
+      if (btn) {
+        btn.textContent = "Avvia fotocamera";
+      }
     }
 
     function goToStep1() {
@@ -3748,6 +4226,7 @@
     }
 
     function goToStep3() {
+      stopBarcodeScanner();
       document.getElementById("step1").style.display = "none";
       document.getElementById("step2").style.display = "none";
       document.getElementById("step3Card").style.display = wizardItemType === "card" ? "block" : "none";
@@ -3985,6 +4464,7 @@
       activeTarget = { kind, index };
       setTxMode("spend");
       document.getElementById("payAmount").value = "";
+      document.getElementById("payCategory").value = "Cibo/Taverna";
       document.getElementById("payDesc").value = "";
       resetPayUI();
 
@@ -4063,6 +4543,7 @@
         if (activeTarget.kind === "card") {
           const card = cards[activeTarget.index];
           const val = parseFloat(document.getElementById("payAmount").value);
+          const category = document.getElementById("payCategory").value || "Altro";
           const desc = document.getElementById("payDesc").value.trim();
 
           if (card && !Number.isNaN(val) && val > 0) {
@@ -4073,6 +4554,7 @@
             const nowStr = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
             card.transactions.push({
               kind: isTopup ? "topup" : "spend",
+              category,
               amount: val,
               desc: desc || (isTopup ? "Ricarica" : "Spesa senza descrizione"),
               time: nowStr
@@ -4083,7 +4565,7 @@
             updatePayHeader();
             const signText = isTopup ? "+ " : "− ";
             document.getElementById("payStatus").textContent =
-              `${signText}${formatCurrency(val, card.currency)} • ${desc || (isTopup ? "Ricarica" : "Spesa")}`;
+              `${signText}${formatCurrency(val, card.currency)} • ${category} • ${desc || (isTopup ? "Ricarica" : "Spesa")}`;
             document.getElementById("payAmount").value = "";
             document.getElementById("payDesc").value = "";
           } else {
@@ -4101,7 +4583,7 @@
           document.getElementById("payStatus").textContent = "Pass verificato";
         }
 
-        playPaySound();
+        playWalletConfirmSound();
         if (navigator.vibrate) navigator.vibrate([35, 25, 65]);
       }, 1000);
     }
@@ -4119,23 +4601,51 @@
       }
     }
 
-    function playPaySound() {
+    /* Suono conferma acquisto/wallet: doppio impulso armonico + chime brillante */
+    function playWalletConfirmSound() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
+      if (ctx.state === "suspended" && ctx.resume) {
+        ctx.resume().catch(() => {});
+      }
       const now = ctx.currentTime;
 
-      [784, 1174.66].forEach((freq, idx) => {
+      const notes = [
+        { freq: 880, start: 0, dur: 0.11, peak: 0.2 },
+        { freq: 1174.66, start: 0.09, dur: 0.12, peak: 0.22 },
+        { freq: 1567.98, start: 0.18, dur: 0.26, peak: 0.24 }
+      ];
+
+      notes.forEach((n) => {
         const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
-        gain.gain.setValueAtTime(0.18, now + idx * 0.1);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.22);
+        const overGain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(n.freq * 1.5, now + n.start);
+
+        gain.gain.setValueAtTime(0.0001, now + n.start);
+        gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + n.start + n.dur);
+
+        overGain.gain.setValueAtTime(0.0001, now + n.start);
+        overGain.gain.linearRampToValueAtTime(n.peak * 0.25, now + n.start + 0.015);
+        overGain.gain.exponentialRampToValueAtTime(0.0005, now + n.start + n.dur * 0.8);
+
         osc.connect(gain);
+        overtone.connect(overGain);
         gain.connect(ctx.destination);
-        osc.start(now + idx * 0.1);
-        osc.stop(now + idx * 0.1 + 0.23);
+        overGain.connect(ctx.destination);
+
+        osc.start(now + n.start);
+        overtone.start(now + n.start);
+        osc.stop(now + n.start + n.dur + 0.02);
+        overtone.stop(now + n.start + n.dur + 0.02);
       });
     }
 
