@@ -2151,6 +2151,83 @@
       to { opacity: 1; }
     }
 
+
+    /* ===== Tema Wallet ===== */
+    body { max-width: 440px; padding-bottom: 112px; }
+    body::before { display: none; }
+    .header { margin-bottom: 18px; min-height: 46px; }
+    .header h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; background: none; -webkit-text-fill-color: #fff; }
+    .header-actions { gap: 10px; }
+    .icon-plus-btn, .more-dots-btn, .done-btn {
+      height: 34px; min-width: 34px; border-radius: 999px; border: none; box-shadow: none;
+      background: #1c1c1e; color: #fff; padding: 0;
+    }
+    .icon-plus-btn { width: 34px; font-size: 23px; }
+    .done-btn { display: none; padding: 0 16px; font-size: 15px; }
+    .top-more-dropdown { left: auto; right: max(16px, calc(50vw - 204px)); background: rgba(40,40,42,.98); }
+    .wallet-stack { display: block; padding-top: 0; }
+    .wcard {
+      position: relative; width: 100%; aspect-ratio: 1.586; cursor: pointer;
+      perspective: 1200px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      outline: none;
+    }
+    .wcard:focus-visible .card-front { box-shadow: 0 0 0 3px var(--accent); }
+    .wallet-stack:not(.detail) .wcard + .wcard { margin-top: calc(62px - 63.05%); }
+    .wcard-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s var(--ease-decel); }
+    .wcard.flipped .wcard-inner { transform: rotateY(180deg); }
+    .card-face { position: absolute; inset: 0; min-height: 0; border-radius: 14px; padding: 16px 18px;
+      box-shadow: 0 -3px 14px rgba(0,0,0,.45), inset 0 0 0 .5px rgba(255,255,255,.28); border: none; }
+    .card-face::before { background: linear-gradient(125deg, rgba(255,255,255,.14) 0%, transparent 38%); }
+    .card-front { transform: none; }
+    .card-back { transform: rotateY(180deg); padding: 0 0 12px; }
+    .card-face.has-image::before { background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.15) 45%, rgba(0,0,0,.6)); }
+    .card-top { align-items: flex-start; }
+    .bank-name { font-size: 18px; display: block; line-height: 1.15; text-shadow: none; }
+    .product-name { font-size: 12px; font-weight: 600; opacity: .82; display: block; margin-top: 1px; }
+    .top-balance { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+    .top-balance.negative { color: #ff8a84; }
+    .top-balance.low-threshold { color: #ffd073; }
+    .top-balance .status-pill { display: block; margin-top: 3px; text-align: center; }
+    .card-bottom { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; text-shadow: none; }
+    .net-label { font-size: 17px; font-weight: 800; font-style: italic; letter-spacing: .2px; }
+    .card-back-body { padding-top: 8px; gap: 6px; min-height: 0; }
+    .signature-strip { flex: none; height: 24px; }
+    .card-back-notes { max-width: 100%; }
+    .card-detail { animation: viewReveal .35s var(--ease-decel) both; }
+    .action-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0; }
+    .action-row button { background: #1c1c1e; color: #fff; font-size: 12px; padding: 12px 2px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .action-row button b { font-size: 19px; line-height: 20px; color: var(--accent); }
+    .action-row button:disabled { opacity: .35; }
+    .balance-block { text-align: center; margin-top: 18px; }
+    .balance-block small { color: var(--muted); font-size: 13px; }
+    .balance-block div { font-size: 36px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+    .list-title { font-size: 20px; font-weight: 700; margin: 8px 2px 10px; }
+    .group { background: #1c1c1e; border-radius: 14px; overflow: hidden; }
+    .group .tx-item { background: transparent; border: none; border-radius: 0; border-bottom: .5px solid rgba(255,255,255,.1); }
+    .group .tx-item:last-child { border-bottom: none; }
+    .group-empty { padding: 18px; color: var(--muted); text-align: center; font-size: 14px; }
+    .section-divider { font-size: 20px; text-transform: none; letter-spacing: -.3px; color: #fff; margin: 28px 2px 12px; }
+    .empty-state { border: none; background: #1c1c1e; }
+    .empty-state button { display: block; width: 100%; margin-top: 12px; }
+    .summary-tile, .category-breakdown-card, .filter-box, .tx-item { background: #1c1c1e; border-color: transparent; }
+    .bottom-nav { background: rgba(28,28,30,.88); border-color: rgba(255,255,255,.08); }
+    .modal { align-items: flex-end; padding: 0; }
+    .modal-card { max-width: 440px; border-radius: 22px 22px 0 0; background: #1c1c1e; max-height: 92vh; max-height: 92dvh;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate3d(0, 60px, 0); }
+    @media (min-width: 600px) { .modal { align-items: center; padding: 16px; } .modal-card { border-radius: 22px; } }
+    .field input, .field select, .field textarea, .search-input, .filter-select { background: #2c2c2e; font-size: 16px; }
+    .preset-grid { max-height: 262px; overflow-y: auto; padding: 3px; }
+    .preset-mini-card { min-height: 76px; border: none; }
+    .preset-mini-card::before { display: none; }
+    .preset-mini-title, .preset-mini-sub { color: inherit; text-shadow: none; }
+    .form-error { color: #ff6961; font-size: 13px; font-weight: 600; min-height: 18px; }
+    .demo-note { color: var(--muted); font-size: 11px; line-height: 1.4; text-align: center; margin: 18px 12px 0; }
+    .swipe-row, .swipe-row * { touch-action: pan-y; }
+
+    .card-back-details, .modal-flip-back { color: #fff; }
+    .modal-flip-back .card-back-footer { color: #fff; }
+    .filter-select { padding-left: 6px; padding-right: 2px; font-size: 14px; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -2162,21 +2239,18 @@
 </head>
 <body>
   <div class="header">
-    <div class="brand-lockup">
-      <button type="button" class="more-dots-btn" id="moreDotsBtn" aria-label="Altre opzioni">•••</button>
-      <img id="appBrandIcon" class="brand-app-icon" alt="Icona Wallet" src="" />
-      <h1 id="mainTitle">Le tue carte</h1>
-    </div>
+    <h1 id="mainTitle">Wallet</h1>
     <div class="header-actions">
-      <button type="button" class="clear-link-btn" id="clearAllBtn" style="display:none;">Svuota</button>
+      <button type="button" class="done-btn" id="doneBtn">Fine</button>
       <button type="button" class="icon-plus-btn" id="openAddModalBtn" aria-label="Aggiungi">+</button>
+      <button type="button" class="more-dots-btn" id="moreDotsBtn" aria-label="Altre opzioni">•••</button>
     </div>
   </div>
 
   <div class="top-more-dropdown" id="topMoreDropdown">
     <button type="button" class="dropdown-action-btn" id="toggleMaskNumbersBtn">
-      <span>Maschera numeri carta</span>
-      <span class="toggle-badge" id="maskBadge">ATTIVA</span>
+      <span>Nascondi saldi e IBAN</span>
+      <span class="toggle-badge off" id="maskBadge">OFF</span>
     </button>
     <button type="button" class="dropdown-action-btn" id="toggleSoundBtn">
       <span>Suono conferma</span>
@@ -2186,6 +2260,7 @@
       <span>Vibrazione aptica</span>
       <span class="toggle-badge" id="hapticsBadge">ATTIVA</span>
     </button>
+    <button type="button" class="dropdown-action-btn" id="changePinBtn"><span>Cambia PIN demo</span></button>
     <div class="dropdown-sep"></div>
     <button type="button" class="dropdown-action-btn" id="copyBackupJsonBtn">
       <span>Copia backup JSON</span>
@@ -2201,32 +2276,12 @@
     <button type="button" class="dropdown-action-btn danger" id="clearHistoryOnlyBtn">
       <span>Azzera storico movimenti</span>
     </button>
+    <button type="button" class="dropdown-action-btn danger" id="clearAllBtn"><span>Svuota Wallet</span></button>
   </div>
 
   <section id="cardsView" class="view active">
-    <div class="wallet-overview-strip" id="walletOverviewStrip" style="display:none;">
-      <div class="wallet-overview-counts" id="walletOverviewCounts"></div>
-      <button type="button" class="overview-link-btn" id="overviewToExpensesBtn">Spese →</button>
-    </div>
-
-    <div class="cards-switcher-bar" id="cardsSwitcherBar">
-      <div class="switcher-top-row">
-        <button type="button" class="switcher-btn" id="prevCardBtn">← Prec</button>
-        <div class="switcher-info" id="cardCounterText">Carta 1 di 1</div>
-        <button type="button" class="switcher-btn" id="nextCardBtn">Succ →</button>
-      </div>
-      <div class="reorder-row">
-        <button type="button" class="switcher-btn accent-soft" id="toggleStackModeBtn">Impila: ON</button>
-        <button type="button" class="switcher-btn" id="moveCardUpBtn">↑ Su</button>
-        <button type="button" class="switcher-btn" id="moveCardDownBtn">↓ Giù</button>
-      </div>
-    </div>
-
-    <div class="gesture-hint" id="gestureHint" style="display:none;">
-      Tocca una carta per selezionarla/aprirla • ↻ Retro per IBAN/CVV/note • Tieni premuto 1s (Paga) o 2s (Info)
-    </div>
-
-    <div id="cardsStack" class="wallet-stack stacked-mode"></div>
+    <div id="cardsStack" class="wallet-stack"></div>
+    <div id="cardDetail"></div>
 
     <div id="flightsSection" style="display:none;">
       <div class="section-divider">Carte d'imbarco</div>
@@ -2237,6 +2292,7 @@
       <div class="section-divider">Altri pass</div>
       <div id="extrasList" class="extra-swipe-list"></div>
     </div>
+    <p class="demo-note">Registro personale dimostrativo: non è collegato a banche e non esegue pagamenti. Non affiliato ad Apple né agli istituti citati.</p>
   </section>
 
   <section id="expensesView" class="view">
@@ -2282,8 +2338,8 @@
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" id="navCardsBtn">Le tue carte</button>
-    <button type="button" class="nav-btn" id="navExpensesBtn">Le tue spese</button>
+    <button type="button" class="nav-btn active" id="navCardsBtn">Carte</button>
+    <button type="button" class="nav-btn" id="navExpensesBtn">Spese</button>
   </nav>
 
   <div class="modal" id="addWizardModal" aria-hidden="true">
@@ -2301,7 +2357,7 @@
         <div class="type-choice-grid">
           <button type="button" class="type-choice-btn selected" data-item-type="card">
             <span class="type-choice-title">Carta di pagamento</span>
-            <span class="type-choice-desc">Debito, credito o prepagata con saldo, numero, IBAN, scadenza e movimenti</span>
+            <span class="type-choice-desc">Debito, credito o prepagata con saldo, ultime 4 cifre, IBAN e movimenti</span>
           </button>
           <button type="button" class="type-choice-btn" data-item-type="flight">
             <span class="type-choice-title">Carta d'imbarco</span>
@@ -2321,12 +2377,12 @@
       <div class="wizard-pane" id="wizardStep2">
         <div id="step2CardStyleBox">
           <div class="field">
-            <label>Modelli di carte pronti</label>
+            <label>Banca e carta (grafica originale, non quella ufficiale)</label>
             <div class="preset-grid" id="cardTemplateGrid"></div>
           </div>
 
           <div class="field">
-            <label>Oppure carica immagine PNG / JPG / WebP (senza bordi e nitida)</label>
+            <label>Oppure usa una tua immagine di sfondo (senza numeri o CVV visibili)</label>
             <label class="file-upload-btn" for="cardImageFile">
               Carica immagine dal dispositivo
             </label>
@@ -2374,23 +2430,16 @@
           <div id="step3CardFields">
             <div class="field">
               <label for="bankName">Istituto bancario</label>
-              <select id="bankName">
-                <option value="Intesa Sanpaolo">Intesa Sanpaolo</option>
-                <option value="American Express">American Express</option>
-                <option value="Swiss Bankers">Swiss Bankers</option>
-                <option value="UniCredit">UniCredit</option>
-                <option value="Revolut">Revolut</option>
-                <option value="Fineco">Fineco</option>
-                <option value="N26">N26</option>
-                <option value="BBVA">BBVA</option>
-                <option value="HYPE">HYPE</option>
-                <option value="Altro istituto">Altro istituto</option>
-              </select>
+              <select id="bankName"></select>
             </div>
             <div class="field" id="customBankField" style="display:none;">
               <label for="customBankName">Nome istituto personalizzato</label>
               <input type="text" id="customBankName" placeholder="Es. Banca Mediolanum" maxlength="32" />
             </div>
+        <div class="field">
+          <label for="cardProduct">Nome carta</label>
+          <input type="text" id="cardProduct" maxlength="28" placeholder="Es. XME Card Plus" />
+        </div>
             <div class="field-row-2">
               <div class="field">
                 <label for="cardType">Tipo carta</label>
@@ -2403,10 +2452,10 @@
               <div class="field">
                 <label for="cardNetwork">Circuito</label>
                 <select id="cardNetwork">
-                  <option value="VISA">VISA</option>
-                  <option value="MASTERCARD">MASTERCARD</option>
-                  <option value="AMEX">AMEX</option>
-                  <option value="BANCOMAT">BANCOMAT</option>
+                  <option value="VISA">Visa</option>
+                  <option value="MASTERCARD">Mastercard</option>
+                  <option value="AMEX">American Express</option>
+                  <option value="BANCOMAT">Bancomat</option>
                 </select>
               </div>
             </div>
@@ -2422,8 +2471,8 @@
             </div>
             <div class="field-row-2">
               <div class="field">
-                <label for="cardNumber">Numero carta</label>
-                <input type="text" id="cardNumber" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="23" />
+                <label for="cardNumber">Ultime 4 cifre</label>
+                <input type="text" id="cardNumber" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off" />
               </div>
               <div class="field">
                 <label for="cardExpiry">Scadenza (MM/AA)</label>
@@ -2435,10 +2484,6 @@
                 <label for="cardHolder">Intestatario</label>
                 <input type="text" id="cardHolder" placeholder="Es. MARIO ROSSI" maxlength="28" />
               </div>
-              <div class="field">
-                <label for="cardCvv">CVV / Codice</label>
-                <input type="text" id="cardCvv" inputmode="numeric" placeholder="123" maxlength="4" />
-              </div>
             </div>
             <div class="field">
               <label for="cardIban">IBAN (opzionale • visibile sul retro)</label>
@@ -2446,7 +2491,7 @@
             </div>
             <div class="field">
               <label for="cardSecretNotes">Note / retro carta (opzionale)</label>
-              <textarea id="cardSecretNotes" placeholder="Es. Limite mensile, appunti..."></textarea>
+              <textarea id="cardSecretNotes" placeholder="Es. Limite mensile (non scrivere PIN o CVV)"></textarea>
             </div>
           </div>
 
@@ -2541,6 +2586,7 @@
               <input type="text" id="extraHolder" placeholder="MARIO ROSSI" />
             </div>
           </div>
+          <div class="form-error" id="wizardError" role="alert"></div>
 
           <div class="modal-actions">
             <button type="button" class="btn-cancel" id="wizardBack3">Indietro</button>
@@ -2558,8 +2604,8 @@
 
       <div class="choice-quick-grid">
         <button type="button" class="choice-tile-btn pay" id="choicePayBtn">
-          <span>Pagamento</span>
-          <small>Registra uscita − €</small>
+          <span>Spesa</span>
+          <small>Annota un'uscita − €</small>
         </button>
         <button type="button" class="choice-tile-btn topup" id="choiceTopupBtn">
           <span>Ricarica</span>
@@ -2569,7 +2615,7 @@
 
       <div class="choice-stack">
         <button type="button" class="choice-btn info" id="choiceInfoBtn">
-          <span>Informazioni e Flip 3D</span>
+          <span>Informazioni carta</span>
           <span>↻</span>
         </button>
         <button type="button" class="choice-btn warn" id="choiceLockBtn">
@@ -2584,6 +2630,8 @@
           <span>Modifica carta</span>
           <span>✎</span>
         </button>
+        <button type="button" class="choice-btn" id="choiceUpBtn"><span>Sposta più in alto</span><span>↑</span></button>
+        <button type="button" class="choice-btn" id="choiceDownBtn"><span>Sposta più in basso</span><span>↓</span></button>
         <button type="button" class="choice-btn danger" id="choiceDeleteCardBtn">
           <span>Elimina carta</span>
           <span>🗑</span>
@@ -2599,7 +2647,7 @@
     <div class="modal-card">
       <div class="modal-title" id="txModalTitle">Movimento</div>
       <div class="modal-sub" id="txModalSub">Carta</div>
-      <div class="auth-badge" id="txAuthBadge">Autenticazione simulata Wallet</div>
+      <div class="auth-badge" id="txAuthBadge">Simulazione • nessun denaro viene spostato</div>
 
       <div class="quick-amounts" id="quickAmountsRow">
         <button type="button" class="quick-amt-btn" data-quick="5">5 €</button>
@@ -2633,10 +2681,8 @@
         <div class="threshold-alert" id="thresholdAlert"></div>
 
         <div class="auth-passcode-box" id="authPasscodeBox">
-          <label for="txPasscodeInput" style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">
-            Codice di sicurezza / PIN (predefinito: 1234)
-          </label>
-          <input type="password" id="txPasscodeInput" inputmode="numeric" maxlength="8" placeholder="Inserisci PIN (1234)" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#1a1b20;color:var(--text);font-size:14px;" />
+          <label for="txPasscodeInput" style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">PIN demo (non usare il PIN della tua carta)</label>
+          <input type="password" id="txPasscodeInput" inputmode="numeric" maxlength="8" autocomplete="off" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#2c2c2e;color:var(--text);font-size:16px;" />
           <div class="auth-status-text" id="authStatusText">Pronto per l'autorizzazione</div>
         </div>
 
@@ -2648,13 +2694,14 @@
 
       <div class="receipt-card" id="txReceiptCard">
         <div class="receipt-head">
-          <span>✓ Operazione autorizzata</span>
+          <span>✓ Movimento annotato</span>
           <span id="receiptCode">#WLT-0000</span>
         </div>
         <div class="receipt-row"><span>Carta</span><strong id="receiptCard">—</strong></div>
         <div class="receipt-row"><span>Causale</span><strong id="receiptDesc">—</strong></div>
         <div class="receipt-row"><span>Importo</span><strong id="receiptAmount">—</strong></div>
         <div class="receipt-row"><span>Nuovo saldo</span><strong id="receiptBalance">—</strong></div>
+        <div class="demo-note">Simulazione: non è una ricevuta bancaria.</div>
         <div class="modal-actions" style="margin-top:10px;">
           <button type="button" class="btn-primary" id="receiptDoneBtn">Fatto</button>
         </div>
@@ -2692,7 +2739,7 @@
             <div class="card-back-body">
               <div class="card-back-sig-cvv">
                 <div class="signature-strip" id="modalBackHolder">INTESTATARIO</div>
-                <div class="cvv-badge-box" id="modalBackCvv">CVV •••</div>
+                
               </div>
               <div class="card-back-details">
                 <div class="card-back-iban" id="modalBackIban">IBAN: —</div>
@@ -2722,22 +2769,15 @@
       <form id="editCardForm">
         <div class="field">
           <label for="editBankName">Istituto bancario</label>
-          <select id="editBankName">
-            <option value="Intesa Sanpaolo">Intesa Sanpaolo</option>
-            <option value="American Express">American Express</option>
-            <option value="Swiss Bankers">Swiss Bankers</option>
-            <option value="UniCredit">UniCredit</option>
-            <option value="Revolut">Revolut</option>
-            <option value="Fineco">Fineco</option>
-            <option value="N26">N26</option>
-            <option value="BBVA">BBVA</option>
-            <option value="HYPE">HYPE</option>
-            <option value="Altro istituto">Altro istituto</option>
-          </select>
+          <select id="editBankName"></select>
         </div>
         <div class="field" id="editCustomBankField" style="display:none;">
           <label for="editCustomBankName">Nome istituto personalizzato</label>
           <input type="text" id="editCustomBankName" maxlength="32" />
+        </div>
+        <div class="field">
+          <label for="editCardProduct">Nome carta</label>
+          <input type="text" id="editCardProduct" maxlength="28" placeholder="Es. XME Card Plus" />
         </div>
         <div class="field-row-2">
           <div class="field">
@@ -2751,11 +2791,11 @@
           <div class="field">
             <label for="editCardNetwork">Circuito</label>
             <select id="editCardNetwork">
-              <option value="VISA">VISA</option>
-              <option value="MASTERCARD">MASTERCARD</option>
-              <option value="AMEX">AMEX</option>
-              <option value="BANCOMAT">BANCOMAT</option>
-            </select>
+                  <option value="VISA">Visa</option>
+                  <option value="MASTERCARD">Mastercard</option>
+                  <option value="AMEX">American Express</option>
+                  <option value="BANCOMAT">Bancomat</option>
+                </select>
           </div>
         </div>
         <div class="field-row-2">
@@ -2770,8 +2810,8 @@
         </div>
         <div class="field-row-2">
           <div class="field">
-            <label for="editCardNumber">Numero carta</label>
-            <input type="text" id="editCardNumber" inputmode="numeric" maxlength="23" />
+            <label for="editCardNumber">Ultime 4 cifre</label>
+            <input type="text" id="editCardNumber" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off" />
           </div>
           <div class="field">
             <label for="editCardExpiry">Scadenza (MM/AA)</label>
@@ -2782,10 +2822,6 @@
           <div class="field">
             <label for="editCardHolder">Intestatario</label>
             <input type="text" id="editCardHolder" maxlength="28" />
-          </div>
-          <div class="field">
-            <label for="editCardCvv">CVV / Codice</label>
-            <input type="text" id="editCardCvv" inputmode="numeric" maxlength="4" />
           </div>
         </div>
         <div class="field">
@@ -2816,6 +2852,7 @@
           <label for="editCardSecretNotes">Note / retro carta</label>
           <textarea id="editCardSecretNotes"></textarea>
         </div>
+        <div class="form-error" id="editError" role="alert"></div>
         <div class="modal-actions">
           <button type="button" class="btn-cancel" id="cancelEditCardBtn">Annulla</button>
           <button type="submit" class="btn-primary">Salva modifiche</button>
@@ -2830,6 +2867,7 @@
       <div class="modal-sub" id="passModalSub">Codice QR e informazioni</div>
       <div class="qr-large-wrap">
         <div id="passModalQrContainer"></div>
+        <div class="qr-caption">Codice dimostrativo, non valido per l'imbarco o l'accesso</div>
         <div class="qr-caption" id="passModalQrCaption"></div>
       </div>
       <div class="info-box" id="passModalInfoRows"></div>
@@ -2952,15 +2990,10 @@
   <script>
     const STORAGE_KEY = "apple_wallet_sim_v8";
     const KNOWN_BANKS = [
-      "Intesa Sanpaolo",
-      "American Express",
-      "Swiss Bankers",
-      "UniCredit",
-      "Revolut",
-      "Fineco",
-      "N26",
-      "BBVA",
-      "HYPE"
+      "Intesa Sanpaolo", "UniCredit", "Banco BPM", "BPER Banca", "Monte dei Paschi di Siena",
+      "BNL BNP Paribas", "Crédit Agricole", "Poste Italiane", "FinecoBank", "Banca Mediolanum",
+      "Banca Sella", "Credem", "ING", "isybank", "American Express", "Nexi", "Revolut", "N26",
+      "BBVA", "HYPE", "Trade Republic", "Wise", "Swiss Bankers"
     ];
 
     const PRESET_THEMES = [
@@ -2972,288 +3005,63 @@
       { id: "violet", name: "Viola Notte", bg: "linear-gradient(135deg, #7b42f6 0%, #2d1463 100%)", textColor: "#ffffff" }
     ];
 
-    function buildCardArtworkDataUrl(variant) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 960;
-      canvas.height = 606;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return "";
-
-      if (variant === "intesa_xme") {
-        const grad = ctx.createLinearGradient(0, 0, 960, 606);
-        grad.addColorStop(0, "#0b2e5e");
-        grad.addColorStop(0.55, "#0d5ea8");
-        grad.addColorStop(1, "#083c73");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 960, 606);
-
-        ctx.save();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-        ctx.lineWidth = 3;
-        for (let i = -24; i <= 36; i++) {
-          ctx.beginPath();
-          ctx.moveTo(i * 34, 0);
-          ctx.bezierCurveTo(i * 34 + 140, 220, i * 34 - 90, 420, i * 34 + 120, 606);
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "700 34px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("INTESA SANPAOLO", 54, 88);
-
-        ctx.font = "600 22px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,0.88)";
-        ctx.fillText("XME Debit Card", 740, 84);
-
-        ctx.font = "800 28px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText("VISA", 815, 548);
-        return canvas.toDataURL("image/jpeg", 0.92);
-      }
-
-      if (variant === "amex_gold") {
-        const grad = ctx.createLinearGradient(0, 0, 960, 606);
-        grad.addColorStop(0, "#ebd18c");
-        grad.addColorStop(0.45, "#cfa449");
-        grad.addColorStop(0.85, "#e6c678");
-        grad.addColorStop(1, "#9e7726");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 960, 606);
-
-        ctx.save();
-        ctx.strokeStyle = "rgba(56, 38, 8, 0.14)";
-        ctx.lineWidth = 1.5;
-        for (let y = 24; y < 590; y += 16) {
-          ctx.beginPath();
-          ctx.moveTo(20, y);
-          ctx.lineTo(940, y);
-          ctx.stroke();
-        }
-        ctx.strokeStyle = "rgba(42, 28, 5, 0.42)";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(24, 24, 912, 558);
-
-        ctx.fillStyle = "rgba(38, 25, 4, 0.85)";
-        ctx.font = "800 32px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("AMERICAN EXPRESS", 480, 108);
-
-        ctx.beginPath();
-        ctx.arc(480, 312, 92, 0, Math.PI * 2);
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        ctx.font = "700 22px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("CENTURION", 480, 320);
-
-        ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("MEMBER SINCE", 710, 468);
-        ctx.restore();
-        return canvas.toDataURL("image/jpeg", 0.92);
-      }
-
-      const isRed = variant === "swiss_life";
-      ctx.fillStyle = isRed ? "#d91625" : "#d8d9de";
-      ctx.fillRect(0, 0, 960, 606);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(0, 470);
-      ctx.lineTo(190, 360);
-      ctx.lineTo(390, 430);
-      ctx.lineTo(620, 280);
-      ctx.lineTo(775, 130);
-      ctx.lineTo(960, 320);
-      ctx.lineTo(960, 606);
-      ctx.lineTo(0, 606);
-      ctx.closePath();
-      ctx.fillStyle = isRed ? "rgba(110, 6, 14, 0.35)" : "rgba(120, 126, 138, 0.25)";
-      ctx.fill();
-
-      ctx.strokeStyle = isRed ? "rgba(255, 255, 255, 0.26)" : "rgba(65, 70, 80, 0.28)";
-      ctx.lineWidth = 2;
-      const pts = [
-        [80, 520], [230, 420], [410, 460], [590, 340], [775, 130], [900, 390], [680, 540], [340, 560]
-      ];
-      for (let i = 0; i < pts.length; i++) {
-        for (let j = i + 1; j < pts.length; j++) {
-          if (i + 1 === j || (i === 1 && j === 4) || (i === 3 && j === 4)) {
-            ctx.beginPath();
-            ctx.moveTo(pts[i][0], pts[i][1]);
-            ctx.lineTo(pts[j][0], pts[j][1]);
-            ctx.stroke();
-          }
-        }
-      }
-
-      ctx.fillStyle = isRed ? "#ffffff" : "#141519";
-      ctx.font = "800 32px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("SWISS BANKERS", 56, 86);
-
-      ctx.font = "700 24px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(isRed ? "Life" : "Value", 845, 84);
-
-      ctx.beginPath();
-      ctx.arc(795, 515, 34, 0, Math.PI * 2);
-      ctx.fillStyle = "#eb001b";
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(842, 515, 34, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(247, 158, 27, 0.88)";
-      ctx.fill();
-      ctx.restore();
-      return canvas.toDataURL("image/jpeg", 0.92);
-    }
-
+    // [id, banca, nome carta, tipo, circuito, colore 1, colore 2, testo]
     const CARD_TEMPLATES = [
-      {
-        id: "tpl_intesa_xme",
-        title: "Intesa Sanpaolo XME",
-        subtitle: "Debito • Blu",
-        bank: "Intesa Sanpaolo",
-        type: "Debito",
-        network: "VISA",
-        themeId: "ocean",
-        textColor: "#ffffff",
-        imageData: null
-      },
-      {
-        id: "tpl_amex_gold",
-        title: "American Express Gold",
-        subtitle: "Credito • Oro",
-        bank: "American Express",
-        type: "Credito",
-        network: "AMEX",
-        themeId: "gold",
-        textColor: "#fff8e6",
-        imageData: null
-      },
-      {
-        id: "tpl_swiss_life",
-        title: "Swiss Bankers Life",
-        subtitle: "Prepagata • Rosso",
-        bank: "Swiss Bankers",
-        type: "Prepagata",
-        network: "MASTERCARD",
-        themeId: "crimson",
-        textColor: "#ffffff",
-        imageData: null
-      },
-      {
-        id: "tpl_swiss_value",
-        title: "Swiss Bankers Value",
-        subtitle: "Prepagata • Grigio",
-        bank: "Swiss Bankers",
-        type: "Prepagata",
-        network: "MASTERCARD",
-        themeId: "obsidian",
-        textColor: "#ffffff",
-        imageData: null
-      }
-    ];
-
-    function hydrateCardTemplates() {
-      const map = {
-        tpl_intesa_xme: "intesa_xme",
-        tpl_amex_gold: "amex_gold",
-        tpl_swiss_life: "swiss_life",
-        tpl_swiss_value: "swiss_value"
-      };
-      CARD_TEMPLATES.forEach((tpl) => {
-        if (!tpl.imageData && map[tpl.id]) {
-          tpl.imageData = buildCardArtworkDataUrl(map[tpl.id]);
-        }
-      });
-    }
+      ["intesa_xme", "Intesa Sanpaolo", "XME Card Plus", "Debito", "MASTERCARD", "#1d6b3f", "#0b3320"],
+      ["intesa_classic", "Intesa Sanpaolo", "Classic Card", "Credito", "MASTERCARD", "#2f4858", "#14232d"],
+      ["unicredit", "UniCredit", "My One", "Debito", "VISA", "#c4262e", "#5e0f14"],
+      ["bpm", "Banco BPM", "Carta di debito", "Debito", "BANCOMAT", "#0f6e5c", "#06352c"],
+      ["bper", "BPER Banca", "Carta di debito", "Debito", "MASTERCARD", "#00695f", "#012f2b"],
+      ["mps", "Monte dei Paschi di Siena", "Carta di debito", "Debito", "MASTERCARD", "#7a1f3d", "#360c1a"],
+      ["bnl", "BNL BNP Paribas", "Carta di debito", "Debito", "VISA", "#138a5b", "#07452d"],
+      ["ca", "Crédit Agricole", "Carta di debito", "Debito", "MASTERCARD", "#007d7a", "#00383d"],
+      ["postepay", "Poste Italiane", "Postepay Evolution", "Prepagata", "MASTERCARD", "#f4d03f", "#d9a514", "#10244a"],
+      ["fineco", "FinecoBank", "Fineco Card Debit", "Debito", "VISA", "#14315c", "#08162b"],
+      ["mediolanum", "Banca Mediolanum", "Mediolanum Card", "Debito", "MASTERCARD", "#1f4e9a", "#0c2049"],
+      ["sella", "Banca Sella", "Carta di debito", "Debito", "VISA", "#3b3f8f", "#171942"],
+      ["credem", "Credem", "Carta di debito", "Debito", "MASTERCARD", "#1e7a46", "#0b3a20"],
+      ["ing", "ING", "Carta di debito", "Debito", "MASTERCARD", "#f2711c", "#b7470a"],
+      ["isy", "isybank", "isyCard", "Debito", "MASTERCARD", "#7048e8", "#2b1a73"],
+      ["amex_green", "American Express", "Carta Verde", "Credito", "AMEX", "#3f7f68", "#1a3b30"],
+      ["amex_gold", "American Express", "Carta Oro", "Credito", "AMEX", "#d6b25e", "#8c6a24", "#2a1d03"],
+      ["amex_plat", "American Express", "Carta Platino", "Credito", "AMEX", "#d9dce1", "#8d939d", "#15171b"],
+      ["nexi", "Nexi", "Nexi Classic", "Credito", "VISA", "#2b3a8c", "#10163d"],
+      ["revolut", "Revolut", "Standard", "Debito", "VISA", "#5b6cff", "#b14fd8"],
+      ["revolut_metal", "Revolut", "Metal", "Debito", "VISA", "#4a4d55", "#121316"],
+      ["n26", "N26", "Standard", "Debito", "MASTERCARD", "#48ac98", "#1d5f54"],
+      ["bbva", "BBVA", "Carta di debito", "Debito", "VISA", "#0a4a9e", "#031b45"],
+      ["hype", "HYPE", "Hype Card", "Prepagata", "MASTERCARD", "#13b5c8", "#0a5d75"],
+      ["tr", "Trade Republic", "Card", "Debito", "VISA", "#26272b", "#050506"],
+      ["wise", "Wise", "Wise Card", "Debito", "VISA", "#9fe870", "#6cc443", "#10300a"],
+      ["swiss_life", "Swiss Bankers", "Life", "Prepagata", "MASTERCARD", "#d92b2b", "#5c0c14"],
+      ["swiss_value", "Swiss Bankers", "Value", "Prepagata", "MASTERCARD", "#7b808b", "#31343b"]
+    ].map(([id, bank, product, type, network, c1, c2, textColor]) => ({
+      id: "tpl_" + id, bank, product, type, network,
+      bg: `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`,
+      textColor: textColor || "#ffffff"
+    }));
 
     function buildWalletAppIconDataUrl() {
       const canvas = document.createElement("canvas");
-      canvas.width = 512;
-      canvas.height = 512;
+      canvas.width = canvas.height = 512;
       const ctx = canvas.getContext("2d");
       if (!ctx) return "";
-
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, 512);
-      bgGrad.addColorStop(0, "#24262b");
-      bgGrad.addColorStop(1, "#0d0e11");
-      ctx.fillStyle = bgGrad;
+      ctx.fillStyle = "#101114";
       ctx.fillRect(0, 0, 512, 512);
-
-      function roundRectPath(x, y, w, h, r) {
-        const radius = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.arcTo(x + w, y, x + w, y + h, radius);
-        ctx.arcTo(x + w, y + h, x, y + h, radius);
-        ctx.arcTo(x, y + h, x, y, radius);
-        ctx.arcTo(x, y, x + w, y, radius);
-        ctx.closePath();
-      }
-
-      const cardsSpec = [
-        { y: 122, h: 128, c1: "#58a6ff", c2: "#1c6ee8" },
-        { y: 174, h: 128, c1: "#ffd447", c2: "#e89c14" },
-        { y: 226, h: 132, c1: "#ff7a66", c2: "#df3f2e" }
-      ];
-
-      cardsSpec.forEach((c) => {
-        ctx.save();
-        ctx.shadowColor = "rgba(0, 0, 0, 0.42)";
-        ctx.shadowBlur = 14;
-        ctx.shadowOffsetY = 6;
-        roundRectPath(96, c.y, 320, c.h, 24);
-        const cg = ctx.createLinearGradient(96, c.y, 416, c.y + c.h);
-        cg.addColorStop(0, c.c1);
-        cg.addColorStop(1, c.c2);
-        ctx.fillStyle = cg;
-        ctx.fill();
-        ctx.restore();
-      });
-
-      ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.48)";
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetY = 8;
-
-      ctx.beginPath();
-      ctx.moveTo(84, 242);
-      ctx.quadraticCurveTo(84, 214, 112, 214);
-      ctx.lineTo(188, 214);
-      ctx.quadraticCurveTo(212, 214, 224, 236);
-      ctx.quadraticCurveTo(256, 286, 288, 236);
-      ctx.quadraticCurveTo(300, 214, 324, 214);
-      ctx.lineTo(400, 214);
-      ctx.quadraticCurveTo(428, 214, 428, 242);
-      ctx.lineTo(428, 376);
-      ctx.quadraticCurveTo(428, 404, 400, 404);
-      ctx.lineTo(112, 404);
-      ctx.quadraticCurveTo(84, 404, 84, 376);
-      ctx.closePath();
-
-      const pouchGrad = ctx.createLinearGradient(84, 214, 428, 404);
-      pouchGrad.addColorStop(0, "rgba(255, 255, 255, 0.90)");
-      pouchGrad.addColorStop(0.55, "rgba(232, 234, 238, 0.80)");
-      pouchGrad.addColorStop(1, "rgba(205, 208, 214, 0.86)");
-      ctx.fillStyle = pouchGrad;
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-      ctx.stroke();
-      ctx.restore();
-
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 260px -apple-system, Helvetica, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("W", 256, 270);
       return canvas.toDataURL("image/png");
     }
 
     function applyWalletBrandIconEverywhere() {
       const iconUrl = buildWalletAppIconDataUrl();
       if (!iconUrl) return;
-      const imgEl = document.getElementById("appBrandIcon");
       const favEl = document.getElementById("appFaviconLink");
       const appleTouchEl = document.getElementById("appAppleTouchIconLink");
       const manifestEl = document.getElementById("appManifestLink");
-      if (imgEl) imgEl.src = iconUrl;
       if (favEl) favEl.href = iconUrl;
       if (appleTouchEl) appleTouchEl.href = iconUrl;
       if (manifestEl) {
@@ -3277,7 +3085,7 @@
     }
 
     const DEFAULT_PREFS = {
-      maskNumbers: true,
+      hideSensitive: false,
       soundEnabled: true,
       hapticsEnabled: true,
       passcode: "1234"
@@ -3293,27 +3101,50 @@
       };
     }
 
+    // Pulisce dati salvati o importati: mai CVV, solo ultime 4 cifre, immagini solo locali.
+    function normalizeState(parsed) {
+      const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+      const safeId = (id, p) => (/^[\w-]+$/.test(String(id || "")) ? String(id) : p + Math.random().toString(36).slice(2, 10));
+      const safeImg = (s) => (typeof s === "string" && /^data:image\/[\w+.-]+;base64,[A-Za-z0-9+/=]+$/.test(s) ? s : null);
+      const cards = list(parsed.cards).map((c) => {
+        const card = { ...c, id: safeId(c.id, "card_"), balance: Number(c.balance) || 0, status: c.status || "active" };
+        card.cardNumber = String(c.cardNumber || "").replace(/\D+/g, "").slice(-4);
+        delete card.cvv;
+        // i vecchi modelli disegnati vengono sostituiti dalle nuove grafiche
+        const legacy = { tpl_intesa_xme: 1, tpl_amex_gold: 1, tpl_swiss_life: 1, tpl_swiss_value: 1 };
+        if (legacy[c.templateId] && !c.product) {
+          card.product = CARD_TEMPLATES.find((t) => t.id === c.templateId).product;
+          card.imageData = null;
+        }
+        card.imageData = safeImg(card.imageData);
+        if (card.textColor && !/^#[0-9a-f]{3,8}$/i.test(card.textColor)) card.textColor = "#ffffff";
+        return card;
+      });
+      const prefs = { ...DEFAULT_PREFS, ...(parsed.prefs || {}) };
+      delete prefs.maskNumbers;
+      return {
+        cards,
+        flights: list(parsed.flights).map((f) => ({ ...f, id: safeId(f.id, "flt_"), imageData: safeImg(f.imageData) })),
+        extras: list(parsed.extras).map((e) => ({ ...e, id: safeId(e.id, "ext_"), imageData: safeImg(e.imageData) })),
+        transactions: list(parsed.transactions).map((t) => ({ ...t, id: safeId(t.id, "tx_") })),
+        prefs
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createEmptyState();
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== "object") return createEmptyState();
-        return {
-          cards: Array.isArray(parsed.cards) ? parsed.cards : [],
-          flights: Array.isArray(parsed.flights) ? parsed.flights : [],
-          extras: Array.isArray(parsed.extras) ? parsed.extras : [],
-          transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-          prefs: { ...DEFAULT_PREFS, ...(parsed.prefs || {}) }
-        };
+        return normalizeState(parsed);
       } catch (_) {
         return createEmptyState();
       }
     }
 
     let state = loadState();
-    let activeCardIndex = 0;
-    let isStackedMode = true;
+    let selectedCardId = null;
     let activeTab = "cards";
     let flippedCardIds = new Set();
     let lastDeletedRecord = null;
@@ -3343,7 +3174,9 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
+      } catch (_) {
+        alert("Impossibile salvare: spazio del browser esaurito o bloccato. Prova con immagini più piccole.");
+      }
     }
 
     function playConfirmSound(type = "ok") {
@@ -3409,8 +3242,7 @@
     }
 
     function formatCardNumberInput(raw) {
-      const digits = String(raw || "").replace(/\D+/g, "").slice(0, 19);
-      return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+      return String(raw || "").replace(/\D+/g, "").slice(0, 4);
     }
 
     function formatExpiryInput(raw) {
@@ -3425,13 +3257,17 @@
       return clean.replace(/(.{4})/g, "$1 ").trim();
     }
 
-    function formatCardNumberDisplay(num, masked) {
-      const clean = String(num || "").replace(/\s+/g, "");
-      if (!clean) return "•••• •••• •••• ••••";
-      const grouped = clean.replace(/(\d{4})(?=\d)/g, "$1 ");
-      if (!masked) return grouped;
-      const last4 = clean.slice(-4) || "••••";
-      return "•••• •••• •••• " + last4;
+    function formatCardNumberDisplay(num) {
+      return "•••• " + (String(num || "").slice(-4) || "••••");
+    }
+
+    function money(val) {
+      return state.prefs.hideSensitive ? "•••• €" : formatEur(val);
+    }
+
+    function ibanText(iban) {
+      const full = formatIbanDisplay(iban);
+      return state.prefs.hideSensitive && iban ? "•••• " + full.replace(/\s/g, "").slice(-4) : full;
     }
 
     function escapeHtml(str) {
@@ -3529,27 +3365,13 @@
     }
 
     function applyCardSurfaceStyle(el, card) {
+      const tpl = CARD_TEMPLATES.find((t) => t.id === card.templateId);
       const theme = getThemeById(card.themeId);
-      if (card.imageData) {
-        el.style.backgroundImage = `url("${card.imageData}")`;
-        el.style.backgroundColor = "#14151a";
-        el.style.color = card.textColor || "#ffffff";
-      } else {
-        el.style.backgroundImage = "none";
-        el.style.background = theme.bg;
-        el.style.color = card.textColor || theme.textColor || "#ffffff";
-      }
-    }
-
-    function toggleCardFlip(cardId) {
-      if (!cardId) return;
-      if (flippedCardIds.has(cardId)) {
-        flippedCardIds.delete(cardId);
-      } else {
-        flippedCardIds.add(cardId);
-      }
-      triggerHaptic("light");
-      renderCardsStack();
+      el.classList.toggle("has-image", Boolean(card.imageData));
+      el.style.background = card.imageData
+        ? `#14151a url("${card.imageData}") center / cover`
+        : (tpl ? tpl.bg : theme.bg);
+      el.style.color = card.imageData ? "#ffffff" : (tpl ? tpl.textColor : theme.textColor);
     }
 
     function syncMenuBadges() {
@@ -3557,8 +3379,8 @@
       const soundBadge = document.getElementById("soundBadge");
       const hapticsBadge = document.getElementById("hapticsBadge");
       if (maskBadge) {
-        maskBadge.textContent = state.prefs.maskNumbers ? "ATTIVA" : "OFF";
-        maskBadge.classList.toggle("off", !state.prefs.maskNumbers);
+        maskBadge.textContent = state.prefs.hideSensitive ? "ATTIVA" : "OFF";
+        maskBadge.classList.toggle("off", !state.prefs.hideSensitive);
       }
       if (soundBadge) {
         soundBadge.textContent = state.prefs.soundEnabled ? "ATTIVO" : "OFF";
@@ -3567,49 +3389,6 @@
       if (hapticsBadge) {
         hapticsBadge.textContent = state.prefs.hapticsEnabled ? "ATTIVA" : "OFF";
         hapticsBadge.classList.toggle("off", !state.prefs.hapticsEnabled);
-      }
-    }
-
-    function renderOverviewAndSwitcher() {
-      const totalCards = state.cards.length;
-      const totalFlights = state.flights.length;
-      const totalExtras = state.extras.length;
-      const totalItems = totalCards + totalFlights + totalExtras;
-
-      const overviewStrip = document.getElementById("walletOverviewStrip");
-      const overviewCounts = document.getElementById("walletOverviewCounts");
-      const clearAllBtn = document.getElementById("clearAllBtn");
-      const gestureHint = document.getElementById("gestureHint");
-      const switcherBar = document.getElementById("cardsSwitcherBar");
-
-      if (totalItems === 0) {
-        overviewStrip.style.display = "none";
-        clearAllBtn.style.display = "none";
-        gestureHint.style.display = "none";
-        switcherBar.classList.remove("visible");
-        return;
-      }
-
-      overviewStrip.style.display = "flex";
-      clearAllBtn.style.display = "inline-block";
-      gestureHint.style.display = "block";
-
-      const parts = [];
-      if (totalCards > 0) parts.push(`${totalCards} ${totalCards === 1 ? "carta" : "carte"}`);
-      if (totalFlights > 0) parts.push(`${totalFlights} ${totalFlights === 1 ? "volo" : "voli"}`);
-      if (totalExtras > 0) parts.push(`${totalExtras} ${totalExtras === 1 ? "pass" : "pass"}`);
-      overviewCounts.innerHTML = `<span class="overview-pill">${escapeHtml(parts.join(" • "))}</span>`;
-
-      if (totalCards > 1) {
-        switcherBar.classList.add("visible");
-        if (activeCardIndex < 0) activeCardIndex = 0;
-        if (activeCardIndex >= totalCards) activeCardIndex = totalCards - 1;
-        document.getElementById("cardCounterText").textContent = `Carta ${activeCardIndex + 1} di ${totalCards}`;
-        const stackBtn = document.getElementById("toggleStackModeBtn");
-        stackBtn.textContent = isStackedMode ? "Impila: ON" : "Impila: OFF";
-      } else {
-        switcherBar.classList.remove("visible");
-        activeCardIndex = 0;
       }
     }
 
@@ -3792,164 +3571,202 @@
       surface.addEventListener("pointercancel", () => finishPointer(true));
     }
 
+    function txItemHtml(tx) {
+      const isPay = tx.type === "pay";
+      const dateStr = tx.date
+        ? new Date(tx.date).toLocaleString("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+        : "";
+      return `
+        <div class="tx-item">
+          <div>
+            <div class="tx-desc">${escapeHtml(tx.desc || "Movimento")}</div>
+            <div class="tx-meta">${escapeHtml(tx.cardLabel || "Carta")}${dateStr ? ` • ${escapeHtml(dateStr)}` : ""}
+              <span class="tx-cat-pill">${escapeHtml(tx.category || "Generale")}</span></div>
+          </div>
+          <div class="tx-right">
+            <span class="${isPay ? "tx-amount-minus" : "tx-amount-plus"}">${isPay ? "-" : "+"}${money(tx.amount)}</span>
+            <button type="button" class="del-tx-btn" data-del-tx-id="${escapeHtml(tx.id)}" aria-label="Elimina movimento">✕</button>
+          </div>
+        </div>`;
+    }
+
+    function buildCardElement(card) {
+      const hasThreshold = typeof card.lowThreshold === "number" && card.lowThreshold > 0;
+      const balanceClass = card.balance < 0 ? "negative" : (hasThreshold && card.balance <= card.lowThreshold ? "low-threshold" : "");
+      const status = card.status === "locked" ? '<span class="status-pill locked">Bloccata</span>'
+        : (card.status === "lost" ? '<span class="status-pill lost">Smarrita</span>' : "");
+      const dim = card.status !== "active" ? `status-${card.status}` : "";
+      const net = { VISA: "VISA", MASTERCARD: "mastercard", AMEX: "AMEX", BANCOMAT: "BANCOMAT" }[card.network] || "";
+      const el = document.createElement("div");
+      el.className = "wcard" + (flippedCardIds.has(card.id) && selectedCardId === card.id ? " flipped" : "");
+      el.dataset.cardId = card.id;
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `${card.bank} ${card.product || card.type}`);
+      el.innerHTML = `
+        <div class="wcard-inner">
+          <div class="card-face card-front ${dim}">
+            <div class="card-top">
+              <div><span class="bank-name">${escapeHtml(card.bank)}</span><span class="product-name">${escapeHtml(card.product || card.type)}</span></div>
+              <div class="top-balance ${balanceClass}">${money(card.balance)}${status}</div>
+            </div>
+            <div class="emv-chip" aria-hidden="true"></div>
+            <div class="card-bottom">
+              <div class="card-bottom-left">
+                <span class="card-holder-line">${escapeHtml(card.holder || "")}</span>
+                <span>${escapeHtml(formatCardNumberDisplay(card.cardNumber))}</span>
+              </div>
+              <span class="net-label">${net}</span>
+            </div>
+          </div>
+          <div class="card-face card-back ${dim}">
+            <div class="magnetic-stripe"></div>
+            <div class="card-back-body">
+              <div class="signature-strip">${escapeHtml(card.holder || "")}</div>
+              <div class="card-back-details">
+                <div class="card-back-iban">${card.iban ? "IBAN: " + escapeHtml(ibanText(card.iban)) : "IBAN non impostato"}</div>
+                <div class="card-back-notes">${escapeHtml(card.secretNotes || "Nessuna nota")}</div>
+              </div>
+              <div class="card-back-footer"><span>${escapeHtml(card.type)} • Scad. ${escapeHtml(card.expiry || "--/--")}</span><span>Tocca per girare</span></div>
+            </div>
+          </div>
+        </div>`;
+      el.querySelectorAll(".card-face").forEach((face) => applyCardSurfaceStyle(face, card));
+      attachCardGestures(el, card.id);
+      return el;
+    }
+
+    // Tocco: apre la carta (o la gira). Pressione lunga / tasto destro: opzioni.
+    function attachCardGestures(el, cardId) {
+      let timer = null;
+      let start = null;
+      let longPressed = false;
+      const cancel = () => clearTimeout(timer);
+      el.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        longPressed = false;
+        start = { x: e.clientX, y: e.clientY };
+        cancel();
+        timer = setTimeout(() => {
+          longPressed = true;
+          triggerHaptic("light");
+          openChoiceModal(cardId);
+        }, 550);
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) cancel();
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach((n) => el.addEventListener(n, cancel));
+      el.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        cancel();
+        longPressed = true;
+        openChoiceModal(cardId);
+      });
+      el.addEventListener("click", () => {
+        if (longPressed) { longPressed = false; return; }
+        activateCard(el, cardId);
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        activateCard(el, cardId);
+      });
+    }
+
+    function activateCard(el, cardId) {
+      triggerHaptic("light");
+      if (selectedCardId === cardId) {
+        el.classList.toggle("flipped");
+        if (el.classList.contains("flipped")) flippedCardIds.add(cardId);
+        else flippedCardIds.delete(cardId);
+        return;
+      }
+      selectCard(cardId, el.getBoundingClientRect().top);
+    }
+
+    function selectCard(cardId, fromTop) {
+      selectedCardId = cardId;
+      flippedCardIds.clear();
+      renderCardsStack();
+      window.scrollTo(0, 0);
+      const el = document.querySelector(".wcard");
+      if (el && fromTop !== undefined && el.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const delta = fromTop - el.getBoundingClientRect().top;
+        el.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+      }
+    }
+
     function renderCardsStack() {
       const stackEl = document.getElementById("cardsStack");
-      const totalCards = state.cards.length;
-      const totalFlights = state.flights.length;
-      const totalExtras = state.extras.length;
+      const detailEl = document.getElementById("cardDetail");
+      const selected = state.cards.find((c) => c.id === selectedCardId);
+      if (!selected) selectedCardId = null;
+      const inDetail = Boolean(selected);
 
-      stackEl.classList.toggle("stacked-mode", isStackedMode && totalCards > 1);
       stackEl.innerHTML = "";
+      detailEl.innerHTML = "";
+      stackEl.classList.toggle("detail", inDetail);
+      document.getElementById("doneBtn").style.display = inDetail && activeTab === "cards" ? "block" : "none";
+      document.getElementById("flightsSection").style.display = !inDetail && state.flights.length ? "block" : "none";
+      document.getElementById("extrasSection").style.display = !inDetail && state.extras.length ? "block" : "none";
 
-      if (totalCards === 0 && totalFlights === 0 && totalExtras === 0) {
+      if (!state.cards.length && !state.flights.length && !state.extras.length) {
         stackEl.innerHTML = `
-          <div class="empty-state">
-            Nessuna carta o pass in Wallet.<br />
-            Tocca <strong>+</strong> in alto a destra per aggiungere una carta, un volo o un pass.
-          </div>
-        `;
+          <div class="empty-state">Il tuo Wallet è vuoto.
+            <button type="button" class="btn-primary" id="emptyAddBtn">Aggiungi una carta o un pass</button>
+            <button type="button" class="btn-secondary-outline" id="emptyDemoBtn">Prova con carte di esempio</button>
+          </div>`;
+        document.getElementById("emptyAddBtn").onclick = openAddWizard;
+        document.getElementById("emptyDemoBtn").onclick = loadDemoCards;
         return;
       }
 
-      state.cards.forEach((card, idx) => {
-        const isFlipped = flippedCardIds.has(card.id);
-        const row = document.createElement("div");
-        row.className = "swipe-row";
-        const isActiveInStack = isStackedMode && totalCards > 1 && idx === activeCardIndex;
-        if (isActiveInStack) {
-          row.classList.add("is-active-card");
-          row.style.zIndex = String(totalCards + 5);
-        } else {
-          row.style.zIndex = String(idx + 1);
-        }
-        if (isFlipped) {
-          row.classList.add("is-flipped");
-        }
+      if (!inDetail) {
+        state.cards.forEach((card) => stackEl.appendChild(buildCardElement(card)));
+        return;
+      }
 
-        const isLocked = card.status === "locked";
-        const isLost = card.status === "lost";
-        const hasThreshold = typeof card.lowThreshold === "number" && card.lowThreshold > 0;
-        const isLow = !isLocked && !isLost && hasThreshold && Number(card.balance) <= card.lowThreshold;
-
-        const balanceClass = Number(card.balance) < 0
-          ? "negative"
-          : (isLow ? "low-threshold" : "");
-
-        const statusBadges = [];
-        if (isLocked) statusBadges.push(`<span class="status-pill locked">Bloccata</span>`);
-        if (isLost) statusBadges.push(`<span class="status-pill lost">Smarrita</span>`);
-
-        const formattedNum = formatCardNumberDisplay(card.cardNumber, state.prefs.maskNumbers);
-        const expiryStr = card.expiry ? `SCAD ${escapeHtml(card.expiry)}` : "";
-        const holderStr = card.holder ? escapeHtml(card.holder) : "";
-        const showEmvChip = !card.imageData;
-        const cvvLabel = card.cvv ? `CVV ${escapeHtml(card.cvv)}` : "CVV •••";
-        const ibanLabel = `IBAN: ${escapeHtml(formatIbanDisplay(card.iban))}`;
-        const notesLabel = `Note: ${escapeHtml(card.secretNotes || "Nessuna nota")}`;
-
-        row.innerHTML = `
-          <div class="swipe-underlay delete-bg">Elimina</div>
-          <div class="swipe-underlay options-bg">Opzioni</div>
-          <div class="swipe-surface">
-            <div class="card-flip-scene ${isFlipped ? "flipped" : ""}" data-flip-scene-id="${escapeHtml(card.id)}">
-              <div class="card-flip-inner">
-                <div class="card-face card-front ${isLocked ? "status-locked" : ""} ${isLost ? "status-lost" : ""} ${(!isStackedMode || idx === activeCardIndex) ? "highlighted-card" : ""}" data-card-id="${escapeHtml(card.id)}">
-                  <div class="card-top">
-                    <span class="bank-name">${escapeHtml(card.bank)}</span>
-                    <div class="card-badges-right">
-                      ${statusBadges.join("")}
-                      <span class="chip-tag">${escapeHtml(card.network || card.type)}</span>
-                      <button type="button" class="card-mini-pill-btn" data-card-flip-btn="${escapeHtml(card.id)}" aria-label="Ruota carta sul retro">↻ Retro</button>
-                      <button type="button" class="card-mini-pill-btn" data-card-action-btn="${escapeHtml(card.id)}" aria-label="Azioni carta">•••</button>
-                    </div>
-                  </div>
-                  <div class="card-middle">
-                    <div>
-                      <div class="card-balance ${balanceClass}">${formatEur(card.balance)}</div>
-                      <div class="card-sub">${escapeHtml(card.type)}${hasThreshold ? ` • Soglia ${formatEur(card.lowThreshold)}` : ""}</div>
-                    </div>
-                    ${showEmvChip ? `<div class="emv-chip" aria-hidden="true"></div>` : ""}
-                  </div>
-                  <div class="card-bottom">
-                    <div class="card-bottom-left">
-                      <span>${escapeHtml(formattedNum)}</span>
-                      ${holderStr ? `<span class="card-holder-line">${holderStr}</span>` : ""}
-                    </div>
-                    <div class="card-bottom-right">
-                      <span class="contactless-wave">)))</span>
-                      ${expiryStr ? `<span class="card-expiry-line">${expiryStr}</span>` : ""}
-                    </div>
-                  </div>
-                  <div class="hold-meter"><div class="hold-meter-fill"></div></div>
-                </div>
-
-                <div class="card-face card-back ${isLocked ? "status-locked" : ""} ${isLost ? "status-lost" : ""}">
-                  <div class="magnetic-stripe"></div>
-                  <div class="card-back-body">
-                    <div class="card-back-sig-cvv">
-                      <div class="signature-strip">${holderStr || "FIRMA AUTORIZZATA"}</div>
-                      <div class="cvv-badge-box">${cvvLabel}</div>
-                    </div>
-                    <div class="card-back-details">
-                      <div class="card-back-iban">${ibanLabel}</div>
-                      <div class="card-back-notes">${notesLabel}</div>
-                    </div>
-                    <div class="card-back-footer">
-                      <span>${escapeHtml(card.network || "CARTA")} • ${escapeHtml(card.type)}</span>
-                      <button type="button" class="card-mini-pill-btn" data-card-flip-btn="${escapeHtml(card.id)}" aria-label="Ruota carta sul fronte">↻ Fronte</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+      stackEl.appendChild(buildCardElement(selected));
+      const lost = selected.status === "lost";
+      const blocked = selected.status !== "active";
+      const txs = state.transactions.filter((t) => t.cardId === selected.id).slice(0, 20);
+      detailEl.innerHTML = `
+        <div class="card-detail">
+          <div class="balance-block"><small>${selected.type === "Credito" ? "Saldo registrato" : "Saldo disponibile"}</small><div>${money(selected.balance)}</div></div>
+          <div class="action-row">
+            <button type="button" data-act="pay" ${blocked ? "disabled" : ""}><b>−</b>Spesa</button>
+            <button type="button" data-act="topup" ${lost ? "disabled" : ""}><b>+</b>Ricarica</button>
+            <button type="button" data-act="info"><b>ⓘ</b>Info</button>
+            <button type="button" data-act="more"><b>•••</b>Altro</button>
           </div>
-        `;
+          <div class="list-title">Ultimi movimenti</div>
+          <div class="group">${txs.length ? txs.map(txItemHtml).join("") : '<div class="group-empty">Nessun movimento</div>'}</div>
+        </div>`;
+    }
 
-        const surface = row.querySelector(".swipe-surface");
-        const frontFace = row.querySelector(".card-front");
-        const backFace = row.querySelector(".card-back");
-        applyCardSurfaceStyle(frontFace, card);
-        applyCardSurfaceStyle(backFace, card);
+    function moveCard(cardId, dir) {
+      const i = state.cards.findIndex((c) => c.id === cardId);
+      const j = i + dir;
+      if (i < 0 || j < 0 || j >= state.cards.length) return;
+      [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
+      selectedCardId = null;
+      saveState();
+      renderAll();
+    }
 
-        attachSwipeAndPressGestures(row, surface, frontFace, {
-          onSingleTap: () => {
-            if (isFlipped) {
-              toggleCardFlip(card.id);
-              return;
-            }
-            if (isStackedMode && totalCards > 1 && idx !== activeCardIndex) {
-              activeCardIndex = idx;
-              triggerHaptic("light");
-              renderOverviewAndSwitcher();
-              renderCardsStack();
-              return;
-            }
-            activeCardIndex = idx;
-            openChoiceModal(card.id);
-          },
-          onHold1s: () => {
-            activeCardIndex = idx;
-            if (isLost) {
-              openCardInfoModal(card.id);
-            } else {
-              openTxModal(card.id, "pay");
-            }
-          },
-          onHold2s: () => {
-            activeCardIndex = idx;
-            openCardInfoModal(card.id);
-          },
-          onSwipeLeftOpen: () => {
-            activeCardIndex = idx;
-            openChoiceModal(card.id);
-          },
-          onSwipeRightDelete: () => {
-            deleteCardWithUndo(card.id);
-          }
+    function loadDemoCards() {
+      const demo = [["tpl_revolut", 342.18, "4821"], ["tpl_postepay", 120.5, "0937"], ["tpl_amex_gold", -86.4, "1005"], ["tpl_intesa_xme", 2480.75, "6610"]];
+      demo.forEach(([tplId, balance, last4], i) => {
+        const t = CARD_TEMPLATES.find((x) => x.id === tplId);
+        state.cards.push({
+          id: `card_demo_${Date.now()}_${i}`, bank: t.bank, product: t.product, type: t.type, network: t.network,
+          balance, lowThreshold: null, cardNumber: last4, expiry: "12/29", holder: "CARTA DI ESEMPIO", iban: "",
+          secretNotes: "Dati di esempio", themeId: "obsidian", templateId: t.id, imageData: null, status: "active"
         });
-
-        stackEl.appendChild(row);
       });
+      saveState();
+      renderAll();
     }
 
     function renderFlightsSection() {
@@ -3960,7 +3777,7 @@
         list.innerHTML = "";
         return;
       }
-      section.style.display = "block";
+      section.style.display = selectedCardId ? "none" : "block";
       list.innerHTML = "";
 
       state.flights.forEach((f) => {
@@ -4014,7 +3831,7 @@
         const surface = row.querySelector(".swipe-surface");
         const passEl = row.querySelector(".flight-pass");
         const theme = getThemeById(f.themeId);
-        passEl.style.background = theme.bg;
+        passEl.style.background = f.imageData ? `#14151a url("${f.imageData}") center / cover` : theme.bg;
         passEl.style.color = theme.textColor || "#ffffff";
 
         attachSwipeAndPressGestures(row, surface, null, {
@@ -4034,7 +3851,7 @@
         list.innerHTML = "";
         return;
       }
-      section.style.display = "block";
+      section.style.display = selectedCardId ? "none" : "block";
       list.innerHTML = "";
 
       state.extras.forEach((ex) => {
@@ -4090,7 +3907,7 @@
       state.cards.forEach((c) => {
         const opt = document.createElement("option");
         opt.value = c.id;
-        opt.textContent = `${c.bank} (${c.type})`;
+        opt.textContent = `${c.bank} ${c.product || c.type} •${c.cardNumber || ""}`;
         filterCardSel.appendChild(opt);
       });
       if ([...filterCardSel.options].some((o) => o.value === currentSelected)) {
@@ -4105,7 +3922,7 @@
       let totalIn = 0;
       const catTotals = {};
 
-      state.transactions.forEach((tx) => {
+      state.transactions.filter((t) => cardFilter === "ALL" || t.cardId === cardFilter).forEach((tx) => {
         const amt = Number(tx.amount) || 0;
         if (tx.type === "pay") {
           totalOut += amt;
@@ -4116,8 +3933,8 @@
         }
       });
 
-      document.getElementById("totalOutVal").textContent = `-${formatEur(totalOut)}`;
-      document.getElementById("totalInVal").textContent = `+${formatEur(totalIn)}`;
+      document.getElementById("totalOutVal").textContent = `-${money(totalOut)}`;
+      document.getElementById("totalInVal").textContent = `+${money(totalIn)}`;
 
       const breakdownCard = document.getElementById("categoryBreakdownCard");
       const breakdownList = document.getElementById("categoryBreakdownList");
@@ -4125,12 +3942,12 @@
       if (catEntries.length > 0 && totalOut > 0) {
         breakdownCard.style.display = "block";
         breakdownList.innerHTML = catEntries.map(([cat, sum]) => {
-          const pct = Math.max(4, Math.min(100, (sum / totalOut) * 100));
+          const pct = Math.min(100, (sum / totalOut) * 100);
           return `
             <div class="cat-stat-row">
               <div class="cat-stat-head">
                 <span>${escapeHtml(cat)}</span>
-                <span>${formatEur(sum)} (${Math.round(pct)}%)</span>
+                <span>${money(sum)} (${Math.round(pct)}%)</span>
               </div>
               <div class="cat-stat-track">
                 <div class="cat-stat-fill" style="width:${pct.toFixed(1)}%;"></div>
@@ -4159,34 +3976,11 @@
         return;
       }
 
-      historyEl.innerHTML = filtered.map((tx) => {
-        const isPay = tx.type === "pay";
-        const amtClass = isPay ? "tx-amount-minus" : "tx-amount-plus";
-        const sign = isPay ? "-" : "+";
-        const dateStr = tx.date
-          ? new Date(tx.date).toLocaleString("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
-          : "";
-        return `
-          <div class="tx-item" data-tx-id="${escapeHtml(tx.id)}">
-            <div>
-              <div class="tx-desc">${escapeHtml(tx.desc || "Movimento")}</div>
-              <div class="tx-meta">
-                ${escapeHtml(tx.cardLabel || "Carta")}${dateStr ? ` • ${escapeHtml(dateStr)}` : ""}
-                <span class="tx-cat-pill">${escapeHtml(tx.category || "Generale")}</span>
-              </div>
-            </div>
-            <div class="tx-right">
-              <span class="${amtClass}">${sign}${formatEur(tx.amount)}</span>
-              <button type="button" class="del-tx-btn" data-del-tx-id="${escapeHtml(tx.id)}" aria-label="Elimina movimento">✕</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      historyEl.innerHTML = filtered.map(txItemHtml).join("");
     }
 
     function renderAll() {
       syncMenuBadges();
-      renderOverviewAndSwitcher();
       renderCardsStack();
       renderFlightsSection();
       renderExtrasSection();
@@ -4208,13 +4002,15 @@
         expensesView.classList.remove("active");
         navCardsBtn.classList.add("active");
         navExpensesBtn.classList.remove("active");
-        mainTitle.textContent = "Le tue carte";
+        mainTitle.textContent = "Wallet";
+        renderCardsStack();
       } else {
         cardsView.classList.remove("active");
         expensesView.classList.add("active");
         navCardsBtn.classList.remove("active");
         navExpensesBtn.classList.add("active");
-        mainTitle.textContent = "Le tue spese";
+        mainTitle.textContent = "Spese";
+        document.getElementById("doneBtn").style.display = "none";
         renderExpensesView();
       }
     }
@@ -4272,23 +4068,21 @@
 
     function renderCardTemplates(containerId, selectedTplId, onSelectTpl) {
       const container = document.getElementById(containerId);
+      const scroll = container.scrollTop;
       container.innerHTML = "";
       CARD_TEMPLATES.forEach((tpl) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "preset-mini-card" + (tpl.id === selectedTplId ? " selected" : "");
-        if (tpl.imageData) {
-          btn.style.backgroundImage = `url("${tpl.imageData}")`;
-        } else {
-          btn.style.background = getThemeById(tpl.themeId).bg;
-        }
+        btn.style.background = tpl.bg;
+        btn.style.color = tpl.textColor;
         btn.innerHTML = `
-          <div class="preset-mini-title">${escapeHtml(tpl.title)}</div>
-          <div class="preset-mini-sub">${escapeHtml(tpl.subtitle)}</div>
-        `;
+          <div class="preset-mini-title">${escapeHtml(tpl.bank)}</div>
+          <div class="preset-mini-sub">${escapeHtml(tpl.product)}</div>`;
         btn.addEventListener("click", () => onSelectTpl(tpl));
         container.appendChild(btn);
       });
+      container.scrollTop = scroll;
     }
 
     function syncWizardStyleUI() {
@@ -4307,6 +4101,7 @@
           syncCustomBankField(bankSel, document.getElementById("customBankField"));
           document.getElementById("customBankName").value = tpl.bank;
         }
+        document.getElementById("cardProduct").value = tpl.product;
         document.getElementById("cardType").value = tpl.type;
         document.getElementById("cardNetwork").value = tpl.network;
         syncWizardStyleUI();
@@ -4340,9 +4135,13 @@
         editSelectedThemeId = tpl.themeId;
         editUploadedImageData = null;
         editClearImageRequested = false;
-        previewThumb.src = tpl.imageData;
-        previewMeta.textContent = `Modello ${tpl.title}`;
-        previewWrap.classList.add("visible");
+        previewWrap.classList.remove("visible");
+        const sel = document.getElementById("editBankName");
+        sel.value = tpl.bank;
+        syncCustomBankField(sel, document.getElementById("editCustomBankField"));
+        document.getElementById("editCardProduct").value = tpl.product;
+        document.getElementById("editCardType").value = tpl.type;
+        document.getElementById("editCardNetwork").value = tpl.network;
         syncEditStyleUI();
       });
 
@@ -4369,6 +4168,7 @@
       wizardSelectedTemplateId = null;
       wizardUploadedImageData = null;
       wizardPassUploadedImageData = null;
+      document.getElementById("wizardError").textContent = "";
 
       document.querySelectorAll(".type-choice-btn").forEach((b) => {
         b.classList.toggle("selected", b.dataset.itemType === "card");
@@ -4398,15 +4198,15 @@
       const isLost = card.status === "lost";
       const statusText = isLost ? " • Smarrita" : (isLocked ? " • Bloccata" : "");
 
-      document.getElementById("choiceCardTitle").textContent = `${card.bank} • ${card.type}`;
-      document.getElementById("choiceCardSub").textContent = `Saldo attuale: ${formatEur(card.balance)}${statusText}`;
+      document.getElementById("choiceCardTitle").textContent = `${card.bank} • ${card.product || card.type}`;
+      document.getElementById("choiceCardSub").textContent = `Saldo attuale: ${money(card.balance)}${statusText}`;
 
       const payBtn = document.getElementById("choicePayBtn");
       const topupBtn = document.getElementById("choiceTopupBtn");
       const lockBtn = document.getElementById("choiceLockBtn");
       const lostBtn = document.getElementById("choiceLostBtn");
 
-      payBtn.disabled = isLost;
+      payBtn.disabled = isLost || isLocked;
       topupBtn.disabled = isLost;
 
       lockBtn.innerHTML = `<span>${isLocked ? "Sblocca carta" : "Blocca carta"}</span><span>${isLocked ? "🔓" : "🔒"}</span>`;
@@ -4432,24 +4232,22 @@
       currentTxMode = mode;
 
       const isPay = mode === "pay";
-      document.getElementById("txModalTitle").textContent = isPay ? "Pagamento con carta" : "Ricarica carta";
-      document.getElementById("txModalSub").textContent = `${card.bank} (${card.type}) • Saldo: ${formatEur(card.balance)}`;
+      document.getElementById("txModalTitle").textContent = isPay ? "Annota una spesa" : "Annota una ricarica";
+      document.getElementById("txModalSub").textContent = `${card.bank} (${card.type}) • Saldo: ${money(card.balance)}`;
 
       const confirmBtn = document.getElementById("confirmTxBtn");
       confirmBtn.className = isPay ? "btn-danger" : "btn-primary";
-      confirmBtn.textContent = isPay ? "Autorizza pagamento" : "Autorizza ricarica";
+      confirmBtn.textContent = isPay ? "Registra spesa" : "Registra ricarica";
 
       document.getElementById("txForm").style.display = "block";
       document.getElementById("txReceiptCard").classList.remove("visible");
       document.getElementById("txForm").reset();
       document.getElementById("txCategory").value = isPay ? "Generale" : "Ricarica";
       document.getElementById("txPasscodeInput").value = "";
-      document.getElementById("authStatusText").textContent = card.status === "locked"
-        ? "Attenzione: carta attualmente bloccata"
-        : "Inserisci il PIN (1234) per autorizzare";
-      document.getElementById("authStatusText").className = card.status === "locked"
-        ? "auth-status-text err"
-        : "auth-status-text";
+      document.getElementById("authStatusText").textContent = state.prefs.passcode === "1234" ? "PIN demo predefinito: 1234" : "";
+      document.getElementById("authStatusText").className = "auth-status-text";
+      document.querySelectorAll("#txCategory option").forEach((o) => { o.hidden = isPay === (o.value === "Ricarica"); });
+      if (!isPay) document.getElementById("txCategory").value = "Ricarica";
 
       updateTxAlerts(card, 0, isPay);
       document.getElementById("txModal").classList.add("open");
@@ -4466,7 +4264,7 @@
       const amt = Number(amount) || 0;
       const projected = isPay ? Number(card.balance) - amt : Number(card.balance) + amt;
 
-      if (isPay && amt > 0 && projected < 0) {
+      if (isPay && card.type !== "Credito" && amt > 0 && projected < 0) {
         insAlert.textContent = `Saldo insufficiente: mancano ${formatEur(Math.abs(projected))} rispetto all'importo inserito.`;
         insAlert.classList.add("visible");
       }
@@ -4504,14 +4302,13 @@
 
       document.getElementById("modalFrontBank").textContent = card.bank || "Carta";
       document.getElementById("modalFrontNet").textContent = card.network || card.type || "CARTA";
-      document.getElementById("modalFrontBalance").textContent = formatEur(card.balance);
-      document.getElementById("modalFrontNumber").textContent = formatCardNumberDisplay(card.cardNumber, false);
+      document.getElementById("modalFrontBalance").textContent = money(card.balance);
+      document.getElementById("modalFrontNumber").textContent = formatCardNumberDisplay(card.cardNumber);
       document.getElementById("modalFrontHolder").textContent = card.holder || "INTESTATARIO";
       document.getElementById("modalFrontExpiry").textContent = card.expiry ? `SCAD ${card.expiry}` : "SCAD --/--";
 
       document.getElementById("modalBackHolder").textContent = card.holder || "FIRMA AUTORIZZATA";
-      document.getElementById("modalBackCvv").textContent = card.cvv ? `CVV ${card.cvv}` : "CVV •••";
-      document.getElementById("modalBackIban").textContent = `IBAN: ${formatIbanDisplay(card.iban)}`;
+      document.getElementById("modalBackIban").textContent = card.iban ? `IBAN: ${ibanText(card.iban)}` : "IBAN non impostato";
       document.getElementById("modalBackNotes").textContent = `Note: ${card.secretNotes || "Nessuna nota"}`;
       document.getElementById("modalBackCircuit").textContent = `${card.network || "CARTA"} • ${card.type || ""}`;
 
@@ -4521,19 +4318,18 @@
         ? "Smarrita"
         : (card.status === "locked" ? "Bloccata" : "Attiva");
 
-      const fullNum = formatCardNumberDisplay(card.cardNumber, false);
       const rows = [
         ["Istituto", card.bank],
+        ["Carta", card.product || "—"],
         ["Tipo", card.type],
         ["Circuito", card.network || "—"],
         ["Stato", statusLabel],
-        ["Saldo", formatEur(card.balance)],
+        ["Saldo", money(card.balance)],
         ["Soglia avviso", typeof card.lowThreshold === "number" && card.lowThreshold > 0 ? formatEur(card.lowThreshold) : "Non impostata"],
-        ["Numero carta", fullNum],
+        ["Numero carta", formatCardNumberDisplay(card.cardNumber)],
         ["Scadenza", card.expiry || "—"],
         ["Intestatario", card.holder || "—"],
-        ["CVV / Codice", card.cvv || "—"],
-        ["IBAN", formatIbanDisplay(card.iban)],
+        ["IBAN", ibanText(card.iban)],
         ["Note / Retro", card.secretNotes || "Nessuna nota"]
       ];
 
@@ -4580,7 +4376,8 @@
       document.getElementById("editCardNumber").value = formatCardNumberInput(card.cardNumber || "");
       document.getElementById("editCardExpiry").value = card.expiry || "";
       document.getElementById("editCardHolder").value = card.holder || "";
-      document.getElementById("editCardCvv").value = card.cvv || "";
+      document.getElementById("editCardProduct").value = card.product || "";
+      document.getElementById("editError").textContent = "";
       document.getElementById("editCardIban").value = card.iban || "";
       document.getElementById("editCardSecretNotes").value = card.secretNotes || "";
 
@@ -4589,7 +4386,7 @@
       const previewMeta = document.getElementById("editUploadPreviewMeta");
       if (card.imageData) {
         previewThumb.src = card.imageData;
-        previewMeta.textContent = card.templateId ? "Immagine modello attiva" : "Immagine personalizzata attiva";
+        previewMeta.textContent = "Immagine personalizzata attiva";
         previewWrap.classList.add("visible");
       } else {
         previewWrap.classList.remove("visible");
@@ -4630,7 +4427,6 @@
       flippedCardIds.delete(cardId);
       const removedCard = state.cards[idx];
       const removedTx = state.transactions.filter((t) => t.cardId === cardId);
-      const prevIndex = activeCardIndex;
 
       state.cards.splice(idx, 1);
       state.transactions = state.transactions.filter((t) => t.cardId !== cardId);
@@ -4640,7 +4436,6 @@
       showUndoToast(`Carta "${removedCard.bank}" eliminata`, () => {
         state.cards.splice(Math.min(idx, state.cards.length), 0, removedCard);
         state.transactions = [...removedTx, ...state.transactions];
-        activeCardIndex = prevIndex;
         saveState();
         renderAll();
       });
@@ -4793,10 +4588,71 @@
       document.getElementById("editExtraModal").classList.add("open");
     }
 
+    function cardFieldsError(last4, expiry) {
+      if (last4 && !/^\d{4}$/.test(last4)) return "Inserisci esattamente 4 cifre.";
+      if (expiry && !/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) return "Scadenza non valida (formato MM/AA).";
+      return "";
+    }
+
+    function deleteTx(txId) {
+      const idx = state.transactions.findIndex((t) => t.id === txId);
+      if (idx === -1) return;
+      const tx = state.transactions[idx];
+      const card = state.cards.find((c) => c.id === tx.cardId);
+      const delta = (tx.type === "pay" ? 1 : -1) * Number(tx.amount);
+      const apply = (sign) => {
+        if (card) card.balance = Math.round((card.balance + sign * delta) * 100) / 100;
+      };
+      apply(1);
+      state.transactions.splice(idx, 1);
+      saveState();
+      renderAll();
+      showUndoToast("Movimento eliminato", () => {
+        apply(-1);
+        state.transactions.splice(Math.min(idx, state.transactions.length), 0, tx);
+        saveState();
+        renderAll();
+      });
+    }
+
     function bindEvents() {
       document.getElementById("navCardsBtn").addEventListener("click", () => switchTab("cards"));
       document.getElementById("navExpensesBtn").addEventListener("click", () => switchTab("expenses"));
-      document.getElementById("overviewToExpensesBtn").addEventListener("click", () => switchTab("expenses"));
+      document.getElementById("doneBtn").addEventListener("click", () => {
+        selectedCardId = null;
+        flippedCardIds.clear();
+        renderCardsStack();
+      });
+      document.getElementById("cardDetail").addEventListener("click", (e) => {
+        const del = e.target.closest("[data-del-tx-id]");
+        if (del) return deleteTx(del.dataset.delTxId);
+        const btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        const act = btn.dataset.act;
+        if (act === "pay" || act === "topup") openTxModal(selectedCardId, act);
+        else if (act === "info") openCardInfoModal(selectedCardId);
+        else openChoiceModal(selectedCardId);
+      });
+      document.getElementById("choiceUpBtn").addEventListener("click", () => {
+        const id = currentChoiceCardId; closeChoiceModal(); moveCard(id, -1);
+      });
+      document.getElementById("choiceDownBtn").addEventListener("click", () => {
+        const id = currentChoiceCardId; closeChoiceModal(); moveCard(id, 1);
+      });
+      document.getElementById("changePinBtn").addEventListener("click", () => {
+        topDropdown.classList.remove("open");
+        const pin = prompt("Nuovo PIN demo (4-8 cifre). Non usare il PIN di una carta vera.");
+        if (pin === null) return;
+        if (!/^\d{4,8}$/.test(pin)) return alert("Il PIN deve avere da 4 a 8 cifre.");
+        state.prefs.passcode = pin;
+        saveState();
+        alert("PIN aggiornato.");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        document.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open"));
+        topDropdown.classList.remove("open");
+      });
 
       document.getElementById("openAddModalBtn").addEventListener("click", openAddWizard);
 
@@ -4813,23 +4669,6 @@
         }
       });
 
-      document.getElementById("cardsStack").addEventListener("click", (e) => {
-        const flipBtn = e.target.closest("[data-card-flip-btn]");
-        if (flipBtn) {
-          e.stopPropagation();
-          toggleCardFlip(flipBtn.dataset.cardFlipBtn);
-          return;
-        }
-        const actionBtn = e.target.closest("[data-card-action-btn]");
-        if (actionBtn) {
-          e.stopPropagation();
-          const cardId = actionBtn.dataset.cardActionBtn;
-          const idx = state.cards.findIndex((c) => c.id === cardId);
-          if (idx !== -1) activeCardIndex = idx;
-          openChoiceModal(cardId);
-        }
-      });
-
       document.getElementById("modalFlipToBackBtn").addEventListener("click", (e) => {
         e.stopPropagation();
         setModalFlip(true);
@@ -4841,7 +4680,7 @@
       });
 
       document.getElementById("toggleMaskNumbersBtn").addEventListener("click", () => {
-        state.prefs.maskNumbers = !state.prefs.maskNumbers;
+        state.prefs.hideSensitive = !state.prefs.hideSensitive;
         saveState();
         renderAll();
       });
@@ -4891,15 +4730,9 @@
           try {
             const imported = JSON.parse(String(ev.target.result));
             if (!imported || typeof imported !== "object") throw new Error("Formato non valido");
-            state = {
-              cards: Array.isArray(imported.cards) ? imported.cards : [],
-              flights: Array.isArray(imported.flights) ? imported.flights : [],
-              extras: Array.isArray(imported.extras) ? imported.extras : [],
-              transactions: Array.isArray(imported.transactions) ? imported.transactions : [],
-              prefs: { ...DEFAULT_PREFS, ...(imported.prefs || {}) }
-            };
+            state = normalizeState(imported);
+            selectedCardId = null;
             flippedCardIds.clear();
-            activeCardIndex = 0;
             saveState();
             renderAll();
             triggerHaptic("success");
@@ -4933,7 +4766,8 @@
         state.extras = [];
         state.transactions = [];
         flippedCardIds.clear();
-        activeCardIndex = 0;
+        selectedCardId = null;
+        topDropdown.classList.remove("open");
         saveState();
         renderAll();
         showUndoToast("Wallet svuotato", () => {
@@ -4941,48 +4775,6 @@
           saveState();
           renderAll();
         });
-      });
-
-      document.getElementById("prevCardBtn").addEventListener("click", () => {
-        if (!state.cards.length) return;
-        activeCardIndex = (activeCardIndex - 1 + state.cards.length) % state.cards.length;
-        renderOverviewAndSwitcher();
-        renderCardsStack();
-      });
-
-      document.getElementById("nextCardBtn").addEventListener("click", () => {
-        if (!state.cards.length) return;
-        activeCardIndex = (activeCardIndex + 1) % state.cards.length;
-        renderOverviewAndSwitcher();
-        renderCardsStack();
-      });
-
-      document.getElementById("toggleStackModeBtn").addEventListener("click", () => {
-        isStackedMode = !isStackedMode;
-        renderOverviewAndSwitcher();
-        renderCardsStack();
-      });
-
-      document.getElementById("moveCardUpBtn").addEventListener("click", () => {
-        if (activeCardIndex <= 0 || activeCardIndex >= state.cards.length) return;
-        const tmp = state.cards[activeCardIndex - 1];
-        state.cards[activeCardIndex - 1] = state.cards[activeCardIndex];
-        state.cards[activeCardIndex] = tmp;
-        activeCardIndex -= 1;
-        saveState();
-        renderOverviewAndSwitcher();
-        renderCardsStack();
-      });
-
-      document.getElementById("moveCardDownBtn").addEventListener("click", () => {
-        if (activeCardIndex < 0 || activeCardIndex >= state.cards.length - 1) return;
-        const tmp = state.cards[activeCardIndex + 1];
-        state.cards[activeCardIndex + 1] = state.cards[activeCardIndex];
-        state.cards[activeCardIndex] = tmp;
-        activeCardIndex += 1;
-        saveState();
-        renderOverviewAndSwitcher();
-        renderCardsStack();
       });
 
       document.querySelectorAll(".type-choice-btn").forEach((btn) => {
@@ -4999,6 +4791,10 @@
       document.getElementById("wizardNext2").addEventListener("click", () => setWizardStep(3));
       document.getElementById("wizardBack3").addEventListener("click", () => setWizardStep(2));
 
+      ["bankName", "editBankName"].forEach((id) => {
+        document.getElementById(id).innerHTML = [...KNOWN_BANKS, "Altro istituto"]
+          .map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+      });
       syncCustomBankField(document.getElementById("bankName"), document.getElementById("customBankField"));
       document.getElementById("bankName").addEventListener("change", () => {
         syncCustomBankField(document.getElementById("bankName"), document.getElementById("customBankField"));
@@ -5071,8 +4867,10 @@
 
       document.getElementById("editClearImgBtn").addEventListener("click", () => {
         editUploadedImageData = null;
-        editSelectedTemplateId = null;
         editClearImageRequested = true;
+        editUploadedImageData = null;
+        const c = state.cards.find((x) => x.id === currentEditingCardId);
+        editSelectedTemplateId = c ? c.templateId : null;
         document.getElementById("editCardImageFile").value = "";
         document.getElementById("editUploadPreviewWrap").classList.remove("visible");
       });
@@ -5091,42 +4889,41 @@
           const balanceInput = document.getElementById("cardBalance");
           const balance = parseFloat(balanceInput.value);
           if (isNaN(balance)) {
+            document.getElementById("wizardError").textContent = "Inserisci il saldo iniziale (anche 0).";
             balanceInput.focus();
             return;
           }
           const lowThresholdRaw = parseFloat(document.getElementById("cardLowThreshold").value);
           const lowThreshold = !isNaN(lowThresholdRaw) && lowThresholdRaw > 0 ? lowThresholdRaw : null;
-          const cardNumber = document.getElementById("cardNumber").value.replace(/\s+/g, "");
+          const cardNumber = document.getElementById("cardNumber").value;
           const expiry = document.getElementById("cardExpiry").value.trim();
-          const holder = document.getElementById("cardHolder").value.trim().toUpperCase();
-          const cvv = document.getElementById("cardCvv").value.trim();
-          const iban = document.getElementById("cardIban").value.trim().toUpperCase();
-          const secretNotes = document.getElementById("cardSecretNotes").value.trim();
-
+          const problem = cardFieldsError(cardNumber, expiry);
+          if (problem) {
+            document.getElementById("wizardError").textContent = problem;
+            return;
+          }
           const tpl = CARD_TEMPLATES.find((t) => t.id === wizardSelectedTemplateId);
-          const imageData = wizardUploadedImageData || (tpl ? tpl.imageData : null);
-          const textColor = tpl ? tpl.textColor : getThemeById(wizardSelectedThemeId).textColor;
 
+          const newId = "card_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
           state.cards.push({
-            id: "card_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            id: newId,
             bank,
+            product: document.getElementById("cardProduct").value.trim(),
             type,
             network,
             balance,
             lowThreshold,
             cardNumber,
             expiry,
-            holder,
-            cvv,
-            iban,
-            secretNotes,
+            holder: document.getElementById("cardHolder").value.trim().toUpperCase(),
+            iban: document.getElementById("cardIban").value.trim().toUpperCase(),
+            secretNotes: document.getElementById("cardSecretNotes").value.trim(),
             themeId: wizardSelectedThemeId,
-            templateId: wizardSelectedTemplateId || null,
-            imageData,
-            textColor,
+            templateId: tpl ? tpl.id : null,
+            imageData: wizardUploadedImageData,
             status: "active"
           });
-          activeCardIndex = state.cards.length - 1;
+          selectedCardId = null;
         } else if (wizardItemType === "flight") {
           state.flights.push({
             id: "flt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -5144,6 +4941,7 @@
             date: document.getElementById("flightDate").value.trim().toUpperCase() || "12 DIC",
             passenger: document.getElementById("passengerName").value.trim().toUpperCase() || "PASSEGGERO",
             themeId: wizardSelectedThemeId,
+            imageData: wizardPassUploadedImageData || null,
             boarded: false
           });
         } else {
@@ -5159,8 +4957,10 @@
           });
         }
 
+        if (wizardItemType !== "card") selectedCardId = null;
         saveState();
         closeAddWizard();
+        switchTab("cards");
         renderAll();
         triggerHaptic("success");
         playConfirmSound("ok");
@@ -5225,6 +5025,7 @@
         e.preventDefault();
         const card = state.cards.find((c) => c.id === currentTxCardId);
         if (!card || card.status === "lost") return;
+        if (currentTxMode === "pay" && card.status === "locked") return;
 
         const pinInput = document.getElementById("txPasscodeInput");
         const statusEl = document.getElementById("authStatusText");
@@ -5232,7 +5033,7 @@
         const expectedPin = String(state.prefs.passcode || "1234");
 
         if (enteredPin !== expectedPin) {
-          statusEl.textContent = `PIN non valido (inserisci ${expectedPin})`;
+          statusEl.textContent = "PIN non valido";
           statusEl.className = "auth-status-text err";
           triggerHaptic("warning");
           playConfirmSound("warn");
@@ -5240,16 +5041,24 @@
           return;
         }
 
-        const amount = parseFloat(document.getElementById("txAmount").value);
-        if (!amount || amount <= 0) return;
+        const amount = Math.round(parseFloat(document.getElementById("txAmount").value) * 100) / 100;
+        if (!amount || amount <= 0) {
+          statusEl.textContent = "Inserisci un importo valido";
+          statusEl.className = "auth-status-text err";
+          return;
+        }
+        if (currentTxMode === "pay" && card.type !== "Credito" && amount > card.balance) {
+          statusEl.textContent = "Saldo insufficiente";
+          statusEl.className = "auth-status-text err";
+          triggerHaptic("warning");
+          return;
+        }
 
         const category = document.getElementById("txCategory").value || "Generale";
         const desc = document.getElementById("txDesc").value.trim() || (currentTxMode === "pay" ? "Pagamento" : "Ricarica");
         const isPay = currentTxMode === "pay";
 
-        card.balance = isPay
-          ? Number(card.balance) - amount
-          : Number(card.balance) + amount;
+        card.balance = Math.round((card.balance + (isPay ? -amount : amount)) * 100) / 100;
 
         const txId = "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
         state.transactions.unshift({
@@ -5269,11 +5078,11 @@
         playConfirmSound("ok");
 
         document.getElementById("txForm").style.display = "none";
-        document.getElementById("receiptCode").textContent = "#" + txId.slice(-6).toUpperCase();
+        document.getElementById("receiptCode").textContent = "#" + txId.slice(-4).toUpperCase();
         document.getElementById("receiptCard").textContent = `${card.bank} (${card.type})`;
         document.getElementById("receiptDesc").textContent = desc;
         document.getElementById("receiptAmount").textContent = (isPay ? "-" : "+") + formatEur(amount);
-        document.getElementById("receiptBalance").textContent = formatEur(card.balance);
+        document.getElementById("receiptBalance").textContent = money(card.balance);
         document.getElementById("txReceiptCard").classList.add("visible");
       });
 
@@ -5289,6 +5098,11 @@
         e.preventDefault();
         const card = state.cards.find((c) => c.id === currentEditingCardId);
         if (!card) return;
+        const problem = cardFieldsError(document.getElementById("editCardNumber").value, document.getElementById("editCardExpiry").value.trim());
+        if (problem) {
+          document.getElementById("editError").textContent = problem;
+          return;
+        }
 
         const bankSelVal = document.getElementById("editBankName").value;
         const customBankVal = document.getElementById("editCustomBankName").value.trim();
@@ -5302,29 +5116,18 @@
         const thrVal = parseFloat(document.getElementById("editCardLowThreshold").value);
         card.lowThreshold = !isNaN(thrVal) && thrVal > 0 ? thrVal : null;
 
-        card.cardNumber = document.getElementById("editCardNumber").value.replace(/\s+/g, "");
+        card.cardNumber = document.getElementById("editCardNumber").value;
+        card.product = document.getElementById("editCardProduct").value.trim();
         card.expiry = document.getElementById("editCardExpiry").value.trim();
         card.holder = document.getElementById("editCardHolder").value.trim().toUpperCase();
-        card.cvv = document.getElementById("editCardCvv").value.trim();
         card.iban = document.getElementById("editCardIban").value.trim().toUpperCase();
         card.secretNotes = document.getElementById("editCardSecretNotes").value.trim();
         card.themeId = editSelectedThemeId;
 
-        if (editUploadedImageData) {
-          card.imageData = editUploadedImageData;
-          card.templateId = null;
-        } else if (editSelectedTemplateId) {
-          const tpl = CARD_TEMPLATES.find((t) => t.id === editSelectedTemplateId);
-          if (tpl) {
-            card.imageData = tpl.imageData;
-            card.templateId = tpl.id;
-            card.textColor = tpl.textColor;
-          }
-        } else if (editClearImageRequested) {
-          card.imageData = null;
-          card.templateId = null;
-          card.textColor = getThemeById(editSelectedThemeId).textColor;
-        }
+        if (editSelectedTemplateId) card.templateId = editSelectedTemplateId;
+        else if (editClearImageRequested) card.templateId = null;
+        if (editUploadedImageData) card.imageData = editUploadedImageData;
+        else if (editSelectedTemplateId || editClearImageRequested) card.imageData = null;
 
         saveState();
         closeEditCardModal();
@@ -5381,33 +5184,7 @@
 
       document.getElementById("txHistory").addEventListener("click", (e) => {
         const delBtn = e.target.closest("[data-del-tx-id]");
-        if (!delBtn) return;
-        const txId = delBtn.dataset.delTxId;
-        const idx = state.transactions.findIndex((t) => t.id === txId);
-        if (idx === -1) return;
-        const removedTx = state.transactions[idx];
-        const linkedCard = state.cards.find((c) => c.id === removedTx.cardId);
-
-        if (linkedCard) {
-          linkedCard.balance = removedTx.type === "pay"
-            ? Number(linkedCard.balance) + Number(removedTx.amount)
-            : Number(linkedCard.balance) - Number(removedTx.amount);
-        }
-
-        state.transactions.splice(idx, 1);
-        saveState();
-        renderAll();
-
-        showUndoToast("Movimento eliminato", () => {
-          if (linkedCard) {
-            linkedCard.balance = removedTx.type === "pay"
-              ? Number(linkedCard.balance) - Number(removedTx.amount)
-              : Number(linkedCard.balance) + Number(removedTx.amount);
-          }
-          state.transactions.splice(Math.min(idx, state.transactions.length), 0, removedTx);
-          saveState();
-          renderAll();
-        });
+        if (delBtn) deleteTx(delBtn.dataset.delTxId);
       });
 
       document.querySelectorAll(".modal").forEach((modal) => {
@@ -5419,7 +5196,6 @@
       });
     }
 
-    hydrateCardTemplates();
     applyWalletBrandIconEverywhere();
     bindEvents();
     renderAll();
